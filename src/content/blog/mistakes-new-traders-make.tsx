@@ -4,71 +4,71 @@ export default function MistakesNewTradersMake() {
   return (
     <>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        Most new traders lose money not because they lack technical knowledge, but because they
-        repeat the same behavioral mistakes without realizing it. These mistakes are invisible in
-        real time — they only become obvious when you have data to look at. A trading journal
-        surfaces these patterns and gives you the evidence needed to break the cycle.
-      </p>
-      <p className="text-muted-foreground leading-relaxed mb-4">
-        Here are five of the most costly mistakes new traders make, and how a journal addresses
-        each one.
+        The mistakes that cost new traders most are habits, and a habit is hard to see from the
+        inside because each instance looks like a one-off. A trading journal puts the instances
+        side by side, with the time each one happened and what it cost. For each of the five
+        mistakes below, this article says what to record and what to look for in the record.
       </p>
 
-      <h2 className="text-2xl font-semibold text-foreground mt-8 mb-4">The 5 Costly Mistakes</h2>
+      <h2 className="text-2xl font-semibold text-foreground mt-8 mb-4">The 5 costly mistakes</h2>
 
-      <h3 className="text-base font-semibold text-foreground mt-6 mb-3">1. Revenge Trading</h3>
+      <h3 className="text-base font-semibold text-foreground mt-6 mb-3">1. Revenge trading</h3>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        Revenge trading is the impulse to immediately re-enter the market after a loss, driven by
-        the emotional need to "win it back." The trader abandons their strategy, increases position
-        size, or trades a setup they would normally skip — all because the previous loss created an
-        emotional wound that demands an immediate remedy.
+        Revenge trading is going straight back into the market after a loss to "win it back." The
+        trader abandons their strategy, increases position size, or trades a setup they would
+        normally skip, because the loss feels like something that has to be repaired at once.
       </p>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        The spiral is predictable: loss leads to impulsive re-entry, which leads to a larger loss
-        due to poor decision-making, which intensifies the urge to trade again. A single bad trade
-        can cascade into a day that wipes out a week of gains.
+        It feeds itself. The impulsive re-entry is a worse trade than a planned one, so it tends
+        to lose more, and the larger loss strengthens the urge to trade again. A single bad trade
+        can turn into a day that wipes out a week of gains.
       </p>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        <strong className="text-foreground">How journaling fixes it:</strong> When you are required
-        to log every trade with an emotional state tag, a pattern emerges quickly. You will see
-        entries marked "frustrated" or "angry" clustered together with losses. The data makes the
-        cycle undeniable. Many traders establish a personal rule after seeing this pattern: close
-        the platform for 30 minutes after any loss that triggers negative emotions.
+        <strong className="text-foreground">How journaling fixes it:</strong> Log every trade
+        with its entry time and a tag for your emotional state. Revenge trades then stand out in
+        the record: entries marked "frustrated" or "angry", opened minutes after a loss and often
+        larger than usual. Add up what those entries cost and a rule becomes easy to justify, for
+        example: close the platform for 30 minutes after any loss that leaves you angry. The{' '}
+        <Link to="/case-studies/revenge-trading-to-discipline" className="text-primary underline underline-offset-4 hover:text-primary/80">
+          cooling-off rule scenario
+        </Link>{' '}
+        works through that check with hypothetical data.
       </p>
 
       <h3 className="text-base font-semibold text-foreground mt-6 mb-3">2. Overtrading</h3>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        Overtrading means taking more trades than your strategy justifies. It happens when traders
-        confuse activity with productivity. Sitting in front of charts all day creates pressure to
-        "do something," even when the market is not presenting valid setups. The result is a pile
-        of low-quality trades that dilute or reverse the gains from good ones.
+        Overtrading means taking more trades than your strategy justifies. Sitting in front of
+        charts all day creates pressure to "do something," even when the market is not presenting
+        valid setups. The extra trades are lower quality, and they dilute or reverse the gains
+        from the good ones.
       </p>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        <strong className="text-foreground">How journaling fixes it:</strong> Your journal will show
-        exactly how many trades you take per day and the{' '}
+        <strong className="text-foreground">How journaling fixes it:</strong> Your journal shows
+        how many trades you take per day and the{' '}
         <Link to="/glossary/win-rate" className="text-primary underline underline-offset-4 hover:text-primary/80">
           win rate
         </Link>{' '}
-        of those trades. Most overtraders discover that their first three trades of the day are
-        profitable on average, while trades four through ten are net negative. Setting a daily trade
-        limit based on this data is one of the simplest improvements a new trader can make.
+        of those trades. Number each day's trades in the order you took them and compare the
+        groups. If your first three trades of the day are profitable on average while trades four
+        through ten are net negative, you have found your daily trade limit, and a limit set from
+        your own numbers is easy to keep and easy to check.
       </p>
 
       <h3 className="text-base font-semibold text-foreground mt-6 mb-3">
-        3. Trading Without a Plan
+        3. Trading without a plan
       </h3>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        A surprising number of new traders enter positions with no predefined entry criteria, stop
-        loss, or profit target. They buy because a stock "looks like it is going up" or sell because
-        they feel the market is "too high." Without a plan, every decision is improvised in real
-        time under emotional pressure — the worst possible conditions for rational thinking.
+        Many new traders enter positions with no entry criteria, stop loss, or profit target
+        decided in advance. They buy because a pair or a stock "looks like it is going up" or sell
+        because they feel the market is "too high." Every decision is then improvised with money
+        already at risk, which is when judgment is at its worst.
       </p>
       <p className="text-muted-foreground leading-relaxed mb-4">
         <strong className="text-foreground">How journaling fixes it:</strong> A template with a
-        mandatory "setup/strategy" field forces you to name the reason for every trade before or
+        mandatory "setup/strategy" field makes you name the reason for every trade before or
         immediately after entry. If you cannot fill in the strategy field, you did not have a plan.
-        After a few weeks, you will notice that "no strategy" entries have significantly worse
-        outcomes than planned trades. This data is the push most traders need to{' '}
+        After a few weeks, compare the "no strategy" entries with the planned trades. If they have
+        done worse, that comparison is your reason to{' '}
         <Link to="/blog/build-trading-plan" className="text-primary underline underline-offset-4 hover:text-primary/80">
           build a formal trading plan
         </Link>
@@ -76,79 +76,76 @@ export default function MistakesNewTradersMake() {
       </p>
 
       <h3 className="text-base font-semibold text-foreground mt-6 mb-3">
-        4. Ignoring Risk Management
+        4. Ignoring risk management
       </h3>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        New traders focus obsessively on entries and almost entirely ignore risk. They do not set
-        stop losses. They size positions based on how much money they want to make rather than how
-        much they can afford to lose. They risk 10% of their account on a single trade and wonder
-        why three consecutive losses put them in a hole they cannot climb out of.
+        New traders tend to study entries and neglect risk. They trade without stop losses, and
+        they size positions by how much money they want to make instead of how much they can
+        afford to lose. Risk 10% of the account on every trade and three consecutive losses take
+        more than a quarter of it, which then needs a gain of over a third to win back.
       </p>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        <strong className="text-foreground">How journaling fixes it:</strong> Recording position
-        size, stop loss level, and actual risk per trade forces you to confront the numbers. Your
-        journal will calculate your average{' '}
+        <strong className="text-foreground">How journaling fixes it:</strong> Record position
+        size, stop loss level, and the money at risk on every trade (a{' '}
+        <Link to="/resources/position-size" className="text-primary underline underline-offset-4 hover:text-primary/80">
+          position size calculator
+        </Link>{' '}
+        gives the size for a fixed risk). Your journal can then work out your average{' '}
         <Link
           to="/glossary#risk-reward-ratio"
           className="text-primary underline underline-offset-4 hover:text-primary/80"
         >
           risk-reward ratio
         </Link>{' '}
-        and show whether you are risking too much relative to your potential reward. When you see
-        that your average loss is three times your average win, the math of why you are losing money
-        becomes inescapable.
+        and your average win against your average loss. If the average loss turns out to be three
+        times the average win, you need to win three trades in four just to break even.
       </p>
 
       <h3 className="text-base font-semibold text-foreground mt-6 mb-3">
-        5. Never Reviewing Your Trades
+        5. Never reviewing your trades
       </h3>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        Some traders do log their trades — and never look at them again. A journal without review is
-        like a medical test you never read the results of. The data is there, but it has zero impact
-        on your behavior because you never extracted the insights it contains.
+        Some traders log every trade and never look at the log again. That is like having a
+        medical test and never reading the results. The record exists and changes nothing about
+        how you trade.
       </p>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        <strong className="text-foreground">How journaling fixes it:</strong> The fix here is not
-        more logging — it is establishing a{' '}
+        <strong className="text-foreground">How journaling fixes it:</strong> More logging will
+        not help here. What helps is a{' '}
         <Link to="/blog/how-to-review-trades" className="text-primary underline underline-offset-4 hover:text-primary/80">
           weekly review routine
         </Link>
-        . Set aside 20-30 minutes every Sunday. Pull up your journal entries for the week. Look
+        . Set aside 20 to 30 minutes every Sunday. Pull up your journal entries for the week. Look
         for recurring mistakes, strategies that worked, and emotional patterns. Write down one
-        specific thing to improve next week. This single habit turns a static log into an active
-        learning tool.
+        specific thing to improve next week.
       </p>
 
-      <h2 className="text-2xl font-semibold text-foreground mt-8 mb-4">The Common Thread</h2>
+      <h2 className="text-2xl font-semibold text-foreground mt-8 mb-4">The common thread</h2>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        All five mistakes share a root cause: the trader is making decisions based on emotion and
-        instinct rather than evidence and process. Revenge trading is driven by anger. Overtrading
-        is driven by boredom or greed. No plan means no structure. Ignoring risk means ignoring
-        math. Skipping reviews means ignoring reality.
+        All five mistakes come from deciding in the moment with nothing to check the decision
+        against. Revenge trading follows anger and overtrading follows boredom or greed. Trading
+        with no plan, no risk limit or no review leaves no standard to compare a trade with.
       </p>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        A trading journal is the antidote to all of them because it introduces objectivity into a
-        process that is naturally subjective. You cannot argue with your own data. When your journal
-        shows a 23% win rate on afternoon trades, you either stop trading in the afternoon or you
-        accept that you are willfully losing money. There is no middle ground.
+        A trading journal supplies that standard, and it is hard to argue with your own numbers.
+        If your journal shows a 23% win rate on afternoon trades over a reasonable number of
+        trades, you can stop trading in the afternoon, trade smaller there, or find out what is
+        different about those hours. Carrying on unchanged is the one option the numbers rule out.
       </p>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        The traders who survive their first year are not the ones with the best strategies — they
-        are the ones who identified and eliminated their worst habits fastest. A journal is how you
-        do that. Start with the{' '}
+        You do not need a better strategy to start on any of this. Start with the{' '}
         <Link
           to="/blog/trading-journal-template"
           className="text-primary underline underline-offset-4 hover:text-primary/80"
         >
           trading journal template
         </Link>{' '}
-        to build consistent logging habits, and commit to reviewing your data weekly. The mistakes
-        will reveal themselves, and once you see them, you can fix them.
+        so that every trade is logged the same way, and commit to reviewing your data weekly. The
+        first mistake to work on is whichever of the five has cost you the most in your own record.
       </p>
       <p className="text-muted-foreground leading-relaxed mb-6">
-        Every profitable trader you admire made these exact same mistakes early on. The difference
-        is that they recognized them, documented them, and built systems to prevent them. Your
-        journal is that system.
+        Fix one at a time. Write a rule against it, count how often you break the rule each week,
+        and move to the next mistake when that count stays near zero.
       </p>
     </>
   );

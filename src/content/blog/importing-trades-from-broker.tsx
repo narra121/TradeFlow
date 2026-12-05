@@ -9,7 +9,7 @@ export default function ImportingTradesFromBroker() {
   return (
     <>
       <P>
-        Typing every fill by hand is the main reason traders give up on a journal. TradeQut&apos;s <em>Import</em> page takes the
+        You do not have to type every fill by hand to keep a journal. TradeQut&apos;s <em>Import</em> page takes the
         file your broker already gives you, or screenshots when there is no file, and shows every trade for review before
         anything is saved. This guide covers each route and what to check.
       </P>

@@ -111,7 +111,7 @@ export default function FoTradingChargesIndia() {
         ]}
       />
       <P>
-        Here charges took about 7% of the gross profit. On a ₹5 gain instead of ₹10 they would take about 15%. That is why
+        Here charges took about 7% of the gross profit. On a ₹5 gain instead of ₹10 they would take about 14%. That is why
         scalpers and high-frequency option sellers should look at net numbers per setup in{' '}
         <A to="/trading-journal-india">their journal</A>. SEBI measures losses after transaction costs for all individual
         F&amp;O traders; its figures are in <A to="/sebi-fo-study">the SEBI F&amp;O study, with sources</A>.

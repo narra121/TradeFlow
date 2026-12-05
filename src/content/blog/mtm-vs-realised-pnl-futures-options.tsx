@@ -5,7 +5,12 @@ export default function MtmVsRealisedPnlFuturesOptions() {
   return (
     <>
       <P>
-        One futures position can show three different profit and loss figures: the P&amp;L on your broker&apos;s positions
+        Mark to market (MTM) means valuing an open position at the latest settlement price instead of the price you
+        traded at. On NSE futures it happens every day: at each day-end an open position is marked to market at that
+        day&apos;s settlement price, and the change from the previous settlement is settled as the day&apos;s profit or loss.
+      </P>
+      <P>
+        That daily mark to market accounting is why one futures position can show three different profit and loss figures: the P&amp;L on your broker&apos;s positions
         page, the credit or debit for the day on the funds page, and the realised P&amp;L once you close. They measure the
         same trade from different starting points. Added up they agree; day by day they do not.
       </P>
