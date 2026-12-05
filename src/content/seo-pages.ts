@@ -49,7 +49,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'MT5 trading journal',
     parent: FOREX,
     publishedAt: '2026-11-15',
-    updatedAt: '2026-11-24',
+    updatedAt: '2026-12-05',
   },
   {
     path: '/mt4-trading-journal',
@@ -59,7 +59,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'MT4 trading journal',
     parent: FOREX,
     publishedAt: '2026-11-15',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-05',
   },
   {
     path: '/prop-firm-trading-journal',
@@ -226,7 +226,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Myfxbook alternative',
     parent: ALTERNATIVES,
     publishedAt: '2026-11-15',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-05',
   },
   {
     path: '/alternatives/fxblue',
