@@ -99,8 +99,12 @@ export function FirstRunPage({ tradeCount = 0 }: FirstRunPageProps) {
     };
     setErrors(next);
     if (next.name || next.balance) return;
+    await create(name.trim(), amount);
+  };
+
+  const create = async (accountName: string, amount: number) => {
     try {
-      const account = await createAccount({ name: name.trim(), broker: 'Other', type: 'personal', status: 'active', balance: amount, initialBalance: amount, currency }).unwrap();
+      const account = await createAccount({ name: accountName, broker: 'Other', type: 'personal', status: 'active', balance: amount, initialBalance: amount, currency }).unwrap();
       setAnnounce('Account created');
       if (heldFile) return handOff(heldFile, account.id);
       window.setTimeout(() => dropZone.current?.focus(), 0);
@@ -179,6 +183,9 @@ export function FirstRunPage({ tradeCount = 0 }: FirstRunPageProps) {
                 </Button>
               </div>
               {errors.form && <p role="alert" className="text-13 text-error">{errors.form}</p>}
+              <Button type="button" variant="ghost" size="sm" disabled={creating} onClick={() => create(DEFAULT_ACCOUNT_NAME, 0)} className="-ml-3 text-muted-foreground [@media(pointer:coarse)]:h-11">
+                {`Skip: use "${DEFAULT_ACCOUNT_NAME}" with a 0 balance`}
+              </Button>
             </form>
           )}
         </li>
@@ -195,7 +202,9 @@ export function FirstRunPage({ tradeCount = 0 }: FirstRunPageProps) {
               <button ref={dropZone} type="button" onClick={() => fileInput.current?.click()} className="inline-flex min-h-8 items-center gap-2 rounded-sm align-middle font-medium text-primary hover:underline max-md:min-h-11">
                 <Upload className="h-4 w-4" aria-hidden="true" /> Choose files
               </button>
-              <span className="text-muted-foreground"> or drop a broker export or screenshots here</span>
+              <span className="text-muted-foreground [@media(pointer:coarse)]:hidden"> or drop a broker export or screenshots here</span>
+              {/* Phones rarely hold a broker export; the screenshot path (AI extraction) is the one a phone user can take now. */}
+              <span className="hidden text-muted-foreground [@media(pointer:coarse)]:inline"> such as screenshots of your broker app&apos;s order or trade history, or a broker export</span>
               <input ref={fileInput} type="file" accept={ACCEPT} className="sr-only" tabIndex={-1} aria-label="Choose a broker file or screenshots" onChange={(e) => { takeFile(e.target.files?.[0]); e.target.value = ''; }} />
               <p className="mt-1 text-xs text-muted-foreground">{`${sourceNames.join(' · ')} · any CSV`}</p>
             </div>

@@ -542,23 +542,43 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'best-free-trading-journal',
     title: 'Best free trading journal: what free plans really include',
     description:
-      'Free trading journal plans compared on the limits that matter: monthly imports, accounts, asset classes and review tools. Read from vendor pages, November 2026.',
+      "Which trading journals are really free in December 2026, and the catch with each: limits, asset classes, imports and analytics for 12 options, read on each vendor's own pricing page.",
     tags: ['comparison', 'journaling', 'free'],
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-14',
-    readingTime: 5,
+    updatedAt: '2026-12-05',
+    readingTime: 12,
     summary:
-      'A spreadsheet is free but manual. TradesViz Basic is free with 3,000 executions a month and one account. TradeQut has no free plan: a 14-day free trial with every Pro feature, then read-only without Pro. Test two tools with your own broker file before choosing.',
+      'As of December 2026, seven trading journals stay free, each with a catch. TradesViz Basic: 3,000 executions a month, one account, stocks only. Tradervue Basic: 30 trades a month. Trademetria Free: 30 orders a month. Kinfo: full history is paid. Myfxbook and FX Blue: account statistics, not notes. TradeNote: self-hosted. A spreadsheet is unlimited but manual. TraderSync, TradeZella, Edgewonk and TradeQut have no free plan; TradeQut has a 14-day free trial, then $4.99 a month.',
     faq: [
       {
         question: 'Is there a completely free trading journal?',
         answer:
-          'A spreadsheet is free without limits but needs manual work. TradesViz has a free plan with limits; TradeQut has a 14-day free trial and then needs Pro to add or edit trades. Limits change, so confirm on each vendor page.',
+          'Yes, with limits. A spreadsheet is free without limits but manual. TradesViz Basic (3,000 executions a month, stocks only), Tradervue Basic (30 trades a month), Trademetria Free (30 orders a month) and Kinfo have free plans. Myfxbook and FX Blue are free for trading-account statistics, and TradeNote is free if you host it yourself. Read on vendor pages on 5 December 2026.',
       },
       {
-        question: 'What should a free trading journal include?',
+        question: 'What is the best free trading journal app?',
         answer:
-          'At least manual trade entry, notes and tags, a calendar or equity view and win rate, profit factor and drawdown. Check monthly import and account limits.',
+          'It depends on what you trade. For stocks, TradesViz Basic has the largest stated monthly cap of the free plans: 3,000 executions a month on one account. For futures or forex with notes, Tradervue Basic and Trademetria Free allow 30 trades or orders a month. For MetaTrader account statistics, Myfxbook and FX Blue are free. Kinfo and TradesViz list iOS and Android apps.',
+      },
+      {
+        question: 'Is TradesViz free?',
+        answer:
+          'TradesViz has a free Basic plan that its pricing page calls free forever with no credit card required: 3,000 executions a month, one trading account and stocks only. Options, futures, forex and crypto need Pro or Platinum, which have a 7-day free trial (read 5 December 2026).',
+      },
+      {
+        question: 'Is Tradervue free?',
+        answer:
+          'Tradervue has a free Basic plan: up to 30 trades a month in stocks, options, futures and forex, with basic journaling and reporting. Broker Sync, multiple accounts and export to Excel start at Silver, $29.95 a month. The free plan is listed on the phone layout of its pricing page (read 5 December 2026).',
+      },
+      {
+        question: 'Is there a free trading journal for Indian traders?',
+        answer:
+          "For NSE F&O, the free option without a cap is a spreadsheet, such as TradeQut's free NSE F&O Excel template with estimated charges. TradesViz lists India as a supported market, but its free plan is stocks only. Trademetria Free takes Zerodha and Dhan files within 30 orders a month. TradeQut imports Zerodha, Dhan, Upstox, Angel One and Groww files in a 14-day free trial, then costs ₹499 a month.",
+      },
+      {
+        question: 'Is there a free trading journal for MT4 and MT5?',
+        answer:
+          'Myfxbook and FX Blue are free and read a MetaTrader account automatically, but they report account statistics, not per-trade notes. For a journal with notes, Tradervue and Trademetria both list MT4 and MT5 among their platforms and have free plans of 30 trades and 30 orders a month, and self-hosted TradeNote imports MetaTrader 5 files. TradeQut imports MT4 and MT5 reports during its 14-day free trial.',
       },
     ],
     content: () => import('./best-free-trading-journal'),
@@ -632,12 +652,12 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: 'mt5-trading-journal',
-    title: 'How to export MT5 trade history for a journal',
+    title: 'MT5 trading journal: how to export your trade history',
     description:
       'Export the MetaTrader 5 history report, check server time, commission and swap, and journal forex and prop-firm trades with the right fields.',
     tags: ['forex', 'mt5', 'prop-trading', 'import'],
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-24',
+    updatedAt: '2026-12-05',
     readingTime: 5,
     summary:
       "In MetaTrader 5 open the Toolbox History tab, choose a period, right-click and pick Report. Report times are in broker server time, and commission and swap are separate columns. Journal pair, stop, risk in money, session and your firm's loss limits.",

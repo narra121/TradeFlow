@@ -108,6 +108,14 @@ describe('FirstRunPage', () => {
     await waitFor(() => expect(screen.getByRole('button', { name: /Choose files/ })).toHaveFocus());
   });
 
+  it('skips step 1 in one tap: a default-named account with a 0 balance in the billing currency', async () => {
+    createAccount.mockResolvedValue({ id: 'a9', name: 'My trading account' });
+    wrap(<FirstRunPage />);
+    await userEvent.click(screen.getByRole('button', { name: /^Skip: use "My trading account"/ }));
+    expect(createAccount).toHaveBeenCalledWith({ name: 'My trading account', broker: 'Other', type: 'personal', status: 'active', balance: 0, initialBalance: 0, currency: 'INR' });
+    expect(await screen.findByText('Account created')).toBeInTheDocument();
+  });
+
   it('keeps the currency the user picked when the billing currency resolves later', async () => {
     createAccount.mockResolvedValue({ id: 'a9', name: 'FTMO' });
     // jsdom lacks what Radix Select needs to open

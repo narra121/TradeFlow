@@ -41,7 +41,7 @@ export const COMPETITORS: Competitor[] = [
     summary: 'A US-focused trading journal with broker auto-sync, in three paid tiers.',
     table: { free: 'None advertised', price: `From ${listPrice('tradezella', 'Essential', 'month')}/month`, connection: 'Automatic sync' },
     facts: [
-      'Paid plans only: Essential $35/month ($26/month billed $315 a year), Pro $59/month ($44/month billed $531 a year), Ultra $99/month ($74/month billed $891 a year).',
+      'Paid plans only: Essential $35/month ($26/month billed $315 a year), Pro $59/month ($44.25/month billed $531 a year), Ultra $99/month ($74/month billed $891 a year).',
       'The pricing page advertises no free plan and no free trial.',
       'Every plan lists "500+ broker and prop firm integrations", with trade import by auto-sync, upload or manual entry.',
       'Connected accounts: 1 active account on Essential, up to 50 on Pro, unlimited on Ultra.',
@@ -129,13 +129,13 @@ export const COMPETITORS: Competitor[] = [
     summary: 'A feature-rich trading journal with a free plan and India listed as a supported market.',
     table: {
       free: 'Free plan (stocks only, 1 account)',
-      price: `From ${listPrice('tradesviz', 'Pro', 'month')}/month (₹980 in the promotion to 30 Nov 2026)`,
+      price: `From ${listPrice('tradesviz', 'Pro', 'month')}/month (₹980 with code TVBF26 to 7 Dec 2026)`,
       connection: 'See vendor page',
     },
     facts: [
       'A free plan ("Basic", free forever, no card): 3,000 executions per month, 1 trading account, stocks only, P&L-only calendar data.',
       'Paid plans on the INR price list: Pro ₹1,400/month (₹1,050/month billed yearly) and Platinum ₹2,300/month (₹1,708.33/month billed yearly), each with a 7-day free trial.',
-      'On 12 Nov 2026 the page showed a 30% promotion (code TVBF26, 12 to 30 Nov 2026): Pro ₹980/month or ₹735/month billed yearly, Platinum ₹1,610/month or ₹1,195.83/month billed yearly.',
+      'On 5 Dec 2026 the page showed a 30% promotion (code TVBF26, 12 Nov to 7 Dec 2026, marked as extended): Pro ₹980/month or ₹735/month billed yearly, Platinum ₹1,610/month or ₹1,195.83/month billed yearly.',
       'India is listed among supported markets, and a TradesViz help page describes importing the Zerodha tradebook CSV for stocks and F&O, with re-imports not duplicating data.',
       'For MetaTrader its pages (read 15 Nov 2026) describe MT4 and MT5 HTML import, MT4 sync by FTP and MT5 sync by investor password; forex needs a paid plan, as the free plan is stocks only.',
     ],
@@ -177,7 +177,7 @@ export const COMPETITORS: Competitor[] = [
       'Paid plans on the pricing page: Silver $29.95/month and Gold $49.95/month; Gold is labelled "Most popular".',
       'A free Basic plan with up to 30 trades a month (basic journaling, reporting and sharing) is listed on the pricing page as served to phones; the desktop layout lists only Silver and Gold.',
       'Both paid plans list unlimited trade imports and broker sync.',
-      'New users can start a trial of Silver or Gold; the page says the card is charged when the trial ends unless you switch to a free plan first.',
+      'New users can start a 7-day trial of Silver or Gold; the page says the card is charged when the trial ends unless you switch to a free plan first.',
     ],
     strongerAt: [
       'Broker sync and imports from many brokers; TradeQut imports files today and automatic sync is planned.',
@@ -188,7 +188,7 @@ export const COMPETITORS: Competitor[] = [
       'MetaTrader 4/5 report import with commission and swap in the fees, plus Zerodha, Dhan, Upstox, Angel One and Groww files with estimated Indian charges per trade; pricing in USD or INR.',
       'Rule tracking that records when you broke each rule and what the breaks cost.',
     ],
-    unverified: ['The pricing page read on 21 Nov 2026 states no yearly price and not how long the Silver and Gold trial lasts.'],
+    unverified: ['The pricing page read on 5 Dec 2026 states no yearly price.'],
     extraSources: [
       {
         label: 'Tradervue pricing page as served to phones (lists the free Basic plan)',

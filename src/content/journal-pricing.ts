@@ -197,11 +197,11 @@ export const JOURNAL_PRICING: JournalPricing[] = [
     currency: 'USD',
     pricingUrl: 'https://www.tradervue.com/site/pricing',
     pricingLabel: 'Tradervue pricing page',
-    checked: '2026-11-21',
+    checked: '2026-12-05',
     hasFreePlan: true,
-    freeShort: 'Free Basic plan (30 trades a month); trial of Silver and Gold',
+    freeShort: 'Free Basic plan (30 trades a month); 7-day trial of Silver and Gold',
     freeOrTrial:
-      'Free Basic plan, up to 30 trades a month (listed on the phone layout of the pricing page). New users choosing Silver or Gold get a trial; the card is charged when it ends unless they switch to a free plan.',
+      'Free Basic plan, up to 30 trades a month (listed on the phone layout of the pricing page). New users choosing Silver or Gold get a 7-day trial; the card is charged when it ends unless they switch to a free plan.',
     plans: [
       { name: 'Basic', monthly: 0 },
       { name: 'Silver', monthly: 29.95 },
@@ -209,7 +209,7 @@ export const JOURNAL_PRICING: JournalPricing[] = [
     ],
     limits: 'Silver and Gold: unlimited trade imports and trading accounts, with broker sync.',
     promotions: [],
-    notStated: ['a yearly price', 'the length of the Silver and Gold trial'],
+    notStated: ['a yearly price'],
     extraSources: [
       {
         label: 'Tradervue pricing page as served to phones, which lists the free Basic plan (desktop browsers are sent to /site/pricing/, which lists Silver and Gold only)',
@@ -239,8 +239,8 @@ export const JOURNAL_PRICING: JournalPricing[] = [
     currencyNote: 'Indian rupees, as the page showed them when read from India.',
     promotions: [
       {
-        seen: '2026-11-21',
-        text: '30% discount with code TVBF26 from 12 to 30 Nov 2026: Pro ₹980 a month or ₹735 a month billed yearly, Platinum ₹1,610 a month or ₹1,195.83 a month billed yearly. A banner adds a free one-year EZstockscreener subscription with yearly plans.',
+        seen: '2026-12-05',
+        text: '30% discount with code TVBF26 from 12 Nov to 7 Dec 2026 (marked as extended): Pro ₹980 a month or ₹735 a month billed yearly, Platinum ₹1,610 a month or ₹1,195.83 a month billed yearly. A banner adds a free one-year EZstockscreener subscription with yearly plans.',
         url: 'https://www.tradesviz.com/pricing/',
       },
     ],
@@ -261,7 +261,7 @@ export const JOURNAL_PRICING: JournalPricing[] = [
     freeOrTrial: 'Neither a free plan nor a free trial is stated on the pricing page.',
     plans: [
       { name: 'Essential', monthly: 35, yearlyTotal: 315, yearlyPerMonth: 26 },
-      { name: 'Pro', monthly: 59, yearlyTotal: 531, yearlyPerMonth: 44 },
+      { name: 'Pro', monthly: 59, yearlyTotal: 531, yearlyPerMonth: 44.25 },
       { name: 'Ultra', monthly: 99, yearlyTotal: 891, yearlyPerMonth: 74 },
     ],
     limits: 'Active trading accounts: 1 on Essential, up to 50 on Pro, unlimited on Ultra.',

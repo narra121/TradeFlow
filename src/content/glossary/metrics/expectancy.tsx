@@ -6,7 +6,7 @@ export const EXPECTANCY: MetricTerm = {
   path: '/glossary/expectancy',
   name: 'Expectancy',
   inText: 'expectancy',
-  title: 'Trading expectancy: definition, formula and calculator',
+  title: 'Expectancy calculator for trading: formula and examples',
   description:
     'Expectancy is the average result per trade, in money or in R. The formula, a ten-trade example with a break-even trade, and a calculator for both units.',
   definition:
