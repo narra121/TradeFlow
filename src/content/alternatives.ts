@@ -53,7 +53,7 @@ export const COMPETITORS: Competitor[] = [
     ],
     tradequtFits: [
       `A 14-day free trial with every Pro feature and no card, then Pro at ${usdMonth}/month or ${inrMonth}/month rather than $35 and up.`,
-      'MT4 and MT5 report import with commission, taxes and swap in the fees and no investor password, plus Zerodha, Dhan, Upstox, Angel One and Groww files with estimated Indian charges per trade.',
+      'MT4 and MT5 report import with commission, taxes and swap in the fees and no investor password, plus Zerodha, Dhan, Upstox, Angel One and Groww files with Indian charges per trade (read from the Dhan report, estimated for the others).',
       'Rule tracking that records when you broke each rule and what the breaks cost.',
     ],
     extraSources: [
@@ -185,7 +185,7 @@ export const COMPETITORS: Competitor[] = [
     ],
     tradequtFits: [
       `A 14-day free trial with every Pro feature and no card, then Pro at ${usdMonth}/month or ${inrMonth}/month.`,
-      'MetaTrader 4/5 report import with commission and swap in the fees, plus Zerodha, Dhan, Upstox, Angel One and Groww files with estimated Indian charges per trade; pricing in USD or INR.',
+      'MetaTrader 4/5 report import with commission and swap in the fees, plus Zerodha, Dhan, Upstox, Angel One and Groww files with Indian charges per trade (read from the Dhan report, estimated for the others); pricing in USD or INR.',
       'Rule tracking that records when you broke each rule and what the breaks cost.',
     ],
     unverified: ['The pricing page read on 5 Dec 2026 states no yearly price.'],
@@ -234,7 +234,7 @@ export const COMPETITORS: Competitor[] = [
     tradequtFits: [
       `A 14-day free trial with every Pro feature and no card, then Pro at ${usdMonth}/month or ${usdYear}/year.`,
       'No FTP setup: upload the MT4 or MT5 report, with commission, taxes and swap in the fees.',
-      `Pricing in INR (${inrMonth}/month or ${inrYear}/year), and import of Zerodha, Dhan, Upstox, Angel One and Groww files with estimated Indian charges per trade.`,
+      `Pricing in INR (${inrMonth}/month or ${inrYear}/year), and import of Zerodha, Dhan, Upstox, Angel One and Groww files with Indian charges per trade (read from the Dhan report, estimated for the others).`,
       'Rule tracking that records when you broke each rule and what the breaks cost.',
     ],
     extraSources: [{ label: 'Edgewonk blog: MetaTrader sync', url: 'https://edgewonk.com/blog/metatrader-sync-edgewonk', checked: '2026-11-15' }],

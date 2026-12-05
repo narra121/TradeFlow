@@ -69,13 +69,13 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Prop firm trading journal',
     parent: FOREX,
     publishedAt: '2026-11-15',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-05',
   },
   {
     path: INDIA.path,
     title: 'Trading Journal for India: F&O, Zerodha Import | TradeQut',
     description:
-      `A trading journal for Indian traders: import Zerodha, Dhan, Upstox, Angel One and Groww files, see P&L after estimated charges, track rules. ${inrMonth} a month.`,
+      `A trading journal for Indian traders: import Zerodha, Dhan, Upstox, Angel One and Groww files, see P&L after charges, track rules. ${inrMonth} a month.`,
     label: INDIA.label,
     publishedAt: '2026-11-11',
     updatedAt: '2026-11-14',
@@ -88,7 +88,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'F&O trading journal',
     parent: INDIA,
     publishedAt: '2026-11-14',
-    updatedAt: '2026-11-14',
+    updatedAt: '2026-12-05',
   },
   {
     path: '/sebi-fo-study',
@@ -98,7 +98,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'SEBI F&O study',
     parent: INDIA,
     publishedAt: '2026-11-15',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-05',
   },
   {
     path: '/zerodha-trading-journal',
@@ -148,7 +148,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Dhan trading journal',
     parent: INDIA,
     publishedAt: '2026-11-14',
-    updatedAt: '2026-11-24',
+    updatedAt: '2026-12-05',
   },
   {
     path: '/import-trades-from-screenshot',
