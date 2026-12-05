@@ -5,8 +5,12 @@ export default function FoTradingChargesIndia() {
     <>
       <H2>The charges on one F&amp;O trade</H2>
       <P>
-        Every executed F&amp;O order pays several charges on top of the price. They are small per trade and large over a
-        year, which is why a journal should record <strong>net</strong> P&amp;L, not just price difference.
+        Across its buy and its sell, an F&amp;O trade pays several charges on top of the price: brokerage, STT,
+        exchange transaction charges, a SEBI turnover fee, GST and stamp duty. Two of them fall on one side only. In F&amp;O, STT is
+        charged on the sell side, not on the buy side. The seller pays STT on futures, calculated on the traded value, and
+        STT on options, calculated on the premium. A buyer pays STT only when an option is exercised, on its intrinsic
+        value. Stamp duty is charged on the buy side only. Each charge is small on one trade, and together they add up over
+        a year, so a journal should record <strong>net</strong> P&amp;L after charges as well as the price difference.
       </P>
       <UL>
         <li>
