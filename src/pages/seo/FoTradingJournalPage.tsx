@@ -17,7 +17,7 @@ const FAQ = [
   {
     question: 'Does TradeQut calculate STT and other charges on options?',
     answer:
-      "It estimates them. For files imported from Zerodha, Dhan, Upstox, Angel One and Groww, TradeQut estimates brokerage from the broker's standard plan, and STT, the NSE transaction charge and IPFT contribution, SEBI fee, stamp duty and GST from a dated table of rates, so each trade gets the rates of its own date, including the STT changes of 1 April 2023, 1 October 2024 and 1 April 2026. For NSE trades from 1 October 2024 those statutory charges use the rates in force on the trade date. For older trades the transaction charge is an approximation, because NSE then charged it by each broker's monthly volume, and small differences in the SEBI fee and GST are possible. STT on an option exercised at expiry is not included. Your contract note is the authoritative figure.",
+      "It records them on each trade. Dhan's Global Transaction Report lists the charges, so for Dhan files TradeQut takes them from the report. For files imported from Zerodha, Upstox, Angel One and Groww, TradeQut estimates brokerage from the broker's standard plan, and STT, the NSE transaction charge and IPFT contribution, SEBI fee, stamp duty and GST from a dated table of rates, so each trade gets the rates of its own date, including the STT changes of 1 April 2023, 1 October 2024 and 1 April 2026. For NSE trades from 1 October 2024 those statutory charges use the rates in force on the trade date. For older trades the transaction charge is an approximation, because NSE then charged it by each broker's monthly volume, and small differences in the SEBI fee and GST are possible. STT on an option exercised at expiry is not included. Your contract note is the authoritative figure.",
   },
   {
     question: 'Can I see my expiry-day trades separately?',
@@ -77,7 +77,8 @@ export default function FoTradingJournalPage() {
         tradebooks list fills, not charges, so TradeQut estimates brokerage, STT, exchange transaction charges, SEBI fee,
         stamp duty and GST for each imported trade from a dated rate table (see the FAQ below for how exact that is for older
         trades). The arithmetic, with a worked
-        example, is in <A to="/blog/fo-trading-charges-india">F&amp;O charges in India</A>. SEBI&apos;s figures on how many
+        example, is in <A to="/blog/fo-trading-charges-india">F&amp;O charges in India</A>, and STT by the date it applied, with the other statutory charges, is in{' '}
+        <A to="/resources/fo-charges-rates">STT and F&amp;O charge rates</A>. SEBI&apos;s figures on how many
         individual F&amp;O traders lose money after costs are in <A to="/sebi-fo-study">the SEBI F&amp;O study, with sources</A>.
       </P>
       <Callout title="Estimates, not your contract note">

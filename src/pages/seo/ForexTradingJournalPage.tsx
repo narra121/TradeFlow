@@ -14,7 +14,7 @@ const FAQ: FaqItem[] = [
   {
     question: 'What is the best way to keep a forex trading journal?',
     answer:
-      'Record every trade with the pair, direction, lots, entry, exit, stop and target, the commission and swap, the session and the setup, plus any mistake and one line on why you took it. Importing the platform\'s report saves the typing and the errors; the why is the part you add. Review once a week by pair, session and setup.',
+      'Record every trade with the pair, direction, lots, entry, exit, stop and target, the commission and swap, the session and the setup, plus any mistake and one line on why you took it. Importing the platform\'s report saves the typing and the errors, and leaves you to add the reason for each trade. Review once a week by pair, session and setup.',
   },
   {
     question: 'Can TradeQut import my MT4 or MT5 history?',
@@ -58,9 +58,10 @@ export default function ForexTradingJournalPage() {
         Forex trading journal: MT4 and MT5 import, sessions and prop accounts
       </h1>
       <ShortAnswer>
-        Upload your MetaTrader 4 or 5 report and TradeQut records every closed trade with its lots, stop and target, and commission and swap in the fees.
-        Tag the session and setup, mark the rules you broke, and see which pairs, sessions, hours and habits make or lose money. No investor password or
-        EA. {TRIAL_DAYS}-day free trial, then {usdMonth} a month.
+        TradeQut builds a forex trading journal from your MetaTrader history. Upload the MetaTrader 4 or 5 report and it records every closed trade with
+        its lots, stop and target, with commission and swap counted in the fees. You tag the session and setup and mark the rules you broke, and Analytics
+        shows which pairs, sessions, hours and habits make or lose money. There is no investor password or EA to set up. The {TRIAL_DAYS}-day free trial
+        needs no card, and after it Pro is {usdMonth} a month.
       </ShortAnswer>
       <P>{PRODUCT_DEFINITION}</P>
 
@@ -149,6 +150,11 @@ export default function ForexTradingJournalPage() {
         the trades that broke them; Analytics shows what the breaks cost. TradeQut does not read live equity or warn you before a limit; the{' '}
         <A to="/prop-firm-trading-journal">prop firm trading journal</A> page explains what it does and does not track.
       </P>
+      <P>
+        If you trade from India: the Reserve Bank of India publishes an Alert List of entities that are not authorised to deal in forex under FEMA or to
+        run a forex electronic trading platform. RBI says the list is not exhaustive, so an entity missing from it should not be assumed to be authorised.
+        Check RBI&apos;s current list before you open an account with a broker or a prop firm. TradeQut recommends no firm or broker.
+      </P>
 
       <H2>How it compares</H2>
       <P>
@@ -156,7 +162,8 @@ export default function ForexTradingJournalPage() {
         Edgewonk sync MetaTrader accounts and cost more; TraderSync lists forex on every plan from $29.95 a month. Each comparison gives the date the vendor
         pages were read and where that product is stronger: <A to="/alternatives/myfxbook">Myfxbook</A>, <A to="/alternatives/fxblue">FX Blue</A>,{' '}
         <A to="/alternatives/tradersync">TraderSync</A>, <A to="/alternatives/tradezella">TradeZella</A>, <A to="/alternatives/tradesviz">TradesViz</A>{' '}
-        and <A to="/alternatives/edgewonk">Edgewonk</A>.
+        and <A to="/alternatives/edgewonk">Edgewonk</A>. The list prices are side by side in{' '}
+        <A to="/trading-journal-pricing">trading journal pricing compared</A>.
       </P>
 
       <H2>What TradeQut does not do</H2>
@@ -181,6 +188,8 @@ export default function ForexTradingJournalPage() {
         items={[
           { label: 'MetaTrader 4 Help: Account History', url: 'https://www.metatrader4.com/en/trading-platform/help/overview/terminal/terminal_account_history', checked: '2026-11-15' },
           { label: 'MetaTrader 5 Help: Trading Report', url: 'https://www.metatrader5.com/en/terminal/help/trading_advanced/history_report', checked: '2026-11-15' },
+          { label: 'RBI: Alert List of unauthorised forex platforms', url: 'https://rbi.org.in/scripts/bs_viewcontent.aspx?Id=4235', checked: '2026-12-05' },
+          { label: 'RBI press release: Alert List of entities not authorised to deal in forex (7 September 2022)', url: 'https://www.rbi.org.in/commonman/english/scripts/PressReleases.aspx?Id=3368', checked: '2026-12-05' },
         ]}
       />
       <Disclaimer>

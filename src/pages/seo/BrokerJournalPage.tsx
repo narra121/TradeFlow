@@ -34,7 +34,10 @@ export function BrokerJournalPage({ id }: { id: BrokerPage['id'] }) {
 
       <H2>What the {b.name} file contains</H2>
       <P>
-        The file is a list of executions, one row per fill. These are the columns TradeQut looks for in a {b.name}{' '}
+        {b.chargesFromReport
+          ? `The file is a statement of transactions: each contract's buys, sells and charges, by day.`
+          : 'The file is a list of executions, one row per fill.'}{' '}
+        These are the columns TradeQut looks for in a {b.name}{' '}
         {b.fileName}:
       </P>
       <Table
@@ -42,10 +45,18 @@ export function BrokerJournalPage({ id }: { id: BrokerPage['id'] }) {
         head={['Column in the file', 'Used for']}
         rows={b.columns.map((c) => [<code key={c}>{c}</code>, columnUse(c)])}
       />
+      {b.chargesFromReport && (
+        <P>
+          The report lists the charges on each row, but not the reason you took the trade. TradeQut reads the charges
+          and gives you fields for the reason.
+        </P>
+      )}
+      {!b.chargesFromReport && (
       <P>
         Two things are not in the file: the charges on each trade, and the reason you took it. TradeQut estimates the
         first and gives you fields for the second.
       </P>
+      )}
 
       <H2>What TradeQut does with it</H2>
       <img
@@ -63,6 +74,14 @@ export function BrokerJournalPage({ id }: { id: BrokerPage['id'] }) {
           XLSX, up to 4 MB).
         </li>
         <li>Buys and sells of the same instrument are paired into trades, each with an entry, an exit and a quantity.</li>
+        {b.chargesFromReport && (
+          <li>
+            The charges are taken from the report&apos;s Brokerage, GST, STT, SEBI Fees, Stamp Duty, Txn. Charges and Oth.
+            Charges columns and saved as each trade&apos;s fees, so P&amp;L is net of what {b.name} charged. The charges are
+            explained in <A to="/blog/fo-trading-charges-india">F&amp;O charges in India</A>.
+          </li>
+        )}
+        {!b.chargesFromReport && (
         <li>
           Brokerage on {b.name}&apos;s standard plan, STT, exchange transaction charges and the NSE IPFT contribution, SEBI fee,
           stamp duty and GST are estimated for each trade from a dated table of rates and saved as its fees, so P&amp;L is net.
@@ -71,15 +90,24 @@ export function BrokerJournalPage({ id }: { id: BrokerPage['id'] }) {
           option exercised at expiry is not included. The charges are
           explained in <A to="/blog/fo-trading-charges-india">F&amp;O charges in India</A>.
         </li>
+        )}
         <li>
           You review every row before saving: <em>Ready</em>, <em>Needs a fix</em> or <em>Already imported</em>. Importing
           an overlapping date range again does not create duplicates.
         </li>
       </OL>
+      {b.chargesFromReport && (
+        <Callout title={`Charges from your ${b.name} report`}>
+          Charges are the amounts listed in the {b.name} report you upload. A row whose charge cells are empty gets estimated
+          charges from the rate table instead. Your contract note stays the authoritative record.
+        </Callout>
+      )}
+      {!b.chargesFromReport && (
       <Callout title="Estimates, not your contract note">
         Charges are calculated from published rates, not read from {b.name}. Your contract note is the authoritative
         figure.
       </Callout>
+      )}
 
       {b.extraSections?.map((s) => (
         <section key={s.heading}>

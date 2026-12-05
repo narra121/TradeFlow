@@ -11,7 +11,7 @@ const FAQ: FaqItem[] = [
   {
     question: 'What should a prop firm trading journal track?',
     answer:
-      'Every trade with its size, stop and risk in money, the day\'s running result against the daily loss limit, the account against its overall limit, and the setup and any rule you broke. Most failed challenges end on one bad day or one oversized trade, so the journal has to show which habits lead there.',
+      'Every trade with its size, stop and risk in money, the day\'s running result against the daily loss limit, the account against its overall limit, and the setup and any rule you broke. A challenge is lost when either limit is breached, so one bad day or one oversized trade can end it, and the journal has to show which habits lead there.',
   },
   {
     question: 'Does TradeQut track my prop firm\'s daily loss and drawdown limits?',
@@ -47,16 +47,17 @@ export default function PropFirmTradingJournalPage() {
         Prop firm trading journal: challenges, funded accounts and the rules you break
       </h1>
       <ShortAnswer>
-        Keep each challenge and funded account apart with its status, import the MT4 or MT5 report or screenshots of the trade list, write the firm&apos;s
-        limits as your rules and see which habits cost money. TradeQut does not track your live equity or warn you before a limit; the free{' '}
+        TradeQut is a prop firm trading journal that works from your closed trades. It keeps each challenge and funded account apart with its status. You
+        import the MT4 or MT5 report or screenshots of the trade list, write the firm&apos;s limits as your rules, and Analytics shows which habits cost
+        money. TradeQut does not track your live equity or warn you before a limit; the free{' '}
         <A to="/resources/prop-firm-drawdown-calculator">drawdown calculator</A> works out today&apos;s room.
       </ShortAnswer>
 
       <H2>Why challenges fail, and what a journal can show</H2>
       <P>
-        A challenge has a profit target and two ways to lose: a daily loss limit and an overall maximum loss, static or trailing. The limits are known in
-        advance, so the failures are rarely about the strategy. They come from a size that was too big for the room left, a revenge trade after a loss, or
-        trading on after the day was already bad. Those are habits, and a journal is how you see them:
+        A challenge has a profit target and two ways to lose: a daily loss limit and an overall maximum loss, static or trailing. Both limits are known
+        before you place a trade, so a breach is the result of trades you chose to take, such as one sized too big for the room left, a revenge trade after
+        a loss, or one taken after the day was already bad. A journal shows how often you take trades like these and what they cost:
       </P>
       <UL>
         <li>Trades opened within minutes of a loss, and their result against your other trades.</li>
@@ -89,7 +90,8 @@ export default function PropFirmTradingJournalPage() {
         clock time, open trades counted or not, and the overall limit static or trailing. The{' '}
         <A to="/resources/prop-firm-drawdown-calculator">prop firm drawdown calculator</A> takes each of those choices and gives the room left today and the
         lot size that fits at your stop. FTMO, for example, describes on its Trading Objectives page a 5% daily and 10% static maximum loss for the 2-Step
-        challenge, and a 3% daily and 10% end-of-day trailing maximum loss for the 1-Step (read 15 November 2026).
+        challenge, and a 3% daily and 10% end-of-day trailing maximum loss for the 1-Step (read 15 November 2026). FTMO appears here only to show how
+        such rules are written. TradeQut recommends no firm.
       </P>
       <Table
         caption="Which tool answers which question"
@@ -111,6 +113,11 @@ export default function PropFirmTradingJournalPage() {
         It does not connect to the firm, read live equity, or warn you before a daily or overall limit; the firm&apos;s dashboard is the authority on a
         breach. Automatic sync is planned, not available. It records your closed trades and shows what led to the results.
       </Callout>
+      <Callout title="If you trade from India">
+        The Reserve Bank of India publishes an Alert List of entities that are not authorised to deal in forex under FEMA or to run a forex electronic
+        trading platform. RBI says the list is not exhaustive, so an entity missing from it should not be assumed to be authorised. Check RBI&apos;s
+        current list before you open an account with a firm. TradeQut recommends no firm or broker.
+      </Callout>
 
       <H2>Other journals for prop traders</H2>
       <P>
@@ -129,6 +136,8 @@ export default function PropFirmTradingJournalPage() {
         items={[
           { label: 'FTMO: Trading Objectives (page modified 2 Nov 2026)', url: 'https://ftmo.com/en/trading-objectives/', checked: '2026-11-15' },
           { label: 'Myfxbook Help: Prop Shield', url: 'https://www.myfxbook.com/help/knowledge-base/prop-shield/', checked: '2026-11-15' },
+          { label: 'RBI: Alert List of unauthorised forex platforms', url: 'https://rbi.org.in/scripts/bs_viewcontent.aspx?Id=4235', checked: '2026-12-05' },
+          { label: 'RBI press release: Alert List of entities not authorised to deal in forex (7 September 2022)', url: 'https://www.rbi.org.in/commonman/english/scripts/PressReleases.aspx?Id=3368', checked: '2026-12-05' },
         ]}
       />
       <Disclaimer>
