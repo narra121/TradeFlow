@@ -30,7 +30,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
       `A 14-day free trial with every Pro feature and no card, then Pro at ${usdMonth}/month or ${usdYear}/year (${inrMonth}/month or ${inrYear}/year in India). Currency and cancel FAQ.`,
     label: 'Pricing',
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-05',
   },
   {
     path: FOREX.path,
@@ -246,7 +246,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Trading journal pricing compared',
     parent: ALTERNATIVES,
     publishedAt: '2026-11-21',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-12-05',
   },
 ];
 

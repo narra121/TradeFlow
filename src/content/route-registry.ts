@@ -39,8 +39,8 @@ export const CANONICAL_HOST = 'tradequt.com';
 export const REDIRECT_HOSTS = ['www.tradequt.com'] as const;
 
 const STATIC_ROUTES: PublicRoute[] = [
-  { path: '/', kind: 'home', label: 'Home', lastmod: '2026-11-15', inSitemap: true },
-  { path: '/guide', kind: 'static', label: 'User guide', lastmod: '2026-11-15', inSitemap: true },
+  { path: '/', kind: 'home', label: 'Home', lastmod: '2026-12-05', inSitemap: true },
+  { path: '/guide', kind: 'static', label: 'User guide', lastmod: '2026-12-05', inSitemap: true },
   { path: '/about', kind: 'static', label: 'About', lastmod: '2026-11-15', inSitemap: true },
   { path: '/contact', kind: 'static', label: 'Contact', lastmod: '2026-11-11', inSitemap: true },
   { path: '/privacy', kind: 'legal', label: 'Privacy policy', lastmod: '2026-11-25', inSitemap: true },
