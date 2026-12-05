@@ -176,7 +176,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'TradeZella alternative',
     parent: ALTERNATIVES,
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-05',
   },
   {
     path: '/alternatives/tradersync',
@@ -196,7 +196,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'TradesViz alternative',
     parent: ALTERNATIVES,
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-05',
   },
   {
     path: '/alternatives/tradervue',
@@ -206,7 +206,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Tradervue alternative',
     parent: ALTERNATIVES,
     publishedAt: '2026-11-14',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-12-05',
   },
   {
     path: '/alternatives/edgewonk',
