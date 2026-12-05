@@ -23,6 +23,7 @@ export const PipCalculatorPage = lazyPage(() => import('@/pages/resources/PipCal
 export const ForexMarketHoursPage = lazyPage(() => import('@/pages/resources/ForexMarketHoursPage').then(m => ({ default: m.ForexMarketHoursPage })));
 export const PropFirmDrawdownCalculatorPage = lazyPage(() => import('@/pages/resources/PropFirmDrawdownCalculatorPage').then(m => ({ default: m.PropFirmDrawdownCalculatorPage })));
 export const MarginCalculatorPage = lazyPage(() => import('@/pages/resources/MarginCalculatorPage').then(m => ({ default: m.MarginCalculatorPage })));
+export const Mt5ReportAnalyzerPage = lazyPage(() => import('@/pages/resources/Mt5ReportAnalyzerPage').then(m => ({ default: m.Mt5ReportAnalyzerPage })));
 export const RiskOfRuinCalculatorPage = lazyPage(() => import('@/pages/resources/RiskOfRuinCalculatorPage').then(m => ({ default: m.RiskOfRuinCalculatorPage })));
 export const CompoundingCalculatorPage = lazyPage(() => import('@/pages/resources/CompoundingCalculatorPage').then(m => ({ default: m.CompoundingCalculatorPage })));
 export const ExpectancyCalculatorPage = lazyPage(() => import('@/pages/resources/ExpectancyCalculatorPage').then(m => ({ default: m.ExpectancyCalculatorPage })));
@@ -62,6 +63,7 @@ export const PAGE_AT: Record<string, LazyPage> = {
   '/resources/forex-market-hours': ForexMarketHoursPage,
   '/resources/prop-firm-drawdown-calculator': PropFirmDrawdownCalculatorPage,
   '/resources/margin-calculator': MarginCalculatorPage,
+  '/resources/mt5-report-analyzer': Mt5ReportAnalyzerPage,
   '/resources/risk-of-ruin-calculator': RiskOfRuinCalculatorPage,
   '/resources/compounding-calculator': CompoundingCalculatorPage,
   '/resources/expectancy-calculator': ExpectancyCalculatorPage,
