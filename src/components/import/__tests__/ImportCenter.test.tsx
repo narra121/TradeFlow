@@ -32,9 +32,10 @@ vi.mock('../useImportActions', () => ({ useImportActions: () => actions }));
 vi.mock('@/hooks/use-mobile', () => ({ useIsMobile: () => false }));
 const twoAccounts = [{ id: 'a1', name: 'FTMO 100K', currency: 'USD', status: 'active' }, { id: 'a2', name: 'Zerodha F&O', currency: 'INR', status: 'active' }];
 let accountsList: typeof twoAccounts = twoAccounts;
+let accountsLoading = false;
 const addAccount = vi.fn();
 vi.mock('@/hooks/useAccounts', () => ({
-  useAccounts: () => ({ accounts: accountsList, selectedAccountId: null, addAccount }),
+  useAccounts: () => ({ accounts: accountsList, selectedAccountId: null, addAccount, isLoading: accountsLoading, isError: false }),
 }));
 let writableAccountIds: string[] | null = null;
 let readOnly = false;
@@ -73,8 +74,9 @@ beforeEach(() => {
   readOnly = false;
   Object.values(actions).forEach((f) => f.mockReset());
   addAccount.mockReset();
+  accountsLoading = false;
   act(() => importFlow.reset());
-  act(() => importFlow.set({ accountId: null }));
+  act(() => importFlow.set({ accountId: null, queued: [] }));
 });
 
 describe('ImportCenter before a file', () => {
@@ -406,6 +408,31 @@ describe('No trading account yet', () => {
     expect(addAccount).toHaveBeenCalledWith({ name: 'My trading account', broker: 'Other', type: 'personal', status: 'active', balance: 0, initialBalance: 0, currency: 'USD' });
     expect(importFlow.get().queued).toEqual([file]);
     expect(actions.addFiles).not.toHaveBeenCalled();
+  });
+
+  it('once the new account is listed, the queued file is read into it', async () => {
+    accountsList = [];
+    let resolve: (a: { id: string }) => void = () => {};
+    addAccount.mockImplementation(() => new Promise((r) => { resolve = r; }));
+    const { rerender } = renderCenter();
+    const file = new File(['<html></html>'], 'ReportHistory-123.html', { type: 'text/html' });
+    await userEvent.upload(screen.getByLabelText('Files to import'), file);
+    accountsList = [{ id: 'new1', name: 'My trading account', currency: 'USD', status: 'active' }];
+    await act(async () => resolve({ id: 'new1' }));
+    rerender(<MemoryRouter><ImportCenter /></MemoryRouter>);
+    expect(actions.addFiles).toHaveBeenCalledTimes(1);
+    expect(actions.addFiles.mock.calls[0][0].map((f: File) => f.name)).toEqual(['ReportHistory-123.html']);
+    expect(actions.addFiles.mock.calls[0][1]).toEqual({ append: false });
+    expect(importFlow.get().queued).toEqual([]);
+    expect(addAccount).toHaveBeenCalledTimes(1);
+  });
+
+  it('while the accounts are still loading, nothing is created and the drop zone stays disabled', () => {
+    accountsList = [];
+    accountsLoading = true;
+    renderCenter();
+    expect(screen.queryByText(/is created for it/)).toBeNull();
+    expect(screen.getByRole('button', { name: 'Choose files' })).toBeDisabled();
   });
 
   it('if the account cannot be created, the file is dropped from the queue and the reason is shown', async () => {

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ChevronDown, Search } from 'lucide-react';
 import { AccountPicker } from '@/components/account/AccountPicker';
@@ -38,7 +38,7 @@ export function ImportCenter() {
   const actions = useImportActions();
   const isMobile = useIsMobile();
   const ent = useEntitlements();
-  const { accounts, selectedAccountId, addAccount } = useAccounts();
+  const { accounts, selectedAccountId, addAccount, isLoading: accountsLoading, isError: accountsError } = useAccounts();
   const { data: sources = [] } = useGetImportSourcesQuery();
   const [urlParams] = useSearchParams();
   const [page, setPage] = useState(1);
@@ -54,6 +54,7 @@ export function ImportCenter() {
   const [confirmDiscard, setConfirmDiscard] = useState(false);
   const [lastAction, setLastAction] = useState<string | null>(null);
   const [creatingAccount, setCreatingAccount] = useState(false);
+  const creatingRef = useRef(false);
   const search = useRef<HTMLInputElement>(null);
   const addInput = useRef<HTMLInputElement>(null);
 
@@ -94,10 +95,13 @@ export function ImportCenter() {
 
   const busy = flow.phase === 'parsing' || flow.phase === 'saving';
   const hasRows = flow.rows.length > 0;
-  const noAccount = accounts.length === 0 && !ent.readOnly;
+  // An empty list while the accounts or the plan are still loading (or failed) is not "no account".
+  const noAccount = !accountsLoading && !accountsError && !ent.isLoading && accounts.length === 0 && !ent.readOnly;
 
   // With no account yet, the first file creates the default one; the queue effect above reads the file once it is listed.
-  const importIntoNewAccount = async (files: File[]) => {
+  const importIntoNewAccount = useCallback(async (files: File[]) => {
+    if (creatingRef.current) return;
+    creatingRef.current = true;
     setCreatingAccount(true);
     importFlow.queue(files);
     try {
@@ -105,9 +109,10 @@ export function ImportCenter() {
     } catch (err) {
       importFlow.set({ queued: [], error: readApiError(err, "Couldn't create the account.").message });
     } finally {
+      creatingRef.current = false;
       setCreatingAccount(false);
     }
-  };
+  }, [addAccount, ent.currency]);
   const showReview = (hasRows || flow.columns || flow.phase === 'review' || flow.phase === 'done') && flow.phase !== 'idle';
 
   // Paste screenshots anywhere on the page (D: paste is a first-class path). Pasted text of two or more lines (a table
