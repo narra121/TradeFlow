@@ -5,7 +5,8 @@ export default function TradingExpectancyFormula() {
     <>
       <H2>The formula</H2>
       <P>
-        Expectancy is the average result per trade. In R multiples (see <A to="/blog/r-multiple-explained">R explained</A>):
+        A positive expectancy means the strategy makes money over many trades and a negative one means it loses, however
+        the last few trades went. In R multiples (see <A to="/blog/r-multiple-explained">R explained</A>), expectancy is:
       </P>
       <div className="mb-6 rounded-lg border border-border bg-card p-4 text-center font-mono text-foreground">
         Expectancy = (win rate × average win in R) − (loss rate × average loss in R)

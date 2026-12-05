@@ -6,7 +6,8 @@ export default function PositionSizingFixedRisk() {
       <H2>The idea</H2>
       <P>
         Fixed-risk sizing decides the <em>money you are willing to lose</em> first, then works out the size that makes the
-        stop equal to that amount. The same loss per trade, whatever the distance to the stop.
+        stop equal to that amount. The loss per trade stays the same whatever the distance to the stop: a wide stop gets
+        a small position and a tight stop a larger one.
       </P>
       <div className="mb-6 rounded-lg border border-border bg-card p-4 text-center font-mono text-foreground">
         Size = risk amount ÷ (distance to stop × value per unit of price)
