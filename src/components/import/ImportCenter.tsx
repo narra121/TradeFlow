@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ChevronDown, Search } from 'lucide-react';
 import { AccountPicker } from '@/components/account/AccountPicker';
+import { DEFAULT_ACCOUNT_NAME } from '@/components/account/defaultAccount';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Money } from '@/components/ui/money';
@@ -13,6 +14,7 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { useGetImportSourcesQuery } from '@/store/api/importApi';
 import { importFlow, useImportFlow } from '@/lib/importFlowStore';
 import { appTimeZone } from '@/lib/appTimeZone';
+import { readApiError } from '@/lib/apiError';
 import { PAGE_SIZE, sourceLabel } from '@/lib/import/labels';
 import { canMerge, filterRows, firstProblemKey, parseTruncation, summarise } from '@/lib/import/rows';
 import { SCREENSHOT_SOURCE, type ImportSourceId } from '@/types/import';
@@ -36,7 +38,7 @@ export function ImportCenter() {
   const actions = useImportActions();
   const isMobile = useIsMobile();
   const ent = useEntitlements();
-  const { accounts, selectedAccountId } = useAccounts();
+  const { accounts, selectedAccountId, addAccount } = useAccounts();
   const { data: sources = [] } = useGetImportSourcesQuery();
   const [urlParams] = useSearchParams();
   const [page, setPage] = useState(1);
@@ -51,6 +53,7 @@ export function ImportCenter() {
   const [showSkipped, setShowSkipped] = useState(false);
   const [confirmDiscard, setConfirmDiscard] = useState(false);
   const [lastAction, setLastAction] = useState<string | null>(null);
+  const [creatingAccount, setCreatingAccount] = useState(false);
   const search = useRef<HTMLInputElement>(null);
   const addInput = useRef<HTMLInputElement>(null);
 
@@ -91,6 +94,20 @@ export function ImportCenter() {
 
   const busy = flow.phase === 'parsing' || flow.phase === 'saving';
   const hasRows = flow.rows.length > 0;
+  const noAccount = accounts.length === 0 && !ent.readOnly;
+
+  // With no account yet, the first file creates the default one; the queue effect above reads the file once it is listed.
+  const importIntoNewAccount = async (files: File[]) => {
+    setCreatingAccount(true);
+    importFlow.queue(files);
+    try {
+      await addAccount({ name: DEFAULT_ACCOUNT_NAME, broker: 'Other', type: 'personal', status: 'active', balance: 0, initialBalance: 0, currency: ent.currency });
+    } catch (err) {
+      importFlow.set({ queued: [], error: readApiError(err, "Couldn't create the account.").message });
+    } finally {
+      setCreatingAccount(false);
+    }
+  };
   const showReview = (hasRows || flow.columns || flow.phase === 'review' || flow.phase === 'done') && flow.phase !== 'idle';
 
   // Paste screenshots anywhere on the page (D: paste is a first-class path). Pasted text of two or more lines (a table
@@ -104,11 +121,13 @@ export function ImportCenter() {
       const text = files.length === 0 && !inField ? (e.clipboardData?.getData('text/plain') ?? '').trim() : '';
       if (files.length === 0 && !text.includes('\n')) return;
       e.preventDefault();
-      void actions.addFiles(files.length > 0 ? files : [new File([text], 'pasted.csv', { type: 'text/csv' })], { append: hasRows });
+      const pasted = files.length > 0 ? files : [new File([text], 'pasted.csv', { type: 'text/csv' })];
+      if (noAccount) void importIntoNewAccount(pasted);
+      else void actions.addFiles(pasted, { append: hasRows });
     };
     window.addEventListener('paste', onPaste);
     return () => window.removeEventListener('paste', onPaste);
-  }, [actions, busy, hasRows]);
+  }, [actions, busy, hasRows, noAccount, importIntoNewAccount]);
 
   // `/` searches the review.
   useEffect(() => {
@@ -216,7 +235,13 @@ export function ImportCenter() {
   if (!showReview) {
     return (
       <div className="mx-auto max-w-4xl space-y-4" onKeyDown={onKeyDown}>
-        {accounts.length === 0 && (
+        {noAccount && (
+          <p role="status" className="text-sm text-muted-foreground">
+            {`Trades are imported into a trading account, and you have none yet. Add a file and "${DEFAULT_ACCOUNT_NAME}" (balance 0, ${ent.currency}) is created for it; you can rename it in Accounts. To set a name and balance first, `}
+            <Link to="/app/accounts?account=new" className="text-primary underline underline-offset-2">add an account</Link>.
+          </p>
+        )}
+        {accounts.length === 0 && ent.readOnly && (
           <p role="status" className="text-sm text-muted-foreground">
             Trades are imported into a trading account, and you have none yet.{' '}
             <Link to="/app/accounts?account=new" className="text-primary underline underline-offset-2">Add an account</Link> first.
@@ -235,7 +260,7 @@ export function ImportCenter() {
             <Button type="button" variant="outline" onClick={actions.cancelParse}>Cancel</Button>
           </div>
         ) : (
-          <DropZone disabled={!accountId && !ent.readOnly} onFiles={(f) => void actions.addFiles(f)} />
+          <DropZone disabled={creatingAccount || (!accountId && !ent.readOnly && !noAccount)} onFiles={(f) => void (noAccount ? importIntoNewAccount(f) : actions.addFiles(f))} />
         )}
         {flow.error && (
           <p role="alert" className="text-sm text-loss">

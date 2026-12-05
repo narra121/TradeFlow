@@ -32,12 +32,13 @@ vi.mock('../useImportActions', () => ({ useImportActions: () => actions }));
 vi.mock('@/hooks/use-mobile', () => ({ useIsMobile: () => false }));
 const twoAccounts = [{ id: 'a1', name: 'FTMO 100K', currency: 'USD', status: 'active' }, { id: 'a2', name: 'Zerodha F&O', currency: 'INR', status: 'active' }];
 let accountsList: typeof twoAccounts = twoAccounts;
+const addAccount = vi.fn();
 vi.mock('@/hooks/useAccounts', () => ({
-  useAccounts: () => ({ accounts: accountsList, selectedAccountId: null }),
+  useAccounts: () => ({ accounts: accountsList, selectedAccountId: null, addAccount }),
 }));
 let writableAccountIds: string[] | null = null;
 let readOnly = false;
-vi.mock('@/hooks/useEntitlements', () => ({ useEntitlements: () => ({ usage: [], readOnly, writableAccountIds, periodResetsAt: undefined }) }));
+vi.mock('@/hooks/useEntitlements', () => ({ useEntitlements: () => ({ usage: [], readOnly, writableAccountIds, periodResetsAt: undefined, currency: 'USD' }) }));
 vi.mock('@/store/api/importApi', () => ({
   useGetImportBatchesQuery: () => ({ data: undefined, isFetching: false, isError: false, refetch: vi.fn() }),
   useGetImportSourcesQuery: () => ({
@@ -71,6 +72,7 @@ beforeEach(() => {
   accountsList = twoAccounts;
   readOnly = false;
   Object.values(actions).forEach((f) => f.mockReset());
+  addAccount.mockReset();
   act(() => importFlow.reset());
   act(() => importFlow.set({ accountId: null }));
 });
@@ -388,10 +390,38 @@ describe('Screenshot date order', () => {
 });
 
 describe('No trading account yet', () => {
-  it('says to add an account first and links to it, instead of a silent disabled drop zone', () => {
+  it('says a file creates the default account, and still links to adding one by hand', () => {
     accountsList = [];
     renderCenter();
-    expect(screen.getByRole('status')).toHaveTextContent('Trades are imported into a trading account, and you have none yet.');
-    expect(screen.getByRole('link', { name: 'Add an account' })).toHaveAttribute('href', '/app/accounts?account=new');
+    expect(screen.getByRole('status')).toHaveTextContent('you have none yet. Add a file and "My trading account" (balance 0, USD) is created for it');
+    expect(screen.getByRole('link', { name: 'add an account' })).toHaveAttribute('href', '/app/accounts?account=new');
+  });
+
+  it('a chosen file creates "My trading account" and waits in the queue for it, instead of a disabled drop zone', async () => {
+    accountsList = [];
+    addAccount.mockResolvedValue({ id: 'new1' });
+    renderCenter();
+    const file = new File(['<html></html>'], 'ReportHistory-123.html', { type: 'text/html' });
+    await userEvent.upload(screen.getByLabelText('Files to import'), file);
+    expect(addAccount).toHaveBeenCalledWith({ name: 'My trading account', broker: 'Other', type: 'personal', status: 'active', balance: 0, initialBalance: 0, currency: 'USD' });
+    expect(importFlow.get().queued).toEqual([file]);
+    expect(actions.addFiles).not.toHaveBeenCalled();
+  });
+
+  it('if the account cannot be created, the file is dropped from the queue and the reason is shown', async () => {
+    accountsList = [];
+    addAccount.mockRejectedValue({ status: 500, data: { error: 'boom' } });
+    renderCenter();
+    await userEvent.upload(screen.getByLabelText('Files to import'), new File(['a,b\n1,2'], 't.csv', { type: 'text/csv' }));
+    expect(importFlow.get().queued).toEqual([]);
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+  });
+
+  it('on a read-only plan it only links to Accounts', () => {
+    accountsList = [];
+    readOnly = true;
+    renderCenter();
+    expect(screen.getAllByRole('status')[0]).toHaveTextContent('Trades are imported into a trading account, and you have none yet. Add an account first.');
+    expect(addAccount).not.toHaveBeenCalled();
   });
 });
