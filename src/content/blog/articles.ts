@@ -106,7 +106,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ['beginner', 'review', 'routine'],
     publishedAt: '2026-04-23',
     readingTime: 6,
-    updatedAt: '2026-11-12',
+    updatedAt: '2026-12-05',
     summary:
       'A weekly review takes 20 to 30 minutes: check the week\'s net P&L, win rate and broken rules, study the best and the worst trade, look for one repeating pattern, and choose one change for next week.',
     faq: [
@@ -474,7 +474,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Every charge on an F&O trade in India: the new STT rates from 1 April 2026 against the old, rates from Zerodha as of November 2026, and a worked net P&L example.',
     tags: ['india', 'charges', 'options', 'futures'],
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-12-05',
     readingTime: 8,
     summary:
       'An F&O trade pays brokerage, STT, exchange charges, a SEBI fee, GST and stamp duty. From 1 April 2026 STT is 0.05% on a futures sale (was 0.02%), 0.15% on an option sale (was 0.10%) and 0.15% on an exercised option (was 0.125%); delivery and intraday STT did not change. On a hypothetical option trade with a ₹1,000 gross gain, charges at Zerodha rates came to ₹72.83, leaving ₹927.17.',
@@ -820,7 +820,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'What Zerodha, Groww, Upstox, Angel One, Kotak Neo, ICICI Direct, Fyers, mStock, Dhan and 5paisa charge to place a GTT, what applies when it triggers, and its validity, from each broker’s pages.',
     tags: ['india', 'charges'],
     publishedAt: '2026-11-21',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-12-05',
     readingTime: 10,
     summary:
       'A GTT (good till triggered) order is held by your broker until the price reaches your trigger, then sent to the exchange as an order; it lasts up to a year at all ten brokers checked. Seven of the ten say placing one costs nothing extra (Angel One “usually”, ICICI Direct “typically”) and that their standard charges apply when it executes; Kotak Neo adds a ₹10 minimum for dealer-placed GTTs executed from T+1, and Dhan and 5paisa do not state charges.',
