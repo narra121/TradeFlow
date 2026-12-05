@@ -2,7 +2,7 @@ import { ContentPageShell } from '@/components/content/ContentPageShell';
 import { CalculatorCard } from '@/components/content/CalculatorCard';
 import { RESOURCES_SCHEMA } from '@/config/seo';
 import { A, H2, P } from '@/content/components/ArticleParts';
-import { Crosshair, Scale, DollarSign, Sigma, Receipt, Landmark, FileSpreadsheet, BarChart3, Clock, ShieldAlert, Gauge, TrendingDown, TrendingUp, LineChart } from 'lucide-react';
+import { Crosshair, Scale, DollarSign, Sigma, Receipt, Landmark, FileSpreadsheet, BarChart3, Clock, ShieldAlert, Gauge, TrendingDown, TrendingUp, LineChart, FileSearch } from 'lucide-react';
 
 export function ResourcesPage() {
   return (
@@ -86,6 +86,13 @@ export function ResourcesPage() {
           description="The margin a forex or gold position ties up at your leverage, in your account currency, and its effective leverage."
           href="/resources/margin-calculator"
           icon={Gauge}
+        />
+        <CalculatorCard
+          title="MT4 and MT5 trade history analyzer"
+          description="Drop a MetaTrader history report and get win rate, profit factor, expectancy, drawdown and results by symbol, weekday and hour. Nothing is uploaded."
+          href="/resources/mt5-report-analyzer"
+          icon={FileSearch}
+          cta="Analyze a report"
         />
       </div>
       <P>

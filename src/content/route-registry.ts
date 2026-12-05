@@ -57,6 +57,7 @@ const STATIC_ROUTES: PublicRoute[] = [
   { path: '/resources/forex-market-hours', kind: 'resource', label: 'Forex market hours and sessions clock', lastmod: '2026-11-21', inSitemap: true },
   { path: '/resources/prop-firm-drawdown-calculator', kind: 'resource', label: 'Prop firm drawdown calculator', lastmod: '2026-11-15', inSitemap: true },
   { path: '/resources/margin-calculator', kind: 'resource', label: 'Forex margin and leverage calculator', lastmod: '2026-11-15', inSitemap: true },
+  { path: '/resources/mt5-report-analyzer', kind: 'resource', label: 'MT4 and MT5 trade history analyzer', lastmod: '2026-12-05', inSitemap: true, description: 'Win rate, profit factor, expectancy, drawdown and results by symbol, weekday and hour from a MetaTrader 4 or 5 history report, worked out in the browser' },
   { path: '/resources/risk-of-ruin-calculator', kind: 'resource', label: 'Risk of ruin calculator', lastmod: '2026-11-15', inSitemap: true },
   { path: '/resources/compounding-calculator', kind: 'resource', label: 'Forex compounding calculator', lastmod: '2026-11-15', inSitemap: true },
   { path: '/resources/expectancy-calculator', kind: 'resource', label: 'Expectancy and break-even win rate calculator', lastmod: '2026-11-15', inSitemap: true },
