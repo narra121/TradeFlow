@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ContentPageShell } from '@/components/content/ContentPageShell';
-import { A, Disclaimer, H2, P, ShortAnswer } from '@/content/components/ArticleParts';
+import { A, Disclaimer, H2, P, ShortAnswer, SignupCta } from '@/content/components/ArticleParts';
 import { COMPETITORS, checkedOn } from '@/content/alternatives';
 import { TRIAL_DAYS, proPrice } from '@/content/product-facts';
 import { getSeoPage } from '@/content/seo-pages';
@@ -21,7 +21,7 @@ export default function AlternativesIndexPage() {
     >
       <h1 className="mb-4 text-[32px] font-semibold leading-tight text-foreground sm:text-[40px]">Trading journal alternatives compared</h1>
       <ShortAnswer>
-        {COMPETITORS.length} widely used trading journals compared with TradeQut, using prices and features read from the
+        {COMPETITORS.length} other trading journals compared with TradeQut, using prices and features read from the
         vendors&apos; own pages. Each page gives the date the vendor page was read, says where the other product is stronger
         and states what we could not verify.
       </ShortAnswer>
@@ -68,6 +68,7 @@ export default function AlternativesIndexPage() {
       <Disclaimer>
         TradeQut is not affiliated with the products compared. Check the vendors&apos; pages for current prices.
       </Disclaimer>
+      <SignupCta />
     </ContentPageShell>
   );
 }

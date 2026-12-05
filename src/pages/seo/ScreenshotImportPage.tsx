@@ -55,8 +55,9 @@ export default function ScreenshotImportPage() {
         <li>A statement someone sent you as an image.</li>
       </UL>
       <P>
-        If your broker does give a file, use it: a file carries every execution with its exact time. TradeQut reads
-        Zerodha, Dhan, Upstox, Angel One and Groww reports and MetaTrader 4 and 5 history, and any other CSV or Excel file
+        If your broker does give a file, use it: a file carries the broker&apos;s own numbers, and the time of each execution where the broker
+        records it. TradeQut reads
+        MetaTrader 4 and 5 history and Zerodha, Dhan, Upstox, Angel One and Groww reports, and any other CSV or Excel file
         where you match the columns. See <A to="/blog/importing-trades-from-broker">importing trades from your broker</A>.
       </P>
 
@@ -102,7 +103,8 @@ export default function ScreenshotImportPage() {
       <P>
         Screenshot import is part of the {TRIAL_DAYS}-day free trial, which has every Pro feature and needs no card. After
         that Pro is {usdMonth} a month ({inrMonth} in India); without Pro the journal is read-only. See{' '}
-        <A to="/pricing">pricing</A>, the <A to="/guide#import">import section of the guide</A>, or the pages for{' '}
+        <A to="/pricing">pricing</A>, the <A to="/guide#import">import section of the guide</A>, the{' '}
+        <A to="/prop-firm-trading-journal">prop firm trading journal</A>, or the pages for{' '}
         <A to="/blog/prop-trading-challenges">prop-firm challenges</A> and{' '}
         <A to="/mt5-trading-journal">MetaTrader 5</A> imports.
       </P>

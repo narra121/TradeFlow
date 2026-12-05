@@ -208,7 +208,7 @@ export default function SebiFoStudyPage() {
             comparable with its sample section (<PageLink id="sep2024" page={11} />).
           </li>
           <li>
-            Press releases round: the headline of PR No. 22/2024 says 93%, while the study gives 92.8% for FY22&ndash;FY24 (
+            Press releases round: the headline of PR No. 22/2024 says 93%, while the study gives 92.8% for FY22 to FY24 (
             <PageLink id="sep2024pr" page={1} /> and <PageLink id="sep2024" page={19} />).
           </li>
           <li>
@@ -295,7 +295,8 @@ export default function SebiFoStudyPage() {
       <P>
         The <A to="/fo-trading-journal">F&amp;O trading journal</A> page shows what is recorded on each trade,{' '}
         <A to="/blog/fo-trading-charges-india">F&amp;O charges in India</A> has a worked example of the charges on one options
-        trade, and <A to="/blog/options-trading-journal-india">the options journal fields</A> list what to write down.
+        trade, and <A to="/blog/options-trading-journal-india">the options journal fields</A> list what to write down. STT by the date it applied, with the
+        other statutory charges, is in <A to="/resources/fo-charges-rates">STT and F&amp;O charge rates</A>.
       </P>
       <Callout title="What TradeQut does not claim">
         The SEBI studies do not test journals, and TradeQut does not claim that using one changes the figures above. It

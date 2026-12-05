@@ -13,7 +13,7 @@ const FAQ = [
   {
     question: 'Is there a trading journal made for Indian markets?',
     answer:
-      'Yes. TradeQut reads the trade files of Zerodha, Dhan, Upstox, Angel One and Groww, tells shares, futures and options apart from the symbol, estimates Indian charges on each trade and bills in rupees. Other journals also support Indian brokers; the comparison pages list what we verified about them.',
+      'Yes. TradeQut reads the trade files of Zerodha, Dhan, Upstox, Angel One and Groww, tells shares, futures and options apart from the symbol, records Indian charges on each trade (read from the Dhan report, estimated for the others) and bills in rupees. Other journals also support Indian brokers; the comparison pages list what we verified about them.',
   },
   {
     question: 'Which Indian brokers can I import into TradeQut?',
@@ -27,7 +27,7 @@ const FAQ = [
   {
     question: 'Does TradeQut include brokerage, STT and other charges?',
     answer:
-      "For files from Zerodha, Dhan, Upstox, Angel One and Groww, TradeQut estimates brokerage from the broker's standard plan, and STT, the NSE transaction charge and IPFT contribution, SEBI fee, stamp duty and GST from a dated table of rates. For NSE trades from 1 October 2024 those statutory charges use the rates in force on the trade date; for older trades the transaction charge is an approximation, because NSE then charged it by each broker's monthly volume, and small differences in the SEBI fee and GST are possible. STT on an option exercised at expiry is not included. The total is recorded as the fees of that trade. Your contract note is the authoritative figure.",
+      "Dhan's Global Transaction Report lists the charges, so for Dhan files TradeQut takes them from the report. For files from Zerodha, Upstox, Angel One and Groww, TradeQut estimates brokerage from the broker's standard plan, and STT, the NSE transaction charge and IPFT contribution, SEBI fee, stamp duty and GST from a dated table of rates. For NSE trades from 1 October 2024 those statutory charges use the rates in force on the trade date; for older trades the transaction charge is an approximation, because NSE then charged it by each broker's monthly volume, and small differences in the SEBI fee and GST are possible. STT on an option exercised at expiry is not included. The total is recorded as the fees of that trade. Your contract note is the authoritative figure.",
   },
   {
     question: 'Can I journal intraday equity trades as well as F&O?',
@@ -107,7 +107,9 @@ export default function TradingJournalIndiaPage() {
       </OL>
       <P>
         What the charges are, and how STT on futures and options rose on 1 April 2026, is explained in{' '}
-        <A to="/blog/fo-trading-charges-india">F&amp;O charges in India</A>. Pro includes a tax report for each financial year: the charges split into STT, exchange charges, SEBI fee and stamp duty, with brokerage, GST and other charges as the remainder, and P&amp;L by tax category (intraday equity, F&amp;O, commodity, short- and long-term delivery) to take to your CA. TradeQut does not file taxes and
+        <A to="/blog/fo-trading-charges-india">F&amp;O charges in India</A>. STT by the date it applied and the other statutory charges, each with its circular, are in{' '}
+        <A to="/resources/fo-charges-rates">STT and F&amp;O charge rates</A>, and SEBI&apos;s figures on how many individual F&amp;O traders lose money
+        after costs are in <A to="/sebi-fo-study">the SEBI F&amp;O study, with sources</A>. Pro includes a tax report for each financial year: the charges split into STT, exchange charges, SEBI fee and stamp duty, with brokerage, GST and other charges as the remainder, and P&amp;L by tax category (intraday equity, F&amp;O, commodity, short- and long-term delivery) to take to your CA. TradeQut does not file taxes and
         this is not tax advice.
       </P>
 

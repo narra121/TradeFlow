@@ -88,7 +88,7 @@ export function MetaTraderJournalPage({ id }: { id: MetaTraderPage['id'] }) {
       </Callout>
 
       <H2>What the report cannot tell you</H2>
-      <P>A MetaTrader report records what happened. A journal adds why, and that is where most of the useful analysis comes from:</P>
+      <P>A MetaTrader report records what happened but not why. You add these four things, and the results by setup, session and rule are built from them:</P>
       <UL>
         <li>
           <strong>Setup or strategy</strong>: the reason for the trade, so results can be split by setup.
