@@ -129,13 +129,13 @@ export const COMPETITORS: Competitor[] = [
     summary: 'A feature-rich trading journal with a free plan and India listed as a supported market.',
     table: {
       free: 'Free plan (stocks only, 1 account)',
-      price: `From ${listPrice('tradesviz', 'Pro', 'month')}/month (₹980 in the promotion to 30 Nov 2026)`,
+      price: `From ${listPrice('tradesviz', 'Pro', 'month')}/month (₹980 with code TVBF26 to 7 Dec 2026)`,
       connection: 'See vendor page',
     },
     facts: [
       'A free plan ("Basic", free forever, no card): 3,000 executions per month, 1 trading account, stocks only, P&L-only calendar data.',
       'Paid plans on the INR price list: Pro ₹1,400/month (₹1,050/month billed yearly) and Platinum ₹2,300/month (₹1,708.33/month billed yearly), each with a 7-day free trial.',
-      'On 12 Nov 2026 the page showed a 30% promotion (code TVBF26, 12 to 30 Nov 2026): Pro ₹980/month or ₹735/month billed yearly, Platinum ₹1,610/month or ₹1,195.83/month billed yearly.',
+      'On 5 Dec 2026 the page showed a 30% promotion (code TVBF26, 12 Nov to 7 Dec 2026, marked as extended): Pro ₹980/month or ₹735/month billed yearly, Platinum ₹1,610/month or ₹1,195.83/month billed yearly.',
       'India is listed among supported markets, and a TradesViz help page describes importing the Zerodha tradebook CSV for stocks and F&O, with re-imports not duplicating data.',
       'For MetaTrader its pages (read 15 Nov 2026) describe MT4 and MT5 HTML import, MT4 sync by FTP and MT5 sync by investor password; forex needs a paid plan, as the free plan is stocks only.',
     ],

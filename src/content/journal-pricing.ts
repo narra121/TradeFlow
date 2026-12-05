@@ -239,8 +239,8 @@ export const JOURNAL_PRICING: JournalPricing[] = [
     currencyNote: 'Indian rupees, as the page showed them when read from India.',
     promotions: [
       {
-        seen: '2026-11-21',
-        text: '30% discount with code TVBF26 from 12 to 30 Nov 2026: Pro ₹980 a month or ₹735 a month billed yearly, Platinum ₹1,610 a month or ₹1,195.83 a month billed yearly. A banner adds a free one-year EZstockscreener subscription with yearly plans.',
+        seen: '2026-12-05',
+        text: '30% discount with code TVBF26 from 12 Nov to 7 Dec 2026 (marked as extended): Pro ₹980 a month or ₹735 a month billed yearly, Platinum ₹1,610 a month or ₹1,195.83 a month billed yearly. A banner adds a free one-year EZstockscreener subscription with yearly plans.',
         url: 'https://www.tradesviz.com/pricing/',
       },
     ],

@@ -180,13 +180,13 @@ export const SEO_PAGES: SeoPageMeta[] = [
   },
   {
     path: '/alternatives/tradersync',
-    title: 'TraderSync Alternative: Prices and Features | TradeQut',
+    title: 'TraderSync Pricing vs TradeQut: Plans, Features | TradeQut',
     description:
       'TraderSync vs TradeQut: prices read from the vendor page on 21 Nov 2026, forex and MetaTrader support, where TraderSync is stronger, and where TradeQut fits.',
     label: 'TraderSync alternative',
     parent: ALTERNATIVES,
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-12-05',
   },
   {
     path: '/alternatives/tradesviz',
