@@ -32,7 +32,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ['beginner', 'journaling', 'discipline'],
     publishedAt: '2026-04-20',
     readingTime: 8,
-    updatedAt: '2026-11-12',
+    updatedAt: '2026-12-05',
     summary:
       'A trading journal records every trade with its numbers and the reasoning behind it, so you can measure what works. Record entry, exit, size, stop, fees, strategy, mistakes and a one-line lesson, and review the record every week.',
     faq: [
@@ -81,6 +81,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Revenge trading, overtrading, no plan, ignoring risk, and never reviewing. Here is how journaling solves each one.',
     tags: ['beginner', 'psychology', 'mistakes'],
     publishedAt: '2026-04-22',
+    updatedAt: '2026-12-05',
     readingTime: 7,
     summary:
       'Five mistakes cost new traders most: revenge trading, overtrading, trading without a plan, ignoring risk per trade and never reviewing. A journal makes each one visible because it shows when the mistake happened and what it cost.',
@@ -273,7 +274,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ['strategy', 'planning', 'discipline'],
     publishedAt: '2026-04-29',
     readingTime: 8,
-    updatedAt: '2026-11-12',
+    updatedAt: '2026-12-05',
     summary:
       'A trading plan writes down what you trade, when, how you enter and exit, how much you risk per trade, your daily loss limit and how you review. Tracking where reality differs from the plan is what makes it useful.',
     faq: [
@@ -347,7 +348,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ['forex', 'journaling', 'market-specific'],
     publishedAt: '2026-05-02',
     readingTime: 7,
-    updatedAt: '2026-11-12',
+    updatedAt: '2026-12-05',
     summary:
       'A forex journal needs fields a stock journal does not: P&L in pips and in money, the session (London, New York, Tokyo, Sydney), commission and swap, the spread at entry and major news events.',
     faq: [
@@ -371,6 +372,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Time-of-day analysis, overtrading detection, scalping metrics, and daily P&L limits for day traders.',
     tags: ['day-trading', 'journaling', 'market-specific'],
     publishedAt: '2026-05-03',
+    updatedAt: '2026-12-05',
     readingTime: 7,
     summary:
       'Day traders should track time of day, trades per day, slippage, and results against a daily loss limit. These show overtrading and the hours that cost money, which a trade-by-trade view hides.',
@@ -634,7 +636,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'The fields an options journal needs for Nifty and Bank Nifty trades: expiry, strike, structure, units, premium, charges, and the questions the data can answer.',
     tags: ['india', 'options', 'journaling'],
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-14',
+    updatedAt: '2026-12-05',
     readingTime: 5,
     summary:
       'An options journal should record underlying, expiry, strike, call or put, buy or sell, quantity in units, entry and exit premium, planned stop, structure, charges, setup and a mistake tag. With these you can compare expiry-day trades and option buyers versus sellers.',
@@ -772,7 +774,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'One futures position shown three ways: P&L from entry, daily mark-to-market and realised P&L at exit. A worked example and a calculator whose totals reconcile.',
     tags: ['india', 'futures', 'options', 'metrics'],
     publishedAt: '2026-11-15',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-05',
     readingTime: 6,
     summary:
       'Futures are marked to market every day: each day’s credit or debit is the change from the previous settlement price, so daily figures look nothing like the P&L from your entry price. Their running total matches it, and the last total equals the realised P&L. Option premium settles on the trade instead.',
@@ -865,7 +867,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Price and open interest together: long build-up, short build-up, long unwinding and short covering in one table, the option-chain versions, worked examples and what each one cannot tell you.',
     tags: ['india', 'futures', 'options'],
     publishedAt: '2026-11-22',
-    updatedAt: '2026-11-22',
+    updatedAt: '2026-12-05',
     readingTime: 11,
     summary:
       'Long build-up, short build-up, long unwinding and short covering describe how a contract’s price and open interest moved together over the same period: price up with open interest up is a long build-up, price down with it up a short build-up, price down with it down long unwinding, and price up with it down short covering. They say which positions opened or closed, not what the price does next, and in an option chain the same four labels apply to each strike’s own premium.',
