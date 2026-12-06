@@ -2,7 +2,7 @@ import { ContentPageShell } from '@/components/content/ContentPageShell';
 import { CalculatorCard } from '@/components/content/CalculatorCard';
 import { RESOURCES_SCHEMA } from '@/config/seo';
 import { A, H2, P } from '@/content/components/ArticleParts';
-import { Crosshair, Scale, DollarSign, Sigma, Receipt, Landmark, FileSpreadsheet, BarChart3, Clock, ShieldAlert, Gauge, TrendingDown, TrendingUp, LineChart } from 'lucide-react';
+import { Crosshair, Scale, DollarSign, Sigma, Receipt, Landmark, FileSpreadsheet, BarChart3, Clock, ShieldAlert, Gauge, TrendingDown, TrendingUp, LineChart, FileSearch } from 'lucide-react';
 
 export function ResourcesPage() {
   return (
@@ -98,6 +98,13 @@ export function ResourcesPage() {
 
       <H2>India F&amp;O tools and data</H2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <CalculatorCard
+          title="Zerodha tradebook analyzer"
+          description="Drop the Console tradebook CSV to see realised P&L per trade, win rate, profit factor and drawdown. It runs in your browser; the file is not uploaded."
+          href="/resources/zerodha-tradebook-analyzer"
+          icon={FileSearch}
+          cta="Analyze a tradebook"
+        />
         <CalculatorCard
           title="F&O turnover calculator"
           description="Turnover for tax audit purposes by the ICAI method: the sum of absolute profits and losses, with the premium rule shown."

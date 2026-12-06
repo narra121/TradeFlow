@@ -85,6 +85,11 @@ export default function TradingJournalIndiaPage() {
         <A to="/import-trades-from-screenshot">import trades from a screenshot</A>. Trading forex as well? See the{' '}
         <A to="/forex-trading-journal">forex trading journal</A> (MT4 and MT5 report import).
       </P>
+      <P>
+        To look at a Zerodha tradebook before you sign up, the free{' '}
+        <A to="/resources/zerodha-tradebook-analyzer">Zerodha tradebook analyzer</A> works out realised P&amp;L per trade, win
+        rate and drawdown from the CSV in your browser. The file is not uploaded.
+      </P>
 
       <H2>See what trading really cost</H2>
       <OL>
