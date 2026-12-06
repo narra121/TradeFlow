@@ -584,7 +584,7 @@ export function FoChargesRatesPage() {
           walks through a full round trip, and <A to="/blog/gtt-order-charges">GTT order charges by broker</A> lists what brokers publish about fees on
           GTT orders. Charges are not part of turnover for tax audit: see the{' '}
           <A to="/resources/fo-turnover-calculator">F&amp;O turnover calculator</A>, and{' '}
-          <A to="/fo-trading-journal">the F&amp;O trading journal</A> shows how TradeQut records trades with their estimated charges.
+          <A to="/fo-trading-journal">the F&amp;O trading journal</A> shows how TradeQut records trades with their charges.
         </P>
 
         <Sources

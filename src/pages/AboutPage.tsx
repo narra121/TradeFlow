@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ContentPageShell } from '@/components/content/ContentPageShell';
 import { ContactBlock } from '@/components/content/LegalLayout';
 import { breadcrumbSchema } from '@/config/seo';
+import { SignupCta } from '@/content/components/ArticleParts';
 import { DATA_FACTS, IMPORT_SOURCES, PRODUCT_DEFINITION } from '@/content/product-facts';
 
 const brokers = IMPORT_SOURCES.filter((s) => s.id !== 'generic_csv')
@@ -11,7 +12,7 @@ const brokers = IMPORT_SOURCES.filter((s) => s.id !== 'generic_csv')
 const DOES = [
   `Imports trade files from ${brokers}, or any CSV or Excel file, and shows every trade for review before it is saved. Trades already imported are skipped.`,
   'Reads MetaTrader 4 and 5 reports with each trade’s lots, stop, target, commission and swap, and keeps every account in its own currency.',
-  'Estimates brokerage, STT, exchange charges, SEBI fee, stamp duty and GST for trades imported from Indian brokers: the trade date’s rates for NSE trades from 1 October 2024, approximate exchange charges before that, and no STT on options exercised at expiry.',
+  'Reads the charges listed in Dhan’s report, and estimates brokerage, STT, exchange charges, SEBI fee, stamp duty and GST for trades imported from Zerodha, Upstox, Angel One and Groww: the trade date’s rates for NSE trades from 1 October 2024, approximate exchange charges before that, and no STT on options exercised at expiry.',
   'Shows win rate against break-even and expectancy in R, each with a range and a sample label (early, provisional, established), and results by strategy, session, weekday and hour.',
   'Checks every trade against a fixed list of behaviours, such as a new trade within 15 minutes of a loss or a loss that ran past the stop, and totals what each mistake and each broken rule cost.',
   'Replays a period without the trades a rule would have blocked, so you can test a rule on your own trades before you adopt it.',
@@ -105,6 +106,8 @@ export function AboutPage() {
           <ContactBlock />
         </div>
       </section>
+
+      <SignupCta />
     </ContentPageShell>
   );
 }
