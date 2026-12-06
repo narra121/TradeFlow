@@ -165,3 +165,65 @@ describe('dates across years (L22-031)', () => {
     expect(rowDateTime('2026-10-02T03:45:00.000Z', false)).toMatch(/^02 Oct \d{2}:\d{2}$/);
   });
 });
+
+describe('sync statuses: Deleted earlier and Possible duplicate', () => {
+  const rows = makeRows([trade({ externalId: '1' }), trade({ externalId: '2', deletedEarlier: true }), trade({ externalId: '3', possibleDuplicateOf: 't9' }), trade({ externalId: '4', duplicate: true })], 'f.csv');
+
+  it('starts both unticked, with their own status', () => {
+    expect(rows.map((r) => r.included)).toEqual([true, false, false, false]);
+    expect(rows.map((r) => rowStatus(r))).toEqual(['ready', 'deletedEarlier', 'possibleDuplicate', 'duplicate']);
+  });
+
+  it('is ready once the user ticks the row', () => {
+    expect(rowStatus({ ...rows[1], included: true })).toBe('ready');
+    expect(rowStatus({ ...rows[2], included: true })).toBe('ready');
+  });
+
+  it('is counted by status, with no NaN', () => {
+    const s = summarise(rows);
+    expect(s).toMatchObject({ all: 4, ready: 1, duplicate: 1, deletedEarlier: 1, possibleDuplicate: 1, excluded: 0 });
+    expect(Number.isNaN(s.net)).toBe(false);
+  });
+
+  it('is found by the status filter', () => {
+    expect(filterRows(rows, 'deletedEarlier', '').map((r) => r.trade.externalId)).toEqual(['2']);
+    expect(filterRows(rows, 'possibleDuplicate', '').map((r) => r.trade.externalId)).toEqual(['3']);
+  });
+});
+
+describe('merging rows that carry sync data', () => {
+  const fills = (id: string, keys: string[], p: Partial<NormalizedTrade> = {}) => trade({ externalId: id, importSource: 'zerodha', fillKeys: keys, ...p });
+
+  it('joins the fill keys of every merged row, in order', () => {
+    const rows = makeRows([fills('a', ['k1', 'k2']), fills('b', ['k3'])], 'f.csv');
+    const merged = mergeRows(rows, new Set(rows.map((r) => r.key)));
+    expect(merged).toHaveLength(1);
+    expect(merged[0].trade.fillKeys).toEqual(['k1', 'k2', 'k3']);
+    expect(merged[0].mergedFrom).toEqual(['a', 'b']);
+  });
+
+  it('has no fillKeys when no row had any', () => {
+    const rows = makeRows([trade({ externalId: 'a' }), trade({ externalId: 'b' })], 'f.csv');
+    expect(mergeRows(rows, new Set(rows.map((r) => r.key)))[0].trade).not.toHaveProperty('fillKeys');
+  });
+
+  it('a merge that includes a deleted-earlier row is Deleted earlier and stays unticked; ticking it restores on save', () => {
+    const rows = makeRows([trade({ externalId: 'a' }), trade({ externalId: 'b', deletedEarlier: true })], 'f.csv');
+    const [m] = mergeRows(rows, new Set(rows.map((r) => r.key)));
+    expect(m.trade.deletedEarlier).toBe(true);
+    expect(m.included).toBe(false);
+    expect(rowStatus(m)).toBe('deletedEarlier');
+  });
+
+  it('a merge keeps the first possible-duplicate link and stays unticked', () => {
+    const rows = makeRows([trade({ externalId: 'a', possibleDuplicateOf: 't1' }), trade({ externalId: 'b', possibleDuplicateOf: 't2' })], 'f.csv');
+    const [m] = mergeRows(rows, new Set(rows.map((r) => r.key)));
+    expect(m.trade.possibleDuplicateOf).toBe('t1');
+    expect(m.included).toBe(false);
+  });
+
+  it('does not merge rows from different sources', () => {
+    const rows = makeRows([trade({ externalId: 'a', importSource: 'mt5' }), trade({ externalId: 'b', importSource: 'zerodha' })], 'f.csv');
+    expect(canMerge(rows)).toBe(false);
+  });
+});

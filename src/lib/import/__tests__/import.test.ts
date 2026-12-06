@@ -36,6 +36,33 @@ describe('toCreateItems', () => {
 
   it('the key matches the backend format (same file, same account → same key)', () => {
     expect(importKey('acc1', { importSource: 'mt4', externalId: 'mt4:50010001' })).toBe('imp|acc1|mt4|mt4:50010001');
+    expect(importKey('acc1', { importSource: 'mt5', externalId: 'mt5:123456' })).toBe('imp|acc1|mt5|mt5:123456');
+    expect(importKey('acc1', { importSource: 'zerodha', externalId: 'zerodha:41000006:41000007' })).toBe('imp|acc1|zerodha|zerodha:41000006:41000007');
+  });
+
+  it('sends the fill keys of a fills-based trade', () => {
+    const keys = ['fill|acc1|zerodha|2026-04-08|41000006', 'fill|acc1|zerodha|2026-04-08|41000007'];
+    expect(toCreateItems([trade({ fillKeys: keys })], 'acc1')[0].fillKeys).toEqual(keys);
+    expect(toCreateItems([trade()], 'acc1')[0]).not.toHaveProperty('fillKeys');
+  });
+
+  it('sends the idempotency keys of the rows a merged trade came from, for the account it is saved into', () => {
+    const merged = trade({ externalId: 'm-abc', importSource: 'mt5', mergedFrom: ['mt5:1', 'mt5:2'] });
+    const item = toCreateItems([merged], 'acc9')[0];
+    expect(item.mergedFrom).toEqual(['imp|acc9|mt5|mt5:1', 'imp|acc9|mt5|mt5:2']);
+    expect(item.idempotencyKey).toBe('imp|acc9|mt5|m-abc');
+    expect(toCreateItems([trade()], 'acc9')[0]).not.toHaveProperty('mergedFrom');
+  });
+
+  it('asks the server to restore a trade the user deleted earlier and then ticked', () => {
+    expect(toCreateItems([trade({ deletedEarlier: true })], 'acc1')[0].restoreDeleted).toBe(true);
+    expect(toCreateItems([trade()], 'acc1')[0]).not.toHaveProperty('restoreDeleted');
+  });
+
+  it('never sends the parse-time flags', () => {
+    const item = toCreateItems([trade({ deletedEarlier: true, possibleDuplicateOf: 't1' })], 'acc1')[0];
+    expect(item).not.toHaveProperty('deletedEarlier');
+    expect(item).not.toHaveProperty('possibleDuplicateOf');
   });
 });
 

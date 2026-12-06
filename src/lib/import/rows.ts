@@ -44,7 +44,7 @@ export function parseEditDate(text: string, iso: string): string {
 /** Everything above this many rows is cut off with a warning (the review grid and the save are built for it). */
 export const MAX_REVIEW_ROWS = 5000;
 
-export type RowStatus = 'ready' | 'fix' | 'duplicate' | 'excluded' | 'saved';
+export type RowStatus = 'ready' | 'fix' | 'duplicate' | 'deletedEarlier' | 'possibleDuplicate' | 'excluded' | 'saved';
 export type EditableField = 'symbol' | 'side' | 'quantity' | 'entryPrice' | 'exitPrice' | 'openDate' | 'closeDate' | 'fees' | 'pnl';
 export type RowErrors = Partial<Record<EditableField, string>>;
 
@@ -70,12 +70,15 @@ export interface ReviewRow {
   dates?: RowDates;
 }
 
+/** Rows the server already has, the user deleted, or that look like a trade in the account start unticked. */
+const startsIncluded = (t: NormalizedTrade) => !t.duplicate && !t.deletedEarlier && !t.possibleDuplicateOf;
+
 export function makeRows(trades: NormalizedTrade[], source: string, opts: { batch?: number; startAt?: number } = {}): ReviewRow[] {
   const start = opts.startAt ?? 0;
   return trades.map((trade, i) => ({
     key: `${start + i}|${trade.externalId}`,
     trade,
-    included: !trade.duplicate,
+    included: startsIncluded(trade),
     source,
     batch: opts.batch,
   }));
@@ -105,7 +108,7 @@ export function validateTrade(t: NormalizedTrade): RowErrors {
 
 export function rowStatus(row: ReviewRow, errors: RowErrors = validateTrade(row.trade)): RowStatus {
   if (row.saved) return 'saved';
-  if (!row.included) return row.trade.duplicate ? 'duplicate' : 'excluded';
+  if (!row.included) return row.trade.duplicate ? 'duplicate' : row.trade.deletedEarlier ? 'deletedEarlier' : row.trade.possibleDuplicateOf ? 'possibleDuplicate' : 'excluded';
   return Object.keys(errors).length > 0 ? 'fix' : 'ready';
 }
 
@@ -114,6 +117,8 @@ export interface RowSummary {
   ready: number;
   fix: number;
   duplicate: number;
+  deletedEarlier: number;
+  possibleDuplicate: number;
   excluded: number;
   saved: number;
   /** net of the rows that will be saved */
@@ -121,7 +126,7 @@ export interface RowSummary {
 }
 
 export function summarise(rows: ReviewRow[]): RowSummary {
-  const s: RowSummary = { all: rows.length, ready: 0, fix: 0, duplicate: 0, excluded: 0, saved: 0, net: 0 };
+  const s: RowSummary = { all: rows.length, ready: 0, fix: 0, duplicate: 0, deletedEarlier: 0, possibleDuplicate: 0, excluded: 0, saved: 0, net: 0 };
   for (const r of rows) {
     const status = rowStatus(r);
     s[status] += 1;
@@ -215,11 +220,11 @@ export function shortHash(input: string): string {
   return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
 }
 
-/** Rows can merge when they share a symbol and a direction (partial fills of one position). */
+/** Rows can merge when they share a source, a symbol and a direction (partial fills of one position). */
 export function canMerge(rows: ReviewRow[]): boolean {
   if (rows.length < 2) return false;
   const [first] = rows;
-  return rows.every((r) => r.trade.symbol === first.trade.symbol && r.trade.side === first.trade.side);
+  return rows.every((r) => r.trade.importSource === first.trade.importSource && r.trade.symbol === first.trade.symbol && r.trade.side === first.trade.side);
 }
 
 /** Size-weighted average prices; quantities, fees and P&L add up; the span runs from the first open to the last close. */
@@ -232,8 +237,14 @@ export function mergeTrades(trades: NormalizedTrade[]): NormalizedTrade {
   const opens = trades.map((t) => t.openDate).filter(validDate).sort();
   const closes = trades.map((t) => t.closeDate).filter(validDate).sort();
   const ids = trades.map((t) => t.externalId);
+  const fillKeys = trades.flatMap((t) => t.fillKeys ?? []);
+  const { fillKeys: _fillKeys, deletedEarlier: _deletedEarlier, possibleDuplicateOf: _possibleDuplicateOf, ...rest } = first;
+  const possibleDuplicateOf = trades.find((t) => t.possibleDuplicateOf)?.possibleDuplicateOf;
   return {
-    ...first,
+    ...rest,
+    ...(fillKeys.length > 0 ? { fillKeys } : {}),
+    ...(trades.some((t) => t.deletedEarlier) ? { deletedEarlier: true as const } : {}),
+    ...(possibleDuplicateOf ? { possibleDuplicateOf } : {}),
     quantity: qty,
     entryPrice: round4(weighted((t) => t.entryPrice)),
     exitPrice: round4(weighted((t) => t.exitPrice)),
@@ -258,8 +269,8 @@ export function mergeRows(rows: ReviewRow[], keys: ReadonlySet<string>): ReviewR
     ...picked[0],
     key: `merged|${shortHash(picked.map((r) => r.key).join('|'))}`,
     trade,
-    // Fills that were all already imported stay "Already imported" until the user re-includes the merged row.
-    included: !trade.duplicate,
+    // Fills that were all already imported (or deleted earlier, or look like an existing trade) stay unticked until the user ticks the merged row.
+    included: startsIncluded(trade),
     mergedFrom: picked.flatMap((r) => r.mergedFrom ?? [r.trade.externalId]),
   };
   const at = rows.findIndex((r) => picked.includes(r));

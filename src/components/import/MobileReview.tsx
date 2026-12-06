@@ -8,7 +8,7 @@ import { Money } from '@/components/ui/money';
 import { DirectionChip } from '@/components/ui/chips';
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { formatQuantity } from '@/lib/format';
-import { STATUS_LABEL } from '@/lib/import/labels';
+import { StatusLabel } from './StatusLabel';
 import { formatEditDate, missingTimeNote, parseEditDate, parseNumberCell, rowStatus, validateTrade, type EditableField, type ReviewRow, rowDateTime, spansYears } from '@/lib/import/rows';
 import { cn } from '@/lib/utils';
 
@@ -33,7 +33,7 @@ export function MobileReview({ rows, currency, readOnly, onInclude, onEdit }: Mo
           const status = rowStatus(row, errors);
           const t = row.trade;
           return (
-            <li key={row.key} className={cn('flex items-start gap-3 py-3', (status === 'excluded' || status === 'duplicate') && 'text-muted-foreground')}>
+            <li key={row.key} className={cn('flex items-start gap-3 py-3', (status === 'excluded' || status === 'duplicate' || status === 'deletedEarlier' || status === 'possibleDuplicate') && 'text-muted-foreground')}>
               <Checkbox
                 className="mt-1"
                 checked={row.included || !!row.saved}
@@ -53,7 +53,7 @@ export function MobileReview({ rows, currency, readOnly, onInclude, onEdit }: Mo
                 </p>
                 <p className={cn('mt-0.5 flex items-center gap-1 text-xs', status === 'fix' ? 'text-loss' : 'text-muted-foreground')}>
                   {status === 'fix' && <AlertTriangle className="h-3 w-3" aria-hidden="true" />}
-                  {status === 'fix' ? `${row.note ? `${row.note} ` : ''}${Object.values(errors).join(' ')}` : STATUS_LABEL[status]}
+                  {status === 'fix' ? `${row.note ? `${row.note} ` : ''}${Object.values(errors).join(' ')}` : <StatusLabel row={row} status={status} />}
                 </p>
                 {status === 'ready' && missingTimeNote(row) && <p className="mt-0.5 text-xs text-warning">{missingTimeNote(row)}</p>}
               </div>

@@ -128,7 +128,7 @@ describe('ReviewGrid', () => {
 });
 
 describe('StatusChips', () => {
-  const summary = { all: 142, ready: 131, fix: 3, duplicate: 5, excluded: 3, saved: 0, net: 0 };
+  const summary = { all: 142, ready: 131, fix: 3, duplicate: 5, deletedEarlier: 0, possibleDuplicate: 0, excluded: 3, saved: 0, net: 0 };
   it('is a radio group with counts in the names; empty statuses are not drawn', async () => {
     const onChange = vi.fn();
     render(<StatusChips value="all" onChange={onChange} summary={summary} />);

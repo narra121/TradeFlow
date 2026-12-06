@@ -378,13 +378,14 @@ export function useImportActions() {
       };
       let batchId = before?.batchId;
       const skippedIds: string[] = [];
+      const deletedEarlierIds: string[] = [];
       let offset = 0;
       let blocked = false;
       let message: string | null = null;
       for (const [accountId, group] of groups) {
         try {
           const res = await save({
-            trades: group.map((r) => ({ ...r.trade, duplicate: false })),
+            trades: group.map((r) => ({ ...r.trade, duplicate: false, ...(r.mergedFrom ? { mergedFrom: r.mergedFrom } : {}) })),
             accountId,
             batchId,
             onProgress: ({ done, paused }) =>
@@ -399,6 +400,7 @@ export function useImportActions() {
           sum.createdIds.push(...res.createdIds);
           sum.failedExternalIds.push(...res.failedExternalIds);
           skippedIds.push(...res.skippedExternalIds);
+          deletedEarlierIds.push(...res.deletedEarlierExternalIds);
         } catch (e) {
           const info = importErrorMessage(e);
           if (info.upgrade) blocked = true;
@@ -413,10 +415,11 @@ export function useImportActions() {
       const failedIds = new Set(sum.failedExternalIds);
       const targetKeys = new Set(targets.map((t) => t.key));
       const skippedSet = new Set(skippedIds);
-      // A row the server already had reads "Already imported", like the duplicates found before saving, not "Imported".
-      const rows = flow.rows.map((r) =>
-        !targetKeys.has(r.key) || failedIds.has(r.trade.externalId) ? r : skippedSet.has(r.trade.externalId) ? { ...r, included: false, trade: { ...r.trade, duplicate: true } } : { ...r, saved: true },
-      );
+      const deletedEarlierSet = new Set(deletedEarlierIds);
+      // A row the server already had reads "Already imported", like the duplicates found before saving, not "Imported"; one it skipped because the user deleted it reads "Deleted earlier".
+      const skipTo = (r: ReviewRow): ReviewRow =>
+        deletedEarlierSet.has(r.trade.externalId) ? { ...r, included: false, trade: { ...r.trade, deletedEarlier: true } } : { ...r, included: false, trade: { ...r.trade, duplicate: true } };
+      const rows = flow.rows.map((r) => (!targetKeys.has(r.key) || failedIds.has(r.trade.externalId) ? r : skippedSet.has(r.trade.externalId) ? skipTo(r) : { ...r, saved: true }));
       const nothingSaved = sum.createdIds.length === 0 && sum.skipped === (before?.skipped ?? 0) && sum.failed === total;
       importFlow.set({
         rows,

@@ -7,6 +7,8 @@ export const STATUS_LABEL: Record<RowStatus, string> = {
   ready: 'Ready',
   fix: 'Needs a fix',
   duplicate: 'Already imported',
+  deletedEarlier: 'Deleted earlier',
+  possibleDuplicate: 'Possible duplicate',
   excluded: 'Excluded',
   saved: 'Imported',
 };

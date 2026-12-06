@@ -1,7 +1,7 @@
 // Mirrors JournalAWSSetup src/features/import (GET /import/sources, POST /import/parse).
 import type { AssetClass } from './trade';
 
-export type ImportSourceId = 'zerodha' | 'zerodha_pnl' | 'dhan' | 'upstox' | 'angelone' | 'groww' | 'mt4' | 'mt5' | 'generic_csv';
+export type ImportSourceId = 'zerodha' | 'zerodha_pnl' | 'dhan' | 'upstox' | 'angelone' | 'groww' | 'mt4' | 'mt5' | 'ctrader' | 'quantower' | 'ninjatrader' | 'generic_csv';
 
 /** Rows read from screenshots by AI extraction; not a parser id (the API never returns it). */
 export const SCREENSHOT_SOURCE = 'ai_screenshot' as const;
@@ -62,6 +62,14 @@ export interface NormalizedTrade {
   fills?: number;
   /** already imported into the requested account */
   duplicate?: boolean;
+  /** response-only: the user deleted this trade before; the row starts unticked and ticking it restores the trade */
+  deletedEarlier?: true;
+  /** response-only: tradeId of a live trade in the account that looks like this one (same symbol, side and size, opened within 120 s) */
+  possibleDuplicateOf?: string;
+  /** fills-based sources: ledger keys of this trade's fills, sent on save */
+  fillKeys?: string[];
+  /** set only when saving: externalIds of the rows a merged row was made from */
+  mergedFrom?: string[];
 }
 
 export interface ParseImportRequest {
@@ -82,6 +90,8 @@ export interface ParseImportResponse {
   warnings: string[];
   skipped: number;
   duplicates?: number;
+  /** trades the user deleted before (also flagged per trade) */
+  deletedEarlier?: number;
   /** present when generic_csv needs a mapping step */
   columns?: { headers: string[]; suggested: Partial<Record<CanonicalField, string>> };
 }
@@ -112,6 +122,12 @@ export interface ImportCreateItem {
   externalId: string;
   importSource: RowSource;
   idempotencyKey: string;
+  /** ledger keys of the fills behind this trade (fills-based sources) */
+  fillKeys?: string[];
+  /** idempotency keys of the rows this merged trade was made from */
+  mergedFrom?: string[];
+  /** the user ticked a "Deleted earlier" row: the server flips its keys back to active */
+  restoreDeleted?: true;
   /** groups the trades of one import (BE-R12); ignored by backends without it */
   importBatchId?: string;
 }

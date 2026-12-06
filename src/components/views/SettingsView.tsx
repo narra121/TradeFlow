@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { BillingView } from '@/components/billing/BillingView';
 import { usePageChrome } from '@/components/shell/chrome';
 import { DataPrivacySection, ProfileSection, SecuritySection } from '@/components/profile';
+import { ConnectionsSection } from '@/components/settings/ConnectionsSection';
 import { NotificationsSection } from '@/components/settings/NotificationsSection';
 import { OptionsSection } from '@/components/settings/OptionsSection';
 import { PreferencesSection } from '@/components/settings/PreferencesSection';
@@ -27,6 +28,7 @@ const SECTIONS: SectionDef[] = [
   { path: 'preferences', label: 'Preferences', group: 'Journal', statement: 'Preferences — how TradeQut shows your data', element: <PreferencesSection /> },
   { path: 'options', label: 'Trade options', group: 'Journal', statement: 'Trade options — the lists in your trade form', element: <OptionsSection /> },
   { path: 'notifications', label: 'Notifications', group: 'Journal', statement: 'Notifications — what we email you', element: <NotificationsSection /> },
+  { path: 'connections', label: 'Connections', group: 'Data', statement: 'Connections — platform add-ons that send your trades', element: <ConnectionsSection /> },
   { path: 'data', label: 'Data & privacy', group: 'Data', statement: 'Data & privacy — export, AI and deleting your account', element: <DataPrivacySection /> },
   { path: 'billing', label: 'Plan & billing', group: 'Billing', statement: 'Plan & billing — your plan, usage and invoices', element: <><h2 className="sr-only">Plan &amp; billing</h2><BillingView /></>, wide: true },
 ];

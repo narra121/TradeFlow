@@ -40,7 +40,7 @@ export interface ToCreateItemsOptions {
   batchId?: string;
 }
 
-/** Parsed trades → `POST /trades {items}` bodies. Response-only fields (charges, fills, duplicate) are dropped. */
+/** Parsed trades → `POST /trades {items}` bodies. Response-only fields (charges, fills, duplicate, deletedEarlier, possibleDuplicateOf) are dropped; a row that still says `deletedEarlier` here was ticked by the user, so it asks for a restore. */
 export function toCreateItems(trades: NormalizedTrade[], accountId: string, opts: ToCreateItemsOptions = {}): ImportCreateItem[] {
   const { skipDuplicates = true, only, batchId } = opts;
   return trades
@@ -70,6 +70,9 @@ export function toCreateItems(trades: NormalizedTrade[], accountId: string, opts
       externalId: t.externalId,
       importSource: t.importSource,
       idempotencyKey: importKey(accountId, t),
+      ...(t.fillKeys?.length ? { fillKeys: t.fillKeys } : {}),
+      ...(t.mergedFrom?.length ? { mergedFrom: t.mergedFrom.map((externalId) => importKey(accountId, { importSource: t.importSource, externalId })) } : {}),
+      ...(t.deletedEarlier ? { restoreDeleted: true as const } : {}),
       ...(batchId ? { importBatchId: batchId } : {}),
     }));
 }

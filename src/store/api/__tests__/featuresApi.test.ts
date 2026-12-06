@@ -104,6 +104,22 @@ describe('importApi', () => {
     expect(calls.every((c) => c.body.items.every((i) => i.importBatchId === batch))).toBe(true);
   });
 
+  it('saveImportedTrades sends fill keys, merged keys and the restore flag, and reports deleted_earlier skips apart from duplicates', async () => {
+    handler = () => envelope({ created: 1, skipped: [{ index: 1, reason: 'deleted_earlier' }, { index: 2, reason: 'duplicate' }], errors: [] });
+    const trades = [
+      { ...trade(0), fillKeys: ['fill|acc1|zerodha|2026-04-07|f1'], mergedFrom: ['zerodha:0:0', 'zerodha:9:9'] },
+      trade(1),
+      trade(2),
+      { ...trade(3), deletedEarlier: true as const },
+    ];
+    const r = await makeStore().dispatch(importApi.endpoints.saveImportedTrades.initiate({ trades, accountId: 'acc1' }));
+    const items = calls[0].body.items as unknown as Record<string, unknown>[];
+    expect(items[0]).toMatchObject({ fillKeys: ['fill|acc1|zerodha|2026-04-07|f1'], mergedFrom: ['imp|acc1|zerodha|zerodha:0:0', 'imp|acc1|zerodha|zerodha:9:9'] });
+    expect(items[3]).toMatchObject({ restoreDeleted: true });
+    expect(items[1]).not.toHaveProperty('restoreDeleted');
+    expect(settled(r).data).toMatchObject({ skipped: 2, skippedExternalIds: [trade(1).externalId, trade(2).externalId], deletedEarlierExternalIds: [trade(1).externalId] });
+  });
+
   it('a failed chunk is reported, the other chunks still save; all failing is an error', async () => {
     let n = 0;
     handler = () => (++n === 2 ? errorEnvelope(500, { message: 'boom' }) : envelope({ created: 50, skipped: [], errors: [] }));

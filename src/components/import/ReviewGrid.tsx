@@ -5,7 +5,8 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Money } from '@/components/ui/money';
 import { DirectionChip } from '@/components/ui/chips';
 import { formatCount, formatPrice, formatQuantity } from '@/lib/format';
-import { PAGE_SIZE, STATUS_LABEL } from '@/lib/import/labels';
+import { PAGE_SIZE } from '@/lib/import/labels';
+import { StatusLabel } from './StatusLabel';
 import { formatEditDate, missingTimeNote, parseEditDate, parseNumberCell, rowStatus, validateTrade, type EditableField, type ReviewRow, type RowErrors, type RowStatus, rowDateTime, spansYears } from '@/lib/import/rows';
 import { cn } from '@/lib/utils';
 
@@ -252,7 +253,7 @@ export function ReviewGrid({
               const errorFields = (Object.keys(errors) as EditableField[]).filter(() => status === 'fix');
               const errId = `err-${row.key.replace(/[^a-z0-9]/gi, '')}`;
               const n = start + ri + 1;
-              const dim = status === 'excluded' || status === 'duplicate';
+              const dim = status === 'excluded' || status === 'duplicate' || status === 'deletedEarlier' || status === 'possibleDuplicate';
               return (
                 <GridRow
                   key={row.key}
@@ -405,7 +406,7 @@ function GridRow({ row, withYear, ri, n, cols, status, errors, errorFields, errI
                 <td key={c.id} {...common}>
                   <span className={cn('inline-flex items-center gap-1 text-xs', status === 'fix' ? 'text-loss' : status === 'ready' || status === 'saved' ? 'text-foreground-soft' : 'text-muted-foreground')}>
                     {status === 'fix' && <AlertTriangle className="h-3 w-3" aria-hidden="true" />}
-                    {STATUS_LABEL[status]}
+                    <StatusLabel row={row} status={status} />
                   </span>
                 </td>
               );
