@@ -108,7 +108,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Zerodha trading journal',
     parent: INDIA,
     publishedAt: '2026-11-14',
-    updatedAt: '2026-11-14',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/upstox-trading-journal',
