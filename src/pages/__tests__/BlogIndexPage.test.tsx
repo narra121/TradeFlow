@@ -68,7 +68,7 @@ describe('BlogIndexPage', () => {
   it('renders article descriptions', () => {
     renderWithProviders(<BlogIndexPage />);
     expect(
-      screen.getByText(/Learn why a trading journal is essential for trading success/)
+      screen.getByText(/the fields to record on every trade, how to make logging a habit/)
     ).toBeInTheDocument();
   });
 
