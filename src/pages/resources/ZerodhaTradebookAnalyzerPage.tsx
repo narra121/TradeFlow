@@ -297,9 +297,9 @@ function Results({ book, report, source }: { book: Tradebook; report: Report; so
         <h3 className="text-base font-semibold text-foreground">{source.kind === 'sample' ? 'Keep your own trades as a journal' : 'Keep these trades as a journal'}</h3>
         <p className="mt-1 text-sm text-foreground-soft">
           {source.kind === 'sample'
-            ? 'Your own tradebook gets the same breakdown here, and the same file imports into TradeQut. After you sign up, drop it on the Import page:'
+            ? 'Your own tradebook gets the same breakdown here, and the same file imports into TradeQut. After you sign up, drop it on the Import page, even before you set up a trading account:'
             : fitsImport
-              ? 'The same tradebook file imports into TradeQut. After you sign up, drop it on the Import page:'
+              ? 'The same tradebook file imports into TradeQut. After you sign up, drop it on the Import page, even before you set up a trading account:'
               : `TradeQut imports tradebook files of up to ${IMPORT_MAX_BYTES / (1024 * 1024)} MB and ${formatCount(IMPORT_MAX_TRADES)} trades each, so download this history from Console in shorter date ranges and import them one after another:`}{' '}
           each round trip becomes a trade you can tag, mark with the mistake made and the rule it broke, and the India charges and tax P&amp;L report adds the
           year up. {TRIAL_DAYS}-day free trial with every Pro feature, no card.

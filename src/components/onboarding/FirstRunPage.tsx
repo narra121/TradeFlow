@@ -190,7 +190,7 @@ export function FirstRunPage({ tradeCount = 0 }: FirstRunPageProps) {
         </li>
 
         <li className="space-y-3 p-4">
-          <StepHeading n={2} title="Get your trades in" done={gs.hasTrade} hint={gs.hasAccount ? undefined : 'Drop a file now and it is kept until step 1 is done.'} />
+          <StepHeading n={2} title="Get your trades in" done={gs.hasTrade} hint={gs.hasAccount ? undefined : 'Drop a file now and step 1 fills in an account for it.'} />
           <div className="grid gap-3 pl-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
             <div
               onDragOver={(e) => { e.preventDefault(); setDragging(true); }}

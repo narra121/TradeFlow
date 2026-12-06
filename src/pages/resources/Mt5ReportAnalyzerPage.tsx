@@ -259,9 +259,9 @@ export function Mt5ReportAnalyzerPage() {
           <div className="signed-out-only mt-6 flex flex-col gap-3 rounded-lg border border-primary/30 bg-primary/5 p-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-foreground">
               {done.sample
-                ? 'Your own report gets the same breakdown here, and the same file imports into TradeQut as a journal, where each trade takes tags, the rules it broke and your notes.'
+                ? 'Your own report gets the same breakdown here, and the same file imports into TradeQut as a journal, where Analytics shows what each setup, mistake and broken rule cost.'
                 : done.fitsImport
-                  ? 'Keep this as a journal: the same file imports into TradeQut, where each trade takes tags, the rules it broke and your notes.'
+                  ? 'Keep this as a journal: the same file imports into TradeQut, even before you set up a trading account. Tag each trade with its setup and any rule it broke, and Analytics shows what each setup, mistake and broken rule cost.'
                   : `Keep this as a journal: TradeQut imports MetaTrader reports of up to ${IMPORT_LIMIT} and ${formatCount(IMPORT_MAX_TRADES)} trades each, so export this history in shorter date ranges; each trade then takes tags, the rules it broke and your notes.`}{' '}
               {TRIAL}
             </p>

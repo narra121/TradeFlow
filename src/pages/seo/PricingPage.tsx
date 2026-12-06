@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ContentPageShell } from '@/components/content/ContentPageShell';
+import { Button } from '@/components/ui/button';
 import { PricingTable } from '@/components/public/PricingTable';
 import { AnalyticsContents } from '@/components/public/AnalyticsContents';
 import { A, Faq, H2, P, ShortAnswer, SignupCta } from '@/content/components/ArticleParts';
@@ -43,17 +44,20 @@ export default function PricingPage() {
     >
       <h1 className="mb-4 text-[32px] font-semibold leading-tight text-foreground sm:text-[40px]">TradeQut pricing</h1>
       <ShortAnswer>
-        Every account starts with a {TRIAL_DAYS}-day free trial with every Pro feature and no card. Then Pro is {usdMonth}/month
-        or {usdYear}/year ({inrMonth}/month or {inrYear}/year in India).
+        Every account starts with a {TRIAL_DAYS}-day free trial with every Pro feature and no card. When it ends nothing is
+        charged and your journal turns read-only: you can still view and export every trade. Pro, which lets you add and edit
+        again, is {usdMonth}/month or {usdYear}/year ({inrMonth}/month or {inrYear}/year in India).
       </ShortAnswer>
+      <Button asChild className="signed-out-only mb-8">
+        <Link to="/signup">Start free</Link>
+      </Button>
       <H2>Free trial vs Pro</H2>
       <div className="mb-8">
         <PricingTable />
       </div>
       <P>
-        The trial needs no card, so nothing is charged when it ends.
-        After the trial, or when Pro ends, your journal is read-only: you can view and export every trade, but adding,
-        editing and deleting need Pro. Nothing is deleted, and upgrading makes everything work again at once.
+        The same read-only rule applies when Pro ends. Nothing is deleted, and upgrading makes adding, editing and deleting
+        work again at once.
       </P>
       <H2 id="analytics">What is in Analytics</H2>
       <P>

@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { ContentPageShell } from '@/components/content/ContentPageShell';
+import { Button } from '@/components/ui/button';
 import { A, Crumbs, Disclaimer, Faq, H2, P, ShortAnswer, SignupCta, Sources, UL, type Source } from '@/content/components/ArticleParts';
 import { COMPETITORS, checkedOn } from '@/content/alternatives';
 import {
@@ -222,8 +224,12 @@ export default function JournalPricingPage() {
         {inrPaid.length > 0 &&
           `Priced in rupees, ${andList(inrNames)} lists ${money('INR', inrPaid[0].amount)} to ${money('INR', inrPaid[inrPaid.length - 1].amount)} a month. `}
         {andList(freeNames)} have a free plan or are free. TradeQut Pro is {usdMonth} a month or {usdYear} a year ({inrMonth} or{' '}
-        {inrYear} in India) after a {TRIAL_DAYS}-day free trial with every Pro feature and no card.
+        {inrYear} in India) after a {TRIAL_DAYS}-day free trial with every Pro feature and no card. When the trial ends nothing
+        is charged and the journal turns read-only until you upgrade.
       </ShortAnswer>
+      <Button asChild className="signed-out-only mb-8">
+        <Link to="/signup">Start free</Link>
+      </Button>
 
       <H2 id="table">Plans and list prices side by side</H2>
       <P>
