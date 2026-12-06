@@ -21,6 +21,7 @@ export interface SeoPageMeta {
 const FOREX = { path: '/forex-trading-journal', label: 'Forex trading journal' };
 const INDIA = { path: '/trading-journal-india', label: 'Trading journal for India' };
 const ALTERNATIVES = { path: '/alternatives', label: 'Alternatives' };
+const SYNC = { path: '/sync', label: 'TradeQut Sync' };
 
 export const SEO_PAGES: SeoPageMeta[] = [
   {
@@ -148,6 +149,65 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Dhan trading journal',
     parent: INDIA,
     publishedAt: '2026-11-14',
+    updatedAt: '2026-12-06',
+  },
+  {
+    path: SYNC.path,
+    title: 'TradeQut Sync: Auto-Import Trades From Your Platform',
+    description:
+      'Free add-ons for MT5, MT4, cTrader, Quantower and NinjaTrader 8 send closed trades to your journal. Read-only, no broker password, in the Pro trial.',
+    label: SYNC.label,
+    publishedAt: '2026-12-06',
+    updatedAt: '2026-12-06',
+  },
+  {
+    path: '/sync/mt5',
+    title: 'MT5 Trade Sync: Auto-Import Closed Trades | TradeQut',
+    description:
+      'Install the read-only TradeQut Expert Advisor in MetaTrader 5, allow WebRequest, paste an API key, and closed positions reach your journal about once a minute.',
+    label: 'MT5 sync',
+    parent: SYNC,
+    publishedAt: '2026-12-06',
+    updatedAt: '2026-12-06',
+  },
+  {
+    path: '/sync/mt4',
+    title: 'MT4 Trade Sync: Auto-Import Closed Trades | TradeQut',
+    description:
+      'Install the read-only TradeQut Expert Advisor in MetaTrader 4, allow WebRequest, set All History, paste an API key, and closed trades reach your journal.',
+    label: 'MT4 sync',
+    parent: SYNC,
+    publishedAt: '2026-12-06',
+    updatedAt: '2026-12-06',
+  },
+  {
+    path: '/sync/ctrader',
+    title: 'cTrader Trade Sync: Auto-Import Closed Trades | TradeQut',
+    description:
+      'Run the read-only TradeQut cBot locally in cTrader, paste an API key, and closed positions reach your journal about once a minute. Not for cloud cBots.',
+    label: 'cTrader sync',
+    parent: SYNC,
+    publishedAt: '2026-12-06',
+    updatedAt: '2026-12-06',
+  },
+  {
+    path: '/sync/quantower',
+    title: 'Quantower Trade Sync: Auto-Import Fills | TradeQut',
+    description:
+      'Install the read-only TradeQut package in Quantower, paste an API key, and the fills of your logged-in connection are paired into trades in your journal.',
+    label: 'Quantower sync',
+    parent: SYNC,
+    publishedAt: '2026-12-06',
+    updatedAt: '2026-12-06',
+  },
+  {
+    path: '/sync/ninjatrader',
+    title: 'NinjaTrader 8 Trade Sync: Auto-Import Fills | TradeQut',
+    description:
+      'Import the read-only TradeQut add-on into NinjaTrader 8, paste an API key, and live executions are paired into trades in your journal. Live fills only.',
+    label: 'NinjaTrader sync',
+    parent: SYNC,
+    publishedAt: '2026-12-06',
     updatedAt: '2026-12-06',
   },
   {

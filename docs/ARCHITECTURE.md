@@ -102,6 +102,7 @@ Important parts of `lib/`:
 | `lib/charges/*`, `lib/tax/*` | Indian statutory charge rate history (`foRateHistory.ts`), F&O turnover for tax audit (`foTurnover.ts`) |
 | `lib/forex/*` | Calculators for public pages: margin, compounding, prop drawdown, risk of ruin, sessions engine |
 | `lib/positionSize.ts`, `riskReward.ts`, `expectancy.ts`, `equityCurve.ts`, `glossaryCalc.ts` | Public calculator maths |
+| `lib/sync/*` | TradeQut Sync (auto-import) types and helpers: `types.ts` mirrors the backend contract (API keys, connections, Needs review), `api.ts` holds the platform list with each one's `/sync/<platform>` guide, the history defaults when a connection is bound, and `STALE_AFTER_MS` (24 h without a heartbeat) for the stale-sync notice. Requests go through `store/api/syncApi.ts` |
 | `lib/import/*` | Import flow helpers: file reading (`fileToBase64` sends UTF-16 reports such as MT5 HTML as UTF-8, then checks `MAX_IMPORT_FILE_BYTES`), mapping memory, row editing, screenshot limits, skipped-line recovery, conversion to create payloads (`toCreateItems`) |
 | `lib/importFlowStore.ts` | Small module store for the import-in-progress state; `importFlow.queue(files)` hands files to the import page (section 5) |
 | `lib/tradeColumns.ts`, `tradeFilters.ts`, `tradeGroups.ts`, `savedViews.ts`, `stickyRows.ts` | Trade list: columns, filters and sort, grouping, saved views |
@@ -119,13 +120,14 @@ Important parts of `lib/`:
 
 | What | Where it is declared |
 |---|---|
-| App routes (inside `/app`) | `Routes` in `src/pages/AppPage.tsx` and the lazy view map `VIEW_AT` above it. Sidebar and titles: `src/components/shell/navItems.ts` (`NAV_GROUPS`, `titleForPath`, `isScopedPath`, `TAB_ITEMS`). Settings sections: `SECTIONS` in `components/views/SettingsView.tsx` |
+| App routes (inside `/app`) | `Routes` in `src/pages/AppPage.tsx` and the lazy view map `VIEW_AT` above it. Sidebar and titles: `src/components/shell/navItems.ts` (`NAV_GROUPS`, `titleForPath`, `isScopedPath`, `TAB_ITEMS`). Settings sections: `SECTIONS` in `components/views/SettingsView.tsx`, among them `connections` (`/app/settings/connections`, `components/settings/ConnectionsSection.tsx` with panels in `components/settings/connections/`: API keys, connections and Needs review) |
 | Root routes (login, signup, callback, `/app/*`) | `src/App.tsx` (full entry) and `src/PublicApp.tsx` (leaves to the app) |
 | Public routes (rendering) | `src/PublicRoutes.tsx`: explicit `<Route>` per static page, plus `CONTENT_ROUTES` for SEO and utility pages |
 | Lazy page components | `src/content/publicPages.ts` (`lazyPage(...)` per page and the `PAGE_AT` path map used for first-paint preload) |
 | SEO and utility page loaders | `src/content/routes.ts` (`SEO_PAGE_LOADERS`, `UTILITY_PAGE_LOADERS`, `CONTENT_ROUTES`) |
 | Public route registry (prerender, sitemap, router, llms.txt, verify) | `src/content/route-registry.ts`: `STATIC_ROUTES` plus entries derived from `BLOG_ARTICLES`, `CASE_STUDIES`, `SEO_PAGES` in `getPublicRoutes()`. Also `SPA_PREFIXES`, `CANONICAL_HOST` |
 | SEO page metadata | `src/content/seo-pages.ts` (`SEO_PAGES`) |
+| TradeQut Sync public guides | `/sync` and `/sync/mt5`, `/sync/mt4`, `/sync/ctrader`, `/sync/quantower`, `/sync/ninjatrader`: stand-alone SEO pages (an `SEO_PAGES` entry and an `SEO_PAGE_LOADERS` entry each), so they are prerendered, in the sitemap and in `llms.txt` with no change to `PublicRoutes.tsx` or `scripts/seo`. `/sync` is the parent of the five guides in the breadcrumb |
 
 How a public route becomes prerendered and enters the sitemap: it is returned by `getPublicRoutes()`. `scripts/seo/manifest.ts` writes the list to `dist/_seo/routes.json`; `scripts/prerender-routes.js` renders each one; `scripts/seo/postbuild.ts` builds `sitemap.xml` from the routes with `inSitemap: true` (`scripts/seo/generators.ts`) and verifies every page. A route not in the registry is never prerendered or listed, even if it has a `<Route>`.
 
@@ -152,6 +154,7 @@ Guard tests that tie these lists together: `src/content/__tests__/route-registry
 | `statsApi.ts`, `analysisApi.ts` | Aggregated stats and tax report; analysis, what-if, focus rule |
 | `importApi.ts`, `insightsApi.ts`, `chatApi.ts` | Import parse/save/batches, AI reports, AI chat sessions |
 | `billingApi.ts`, `userApi.ts`, `profileApi.ts` | Entitlements and checkout; profile and preferences; data export and account delete |
+| `syncApi.ts` | TradeQut Sync: API keys (`GET/POST /sync/keys`, `DELETE /sync/keys/:keyId`), connections (list, bind, ignore, disconnect, backfill) and Needs review (list, keep, discard); tags `SyncKeys`, `SyncConnections`, `SyncHeld`. Binding invalidates `Accounts` because it can create one |
 | `authApi.ts` | Auth mutations that call Amplify through `lib/auth/authService.ts` using `queryFn`, not HTTP |
 | `textApi.ts`, `imageCache.ts` | Text enhancer; trade screenshots (`getImage`, blob URLs, cached) |
 
@@ -163,7 +166,7 @@ Rules the code follows:
 - **Cache defaults**: `refetchOnFocus`, `refetchOnReconnect`, `refetchOnMountOrArgChange` are all off. Endpoints that need freshness invalidate tags or patch the cache.
 - **Tags**: base list in `baseApi.ts` `tagTypes` (`Auth`, `Accounts`, `Trades`, `Stats`, `Goals`, `Rules`, `User`, `Subscription`, `SavedOptions`). A file that needs more calls `api.enhanceEndpoints({ addTagTypes: [...] })` (`Entitlements`, `ChatSessions`, `ChatMessages`, `ImportSources`, `ImportBatches`, `Insights`, `InsightSettings`).
 - **Cache patching**: trade mutations do not refetch the lists. `onQueryStarted` in `tradesApi.ts` patches every cached `getScopeTrades` entry with `updateQueryData` (an inserted trade is added only to scopes it falls in), and `debouncedInvalidateStreamDeps` invalidates `Accounts`, `Goals`, `Rules`, `SavedOptions`, `Stats` after 4 s because the backend recomputes balances and daily stats asynchronously. Accounts, rules, goals and insights patch their own queries the same way.
-- **Index of hooks**: `store/api/index.ts` re-exports only some files. `analysisApi`, `billingApi`, `chatApi`, `importApi`, `insightsApi`, `journalApi`, `profileApi` are imported by file path (for example `@/store/api/billingApi`).
+- **Index of hooks**: `store/api/index.ts` re-exports only some files. `analysisApi`, `billingApi`, `chatApi`, `importApi`, `insightsApi`, `journalApi`, `profileApi`, `syncApi` are imported by file path (for example `@/store/api/billingApi`).
 
 **Middleware** (`src/store/middleware/`):
 
@@ -239,7 +242,8 @@ Put a change where the calculation lives; screens only call these.
 |---|---|---|
 | `src/content/product-facts.ts` | Single source for product facts: definition, trial length, prices (`PRO_PRICES`, `proPrice()`), plan table (`PLAN_LIMITS`), import sources, FAQ, company facts, `SITE_URL` | Prices and limits are used by the pricing page, `PricingTable`, billing UI (`components/billing/freeLimits.ts`), JSON-LD (`config/seo.ts`), `llms.txt` and `seo-pages.ts`. Change them here only. A comment in the file says they must match the Stripe prices and the backend plan config |
 | `src/content/seo-pages.ts` | Metadata of stand-alone SEO pages (`SEO_PAGES`) | Titles at most 60 characters (test) |
-| `src/pages/seo/*` | The SEO page components; shared templates `BrokerJournalPage`, `MetaTraderJournalPage`, `AlternativePage` | Facts come from `content/brokers.ts`, `forex-platforms.ts`, `alternatives.ts`, `journal-pricing.ts` |
+| `src/pages/seo/*` | The SEO page components; shared templates `BrokerJournalPage`, `MetaTraderJournalPage`, `AlternativePage`, `SyncGuidePage` (the five `Sync<Platform>Page` files are one-line wrappers; `SyncIndexPage` is `/sync`, with the Import a file cards) | Facts come from `content/brokers.ts`, `forex-platforms.ts`, `sync-platforms.ts`, `alternatives.ts`, `journal-pricing.ts` |
+| `src/content/sync-platforms.ts` | Facts for the `/sync` pages: per platform the downloads, install and run steps, limits, troubleshooting and FAQ, plus the add-on states and the Import a file cards. File names, states and the connection flow mirror `TradeQut-Research/auto-import/build/CONTRACT.md` sections 5 and 8 | Change the contract and this file together. Guides keep the prop-firm note generic (no firm named) and the MetaTrader and cTrader pages carry the shared `RbiAlertNote` |
 | `src/content/blog/` | `articles.ts` (registry `BLOG_ARTICLES`, type `BlogArticle`), one `<slug>.tsx` body per article, `see-also.ts` (related links per slug) | See [ARTICLE-TEMPLATE](growth/ARTICLE-TEMPLATE.md) |
 | `src/content/case-studies/` | `studies.ts` registry plus one body per scenario. Scenarios are illustrative, never real customers | |
 | `src/content/glossary/` | `terms.ts` (glossary index) and `metrics/` (long term pages) | |
@@ -248,7 +252,7 @@ Put a change where the calculation lives; screens only call these.
 | `src/content/components/ArticleParts.tsx` | Article building blocks (`H2`, `P`, `Table`, `Callout`, `Sources`, `Disclaimer` ...) | |
 | `src/copy/index.ts` | UI sentences for the app frame and Trades | Wording only |
 | `src/config/seo.ts` | JSON-LD (`WEBSITE_SCHEMA`, `ORGANIZATION_SCHEMA`, `SOFTWARE_APP_SCHEMA`, FAQ, article schema) and `pageTitle()` | Built from product-facts |
-| `public/` | Static files copied to `dist/`: `robots.txt`, `ads.txt`, `status.json` (read by `/status`), `error.html`, `maintenance.html`, fonts, `import-template.csv`, guide screenshots, the IndexNow key file | |
+| `public/` | Static files copied to `dist/`: `robots.txt`, `ads.txt`, `status.json` (read by `/status`), `error.html`, `maintenance.html`, fonts, `import-template.csv`, guide screenshots, the IndexNow key file, `downloads/sync/` (the TradeQut Sync add-on files linked from the `/sync` guides; `README.md` there lists the expected names) | |
 
 ## 10. Build pipeline
 

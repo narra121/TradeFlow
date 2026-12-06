@@ -27,6 +27,12 @@ export const SEO_PAGE_LOADERS: Record<string, Loader> = {
   '/alternatives/edgewonk': () => import('@/pages/seo/EdgewonkAlternativePage'),
   '/alternatives/myfxbook': () => import('@/pages/seo/MyfxbookAlternativePage'),
   '/alternatives/fxblue': () => import('@/pages/seo/FxBlueAlternativePage'),
+  '/sync': () => import('@/pages/seo/SyncIndexPage'),
+  '/sync/mt5': () => import('@/pages/seo/SyncMt5Page'),
+  '/sync/mt4': () => import('@/pages/seo/SyncMt4Page'),
+  '/sync/ctrader': () => import('@/pages/seo/SyncCtraderPage'),
+  '/sync/quantower': () => import('@/pages/seo/SyncQuantowerPage'),
+  '/sync/ninjatrader': () => import('@/pages/seo/SyncNinjatraderPage'),
   '/trading-journal-pricing': () => import('@/pages/seo/JournalPricingPage'),
 };
 

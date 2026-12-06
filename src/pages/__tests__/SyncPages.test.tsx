@@ -1,0 +1,95 @@
+import { describe, expect, it } from 'vitest';
+import { renderWithProviders } from '@/test/test-utils';
+import { getPublicRoutes } from '@/content/route-registry';
+import { SEO_PAGE_LOADERS } from '@/content/routes';
+import { FILE_IMPORT_CARDS, SYNC_PLATFORMS } from '@/content/sync-platforms';
+
+const PATHS = new Set(getPublicRoutes().map((r) => r.path));
+const SYNC_PATHS = ['/sync', ...SYNC_PLATFORMS.map((p) => p.path)];
+const ADVICE = [/guaranteed/i, /risk[- ]free/i, /you will (make|earn|profit)/i, /we recommend (buying|selling)/i, /\b(#1|number one|best)\b/i];
+// The names the contract gives the downloads (CONTRACT section 8).
+const DOWNLOADS = [
+  'TradeQutSync-MT5.ex5',
+  'TradeQutSync-MT5.mq5',
+  'TradeQutSync-MT4.ex4',
+  'TradeQutSync-MT4.mq4',
+  'TradeQutSync-cTrader.algo',
+  'TradeQutSync-cTrader.cs',
+  'TradeQutSync-Quantower.zip',
+  'TradeQutSync-NinjaTrader8.zip',
+];
+
+async function render(path: string) {
+  const Page = (await SEO_PAGE_LOADERS[path]()).default;
+  return renderWithProviders(<Page />);
+}
+
+describe('sync pages', () => {
+  it('are registered as indexed public routes', () => {
+    for (const path of SYNC_PATHS) {
+      const route = getPublicRoutes().find((r) => r.path === path);
+      expect(route?.kind, path).toBe('seo');
+      expect(route?.inSitemap, path).toBe(true);
+    }
+  });
+
+  for (const path of SYNC_PATHS) {
+    it(`${path}: one h1, an FAQ, no advice, and only links that exist`, async () => {
+      const { container, unmount } = await render(path);
+      const text = container.textContent ?? '';
+      expect(container.querySelectorAll('h1')).toHaveLength(1);
+      expect(container.querySelector('#faq')).not.toBeNull();
+      expect(text.length).toBeGreaterThan(2500);
+      for (const re of ADVICE) expect(text, `${path} ${re}`).not.toMatch(re);
+      const internal = [...container.querySelectorAll('article a[href^="/"]')]
+        .map((a) => (a.getAttribute('href') ?? '').split('#')[0])
+        .filter((h) => !h.startsWith('/app/') && !h.startsWith('/downloads/') && h !== '/import-template.csv');
+      for (const href of internal) expect(PATHS.has(href) || href === '/signup', `${path} links to ${href}`).toBe(true);
+      unmount();
+    });
+  }
+
+  it('link every download by its contract name with a plain download link', async () => {
+    const found = new Set<string>();
+    for (const p of SYNC_PLATFORMS) {
+      const { container, unmount } = await render(p.path);
+      for (const a of container.querySelectorAll('article a[href^="/downloads/sync/"]')) {
+        expect(a.hasAttribute('download')).toBe(true);
+        found.add((a.getAttribute('href') ?? '').replace('/downloads/sync/', ''));
+      }
+      unmount();
+    }
+    expect([...found].sort()).toEqual([...DOWNLOADS].sort());
+  });
+
+  it('send the user to Settings → Connections and name the WebRequest address on both MetaTrader pages', async () => {
+    for (const path of ['/sync/mt5', '/sync/mt4']) {
+      const { container, unmount } = await render(path);
+      expect(container.querySelector('article a[href="/app/settings/connections"]')).not.toBeNull();
+      expect(container.textContent).toContain('https://api.tradequt.com');
+      expect(container.textContent).toMatch(/4014|4060/);
+      unmount();
+    }
+  });
+
+  it('carry the RBI note on MetaTrader and cTrader pages, never name India-targeted forex, and keep the prop note generic', async () => {
+    for (const path of ['/sync', '/sync/mt5', '/sync/mt4', '/sync/ctrader']) {
+      const { container, unmount } = await render(path);
+      expect(container.querySelector('[data-shared-note="rbi-alert-list"]'), path).not.toBeNull();
+      unmount();
+    }
+    for (const path of SYNC_PATHS) {
+      const { container, unmount } = await render(path);
+      const text = container.querySelector('article')?.textContent ?? '';
+      expect(text, path).toMatch(/check your firm’s rules on EAs/i);
+      expect(text, path).not.toMatch(/FTMO|FundedNext|FundingPips|The5ers|Alpha Capital|Zerodha|Dhan\b/);
+      unmount();
+    }
+  });
+
+  it('give each platform without an add-on an Import a file card', async () => {
+    expect(FILE_IMPORT_CARDS.map((c) => c.name)).toEqual(['MotiveWave', 'DeepCharts', 'TradingView', 'Match-Trader', 'DXtrade', 'TradeLocker']);
+    const { container } = await render('/sync');
+    for (const c of FILE_IMPORT_CARDS) expect(container.querySelector(`section[aria-label="${c.name}: import a file"]`), c.name).not.toBeNull();
+  });
+});

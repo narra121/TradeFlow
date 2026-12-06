@@ -1,0 +1,413 @@
+import type { Source } from './components/ArticleParts';
+import type { FaqItem } from './product-facts';
+
+/**
+ * Facts for the /sync pages. Download names, statuses and the connection flow mirror the sync contract
+ * (TradeQut-Research/auto-import/build/CONTRACT.md sections 5 and 8); change both together.
+ */
+export interface SyncPlatform {
+  id: 'mt5' | 'mt4' | 'ctrader' | 'quantower' | 'ninjatrader';
+  name: string;
+  short: string;
+  path: string;
+  /** What the add-on is called on that platform, as used mid-sentence. */
+  kind: string;
+  /** What the add-on reads, as the end of "It reads ...". */
+  reads: string;
+  h1: string;
+  shortAnswer: string;
+  downloads: { file: string; what: string }[];
+  /** Steps before the key is pasted. */
+  installSteps: string[];
+  /** Steps after the key is pasted. */
+  runSteps: string[];
+  /** Platform limits worth knowing before installing. */
+  limits: string[];
+  /** Problems specific to this platform, after the shared 401 / plan / nothing-happens rows. */
+  troubleshooting: [string, string][];
+  faq: FaqItem[];
+  sources: Source[];
+}
+
+export const SYNC_VERSION = '1.0.0';
+export const SYNC_API_HOST = 'https://api.tradequt.com';
+export const SYNC_DOWNLOAD_DIR = '/downloads/sync';
+export const CONNECTIONS_PATH = '/app/settings/connections';
+
+/** Statuses every add-on shows; the wording is the add-on's, the meaning is TradeQut's. */
+export const SYNC_STATUSES: [string, string, string][] = [
+  ['Open TradeQut → Settings → Connections to connect this account', 'The add-on found your broker account but you have not connected it yet.', 'Open Settings → Connections, pick the TradeQut account and the history to bring in, then press Connect. Nothing is sent before that.'],
+  ['Sync paused: TradeQut Pro needed', 'TradeQut answered that a Pro plan is required: the free trial is over and the account is not on Pro.', 'Upgrade on the Pricing page. Sync resumes on its own and sends what it missed.'],
+  ['API key rejected; paste a key from Settings → Connections', 'TradeQut answered 401: the key was mistyped, revoked, or is not a TradeQut sync key.', 'Generate a new key in Settings → Connections and paste it into the add-on. Extra spaces around a pasted key are ignored.'],
+  ['Ignored or disconnected', 'You pressed Ignore or Disconnect for this broker account.', 'The add-on sends nothing. Open Settings → Connections to change it. Trades already saved stay.'],
+  ['Waiting (rate limit or no connection)', 'Too many requests in a minute, or the network or the server was unreachable.', 'The add-on waits and tries again on its next minute. Nothing is lost, because every run re-checks the last seven days.'],
+];
+
+const SHARED_SOURCES = {
+  mql5: {
+    label: 'MQL5 reference: WebRequest',
+    url: 'https://www.mql5.com/en/docs/network/webrequest',
+    checked: '2026-12-06',
+  },
+  mql4: {
+    label: 'MQL4 reference: WebRequest',
+    url: 'https://docs.mql4.com/common/webrequest',
+    checked: '2026-12-06',
+  },
+} satisfies Record<string, Source>;
+
+const keyAdvice: FaqItem = {
+  question: 'Is it safe to paste the key into the add-on?',
+  answer:
+    'The key can only send closed trades to TradeQut. It cannot read your journal, and it is rejected everywhere else in the API. It is stored in the add-on’s settings on your computer, so keep screenshots of that dialog and saved settings files private. If it leaks or the computer changes hands, revoke it in Settings → Connections and make a new one.',
+};
+
+const wrongInstance = (what: string): FaqItem => ({
+  question: 'Can I run it on two computers or two accounts?',
+  answer: `Run one copy for each broker account. A second copy on the same account only repeats work. Different broker accounts can each run their own copy ${what}, and each shows up as its own connection in TradeQut.`,
+});
+
+export const SYNC_PLATFORMS: SyncPlatform[] = [
+  {
+    id: 'mt5',
+    name: 'MetaTrader 5',
+    short: 'MT5',
+    path: '/sync/mt5',
+    kind: 'Expert Advisor',
+    reads: 'the closed positions in your account history',
+    h1: 'MT5 sync: send closed trades to TradeQut automatically',
+    shortAnswer:
+      'Download the TradeQut Sync Expert Advisor, add https://api.tradequt.com to MetaTrader 5’s WebRequest list, paste an API key from Settings → Connections and attach it to any chart. About a minute later the account shows in TradeQut as Detected; you connect it, and every closed position is sent from then on. It only reads history and places no orders.',
+    downloads: [
+      { file: 'TradeQutSync-MT5.ex5', what: 'The compiled Expert Advisor. This is the file you install.' },
+      { file: 'TradeQutSync-MT5.mq5', what: 'The source, so you or your broker can read exactly what it does.' },
+    ],
+    installSteps: [
+      'In MetaTrader 5 choose File → Open Data Folder, open the MQL5 folder and then Experts, and copy TradeQutSync-MT5.ex5 into it.',
+      'In the Navigator, right-click Expert Advisors and choose Refresh. TradeQutSync appears in the list.',
+      'Choose Tools → Options → Expert Advisors, tick Allow WebRequest for listed URL, and add https://api.tradequt.com to the list. MetaTrader blocks every web address that is not on this list.',
+    ],
+    runSteps: [
+      'Drag TradeQutSync from the Navigator onto any chart. The symbol does not matter; it reads the whole account, not the chart’s symbol.',
+      'On the Inputs tab, paste your key into ApiKey. Leave BaseUrl as it is.',
+      'Press OK. The chart’s status text shows the state, the bound account name, the last sync time and how many trades were sent.',
+    ],
+    limits: [
+      'It runs only while the desktop terminal is open and logged in. If the terminal is closed for a week, the next start sends the last seven days; for a longer gap, ask for a backfill from Settings → Connections.',
+      'It takes the chart’s one Expert Advisor slot. If you run a trading EA on every chart, open a spare chart for this one.',
+      'A closed position is sent once it has been closed for a minute, with its deals added up: total lots, average entry and exit, and the summed commission, swap and profit.',
+      'MetaTrader’s phone and web apps cannot run an Expert Advisor, so this works only with the desktop terminal.',
+    ],
+    troubleshooting: [
+      ['The chart says “WebRequest blocked” with error 4014', 'MetaQuotes documents 4014 for a WebRequest call from the wrong kind of program: an indicator cannot call it, an Expert Advisor can. Check that you attached TradeQutSync from the Expert Advisors list, then check that https://api.tradequt.com is on the allowed list exactly as written, with https:// and no trailing path. MetaQuotes does not say which code an address missing from the list returns, so treat 4014 as either cause.'],
+      ['It does nothing after you attach it', 'Open the Experts tab at the bottom of the terminal; the add-on writes its messages there. Also check that the chart shows the EA’s name in its top right corner, which means it is attached.'],
+      ['The same trade seems to appear twice', 'It should not: a position is saved once, whether it arrived by the add-on or by an MT5 history report. If a trade looks like one you already have but came from a different source, it is held in Needs review for you to keep or discard.'],
+    ],
+    faq: [
+      {
+        question: 'Does the MT5 add-on place or change orders?',
+        answer:
+          'No. It has no order functions at all, only calls that read account history, and the source file is on this page so you can check. TradeQut never asks for your MetaTrader login or investor password; the add-on runs inside your own terminal.',
+      },
+      {
+        question: 'I already imported a history report. Will sync double my trades?',
+        answer:
+          'No. An imported report and the add-on name a position the same way, by its MT5 position number, so a position that is already in TradeQut is skipped. A trade you deleted does not come back either; a later file import shows it as Deleted earlier and leaves it unticked.',
+      },
+      {
+        question: 'How far back does it go?',
+        answer:
+          'When you connect the account you choose: all history, the last 30 days, from your last imported trade, or from a date. After that it re-checks the last seven days every minute. The terminal only holds the history it has loaded, so for very old trades a history report import is still the way.',
+      },
+      {
+        question: 'Does it work with a prop firm MT5 account?',
+        answer:
+          'It works wherever you can attach an Expert Advisor. Whether you may is your firm’s rule, not TradeQut’s, so read the firm’s terms on EAs and third-party tools before you attach it. If the answer is no, importing a history report needs nothing installed.',
+      },
+      keyAdvice,
+      wrongInstance('on its own terminal'),
+    ],
+    sources: [SHARED_SOURCES.mql5],
+  },
+  {
+    id: 'mt4',
+    name: 'MetaTrader 4',
+    short: 'MT4',
+    path: '/sync/mt4',
+    kind: 'Expert Advisor',
+    reads: 'the closed trades in your account history',
+    h1: 'MT4 sync: send closed trades to TradeQut automatically',
+    shortAnswer:
+      'Download the TradeQut Sync Expert Advisor, add https://api.tradequt.com to MetaTrader 4’s WebRequest list, set Account History to All History, paste an API key from Settings → Connections and attach it to any chart. The account then shows in TradeQut as Detected; you connect it, and every closed trade is sent from then on. It only reads history and places no orders.',
+    downloads: [
+      { file: 'TradeQutSync-MT4.ex4', what: 'The compiled Expert Advisor. This is the file you install.' },
+      { file: 'TradeQutSync-MT4.mq4', what: 'The source, so you or your broker can read exactly what it does.' },
+    ],
+    installSteps: [
+      'In MetaTrader 4 choose File → Open Data Folder, open the MQL4 folder and then Experts, and copy TradeQutSync-MT4.ex4 into it.',
+      'In the Navigator, right-click Expert Advisors and choose Refresh. TradeQutSync appears in the list.',
+      'Choose Tools → Options → Expert Advisors, tick Allow WebRequest for listed URL, and add https://api.tradequt.com to the list. MetaTrader blocks every web address that is not on this list.',
+      'Open the Terminal window (Ctrl+T), click the Account History tab, right-click inside it and choose All History. MT4 only lets an Expert Advisor see the history that tab is showing.',
+    ],
+    runSteps: [
+      'Drag TradeQutSync from the Navigator onto any chart. The symbol does not matter; it reads the whole account.',
+      'On the Inputs tab, paste your key into ApiKey. Leave BaseUrl as it is.',
+      'Press OK. The chart’s status text shows the state, the bound account name, the last sync time and how many trades were sent.',
+    ],
+    limits: [
+      'Set Account History to All History before you connect, and again if you restart with a different setting. With Last Month selected, the add-on sees one month and nothing older.',
+      'It sends buy and sell trades only. Balance, deposit, credit and pending-order rows are not trades and are left out.',
+      'It runs only while the desktop terminal is open and logged in. The add-on lives on a chart, so closing that chart stops it.',
+      'It takes the chart’s one Expert Advisor slot. If you run a trading EA on every chart, open a spare chart for this one.',
+    ],
+    troubleshooting: [
+      ['The chart says “WebRequest blocked” with error 4060', 'MetaQuotes documents 4060 for a WebRequest call from the wrong kind of program: an indicator cannot call it, an Expert Advisor can. Check that you attached TradeQutSync from the Expert Advisors list, then check that https://api.tradequt.com is on the allowed list exactly as written, with https:// and no trailing path. MetaQuotes does not say which code an address missing from the list returns, so treat 4060 as either cause.'],
+      ['Old trades are missing', 'Account History is probably not set to All History. Change it, wait a minute, then in Settings → Connections ask for a backfill from the date you want.'],
+      ['A trade closed in two parts shows as two trades', 'MT4 lists each closed ticket as its own row, and the add-on sends the same rows the Detailed Report has, one per closed ticket. How a broker numbers the leftover part of a partly closed order differs, and TradeQut shows what MT4 lists.'],
+    ],
+    faq: [
+      {
+        question: 'Does the MT4 add-on place or change orders?',
+        answer:
+          'No. It has no order functions at all, only calls that read account history, and the source file is on this page so you can check. TradeQut never asks for your MetaTrader login or investor password; the add-on runs inside your own terminal.',
+      },
+      {
+        question: 'I already imported a Detailed Report. Will sync double my trades?',
+        answer:
+          'No. An imported report and the add-on name a trade the same way, by its MT4 ticket, so a trade that is already in TradeQut is skipped. A trade you deleted does not come back either; a later file import shows it as Deleted earlier and leaves it unticked.',
+      },
+      {
+        question: 'Should I use MT4 sync or the report import?',
+        answer:
+          'Sync saves you saving a report every week. The report is still the better start for years of old history, and it needs nothing installed. You can use both: trades that are already saved are skipped.',
+      },
+      {
+        question: 'Does it work with a prop firm MT4 account?',
+        answer:
+          'It works wherever you can attach an Expert Advisor. Whether you may is your firm’s rule, not TradeQut’s, so read the firm’s terms on EAs and third-party tools before you attach it. If the answer is no, importing a Detailed Report needs nothing installed.',
+      },
+      keyAdvice,
+      wrongInstance('on its own terminal'),
+    ],
+    sources: [SHARED_SOURCES.mql4],
+  },
+  {
+    id: 'ctrader',
+    name: 'cTrader',
+    short: 'cTrader',
+    path: '/sync/ctrader',
+    kind: 'cBot',
+    reads: 'the closed positions in your cTrader history',
+    h1: 'cTrader sync: send closed trades to TradeQut automatically',
+    shortAnswer:
+      'Download the TradeQut Sync cBot, open the .algo file in cTrader, run it locally (not in the cloud) on your account, and paste an API key from Settings → Connections into its API key parameter. The account then shows in TradeQut as Detected; you connect it, and every closed position is sent from then on. It only reads history and places no orders.',
+    downloads: [
+      { file: 'TradeQutSync-cTrader.algo', what: 'The cBot. This is the file you install.' },
+      { file: 'TradeQutSync-cTrader.cs', what: 'The source, so you or your broker can read exactly what it does.' },
+    ],
+    installSteps: [
+      'Double-click TradeQutSync-cTrader.algo. It opens in cTrader and the start window appears.',
+      'Choose to run the cBot locally. Do not choose the cloud: cTrader’s cloud servers do not send HTTP requests from a cBot, so nothing would reach TradeQut.',
+      'Select the trading account you want to sync. The symbol and period do not matter.',
+    ],
+    runSteps: [
+      'Expand Advanced parameters and paste your key into API key. Leave Base URL as it is.',
+      'Press Start cBot. The status text on the chart shows the state, the bound account name, the last sync time and how many trades were sent.',
+    ],
+    limits: [
+      'It runs only while cTrader is open on your computer or a VPS. Closing cTrader stops it, and the next start sends the last seven days.',
+      'It runs for one account at a time. For a second cTrader account, start a second instance with that account selected.',
+      'cTrader gives one history row for each closing deal. A position closed in parts is added up into one trade before it is sent, and a position that is still open is not sent.',
+      'cTrader’s history has no stop loss or take profit, so synced trades arrive without them. Add the stop in TradeQut if you want R multiples.',
+      'There is no TradeQut file importer for cTrader yet, so sync is the way to bring cTrader trades in; screenshots of the history list also work.',
+    ],
+    troubleshooting: [
+      ['Nothing reaches TradeQut and the cBot is running in the cloud', 'Stop it and start it again as a local instance. cTrader documents that a cBot on its cloud servers sends no HTTP requests.'],
+    ],
+    faq: [
+      {
+        question: 'Does the cTrader cBot place or change orders?',
+        answer:
+          'No. It has no order functions at all, only calls that read your history, and the source file is on this page so you can check. TradeQut never asks for your cTrader login; the cBot runs inside your own cTrader.',
+      },
+      {
+        question: 'Why can’t it run in the cloud?',
+        answer:
+          'cTrader’s cloud servers do not send HTTP requests from a cBot, which is documented in cTrader’s cloud requirements. The cBot has to run in cTrader on your computer or on a VPS you control.',
+      },
+      {
+        question: 'How far back does it go?',
+        answer:
+          'When you connect the account you choose: all history, the last 30 days, from your last imported trade, or from a date. After that it re-checks the last seven days every minute.',
+      },
+      {
+        question: 'Does it work with a prop firm cTrader account?',
+        answer:
+          'It works wherever you can run a cBot. Some firms do not allow cBots or third-party tools on their cTrader accounts, so read the firm’s terms before you start it. If the answer is no, screenshots of the history list can be imported instead.',
+      },
+      keyAdvice,
+      wrongInstance('in its own cTrader'),
+    ],
+    sources: [
+      { label: 'cTrader Algo: Install algos', url: 'https://help.ctrader.com/ctrader-algo/how-tos/all-algos/install-algos/', checked: '2026-12-06' },
+      { label: 'cTrader Algo: cBot cloud requirements', url: 'https://help.ctrader.com/ctrader-algo/documentation/cbots/cloud-requirements/', checked: '2026-12-06' },
+    ],
+  },
+  {
+    id: 'quantower',
+    name: 'Quantower',
+    short: 'Quantower',
+    path: '/sync/quantower',
+    kind: 'plugin',
+    reads: 'the fills of the connection Quantower is logged in to',
+    h1: 'Quantower sync: send your fills to TradeQut automatically',
+    shortAnswer:
+      'Download the TradeQut Sync package for Quantower, copy it into Quantower as the README in the zip describes, and paste an API key from Settings → Connections. The connection you are logged in to then shows in TradeQut as Detected; you connect it, and each fill is sent as it happens. TradeQut pairs the fills into trades. It only reads and places no orders.',
+    downloads: [{ file: 'TradeQutSync-Quantower.zip', what: 'The Quantower package, with a README for the install folder and the source.' }],
+    installSteps: [
+      'Unzip TradeQutSync-Quantower.zip. The README inside names the Quantower folder each file goes in.',
+      'Copy the files there and restart Quantower so it loads them.',
+      'Log in to the connection you want to sync (your broker or data feed), the way you normally do.',
+    ],
+    runSteps: [
+      'Start TradeQut Sync from Quantower as the README describes, and paste your key into its ApiKey setting. Leave BaseUrl as it is.',
+      'Leave Quantower running. The add-on’s panel shows the state, the bound account name, the last sync time and how many fills were sent.',
+    ],
+    limits: [
+      'It sends fills, not finished trades. TradeQut keeps a position’s opening fills until it is flat again, then saves the whole trade. A trade held overnight appears the next day it closes.',
+      'It runs only while Quantower is open and the connection is logged in. After a restart it asks Quantower for the trades it missed, as far back as that connection provides them.',
+      'How much history a connection returns depends on the broker or feed. Where it gives little, fills that happened while Quantower was closed may never be sent; import a file for those.',
+      'A closing fill with no opening fill on record cannot make a whole trade. It is listed in Needs review instead of being saved as half a trade.',
+    ],
+    troubleshooting: [
+      ['The panel shows nothing after the restart', 'The files are probably in the wrong folder. Re-read the README in the zip for the exact path for your Quantower version and install type.'],
+      ['A closed trade is missing', 'Check Settings → Connections for Needs review. A trade with no opening fill on record, or one that looks like a trade you already have, waits there for you to keep or discard it.'],
+    ],
+    faq: [
+      {
+        question: 'Does the Quantower add-on place or change orders?',
+        answer:
+          'No. It only reads trades and sends them to TradeQut. TradeQut never asks for your broker login; the add-on runs inside your own Quantower.',
+      },
+      {
+        question: 'Which brokers does it work with?',
+        answer:
+          'Whichever connection you are logged in to, because it reads the trades Quantower itself shows. It sends the connection’s broker name and account so each one is its own connection in TradeQut. A broker that gives Quantower little history will give TradeQut little history too.',
+      },
+      {
+        question: 'Why does a trade show up only after I close the whole position?',
+        answer:
+          'The add-on sends fills, and TradeQut builds a trade from a position’s opening fills to the fill that takes it flat. Scaling in and out stays one trade. A position still open is not shown as a trade.',
+      },
+      keyAdvice,
+      wrongInstance('in its own Quantower'),
+    ],
+    sources: [{ label: 'Quantower help: Access to trading portfolio', url: 'https://help.quantower.com/quantower/quantower-algo/access-to-trading-portfolio', checked: '2026-12-06' }],
+  },
+  {
+    id: 'ninjatrader',
+    name: 'NinjaTrader 8',
+    short: 'NinjaTrader',
+    path: '/sync/ninjatrader',
+    kind: 'add-on',
+    reads: 'the executions of your accounts as they happen',
+    h1: 'NinjaTrader 8 sync: send your fills to TradeQut automatically',
+    shortAnswer:
+      'Download the TradeQut Sync add-on for NinjaTrader 8, import it from the Control Center with Tools → Import → NinjaScript, and paste an API key from Settings → Connections. Each account then shows in TradeQut as Detected; you connect it, and each execution is sent as it happens. TradeQut pairs the fills into trades. It only reads and places no orders.',
+    downloads: [{ file: 'TradeQutSync-NinjaTrader8.zip', what: 'The NinjaScript archive. Import it as it is; do not unzip it.' }],
+    installSteps: [
+      'In the Control Center choose Tools → Import → NinjaScript.',
+      'Select TradeQutSync-NinjaTrader8.zip and press Import. Import only archives from sources you trust; this one has its source inside so you can read it.',
+      'Restart NinjaTrader if it asks you to.',
+    ],
+    runSteps: [
+      'Open the TradeQut Sync window from the Control Center and paste your key into ApiKey. Leave BaseUrl as it is.',
+      'Leave NinjaTrader running. The window shows the state, the bound account name, the last sync time and how many fills were sent.',
+    ],
+    limits: [
+      'It sees executions live only. NinjaTrader documents no supported way to read older executions, so trades from before you installed the add-on, or made while NinjaTrader was closed, are not sent.',
+      'For older trades, export the Executions grid (right-click → Export) and import the file in TradeQut as Other CSV, matching the columns. TradeQut has no NinjaTrader-specific importer yet.',
+      'It sends fills, not finished trades. TradeQut keeps a position’s opening fills until it is flat again, then saves the whole trade.',
+      'It runs only while NinjaTrader is open and connected.',
+    ],
+    troubleshooting: [
+      ['Import says the archive failed or has compile errors', 'Open the NinjaScript Editor from the New menu and read the first error. Send us the error text and your NinjaTrader version through the contact page.'],
+      ['Today’s trades arrive but yesterday’s do not', 'That is how NinjaTrader exposes executions: the add-on sees them as they happen. Import a file for anything earlier.'],
+    ],
+    faq: [
+      {
+        question: 'Does the NinjaTrader add-on place or change orders?',
+        answer:
+          'No. It only reads executions and sends them to TradeQut. TradeQut never asks for your broker login; the add-on runs inside your own NinjaTrader.',
+      },
+      {
+        question: 'Why only live trades?',
+        answer:
+          'NinjaTrader’s own help says there is no supported method to retrieve historical executions from its local database. The add-on therefore listens to executions as they come in, and a file export covers the past.',
+      },
+      {
+        question: 'Does it work with a simulated account?',
+        answer:
+          'It sends executions from any account NinjaTrader shows, a simulated one included, and each account is its own connection in TradeQut. Connect only the ones you want; press Ignore for the rest.',
+      },
+      keyAdvice,
+      wrongInstance('in its own NinjaTrader'),
+    ],
+    sources: [{ label: 'NinjaTrader 8 help: Importing NinjaScript', url: 'https://static.ninjatrader.com/support/helpGuides/nt8/import.htm', checked: '2026-12-06' }],
+  },
+];
+
+export function getSyncPlatform(id: SyncPlatform['id']): SyncPlatform {
+  const p = SYNC_PLATFORMS.find((x) => x.id === id);
+  if (!p) throw new Error(`unknown sync platform ${id}`);
+  return p;
+}
+
+/** Platforms with no add-on: each gets an "Import a file" card on /sync. */
+export interface FileImportCard {
+  name: string;
+  /** Why there is no add-on, in one sentence. */
+  why: string;
+  steps: string[];
+  /** Where the steps came from, for the card's footnote. */
+  basis: string;
+}
+
+export const FILE_IMPORT_CARDS: FileImportCard[] = [
+  {
+    name: 'MotiveWave',
+    why: 'An add-on inside MotiveWave sees the fills of its own strategy, not the trades you place by hand.',
+    steps: ['Open the Trades panel and export your trades as a CSV file.', 'Import the file in TradeQut as Other CSV and match the columns.'],
+    basis: 'Export steps are as other journals describe them; check MotiveWave’s own help for your version.',
+  },
+  {
+    name: 'DeepCharts',
+    why: 'DeepCharts offers no way for a third-party add-on to read your fills.',
+    steps: ['DeepCharts journals every trade itself. Use its export to CSV.', 'Import the file in TradeQut as Other CSV and match the columns.'],
+    basis: 'The CSV export is described on the Optimus Futures DeepCharts page.',
+  },
+  {
+    name: 'TradingView',
+    why: 'A TradingView script cannot read your real fills, only the simulated trades of a strategy on the chart.',
+    steps: ['In the Trading panel open Account Manager, choose your broker, and choose Export data.', 'Export the order history as CSV, then import it in TradeQut as Other CSV and match the columns.'],
+    basis: 'Columns differ by broker, and TradingView says the export depends on the broker.',
+  },
+  {
+    name: 'Match-Trader',
+    why: 'TradeQut has no add-on for Match-Trader.',
+    steps: ['If your platform or firm gives a trade history download, import it as Other CSV.', 'If it does not, import screenshots of the trade list.'],
+    basis: 'No Match-Trader export format is built into TradeQut yet.',
+  },
+  {
+    name: 'DXtrade',
+    why: 'TradeQut has no add-on for DXtrade.',
+    steps: ['If your platform or firm gives a trade history download, import it as Other CSV.', 'If it does not, import screenshots of the trade list.'],
+    basis: 'No DXtrade export format is built into TradeQut yet.',
+  },
+  {
+    name: 'TradeLocker',
+    why: 'TradeQut has no add-on for TradeLocker.',
+    steps: ['If your platform or firm gives a trade history download, import it as Other CSV.', 'If it does not, import screenshots of the trade list.'],
+    basis: 'No TradeLocker export format is built into TradeQut yet.',
+  },
+];
