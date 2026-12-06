@@ -49,7 +49,7 @@ const STATIC_ROUTES: PublicRoute[] = [
   { path: '/login', kind: 'auth', label: 'Log in', lastmod: '2026-11-11', inSitemap: false },
   { path: '/signup', kind: 'auth', label: 'Sign up', lastmod: '2026-11-11', inSitemap: false },
   { path: '/blog', kind: 'hub', label: 'Blog', lastmod: '2026-11-15', inSitemap: true },
-  { path: '/glossary', kind: 'hub', label: 'Trading glossary', lastmod: '2026-11-21', inSitemap: true },
+  { path: '/glossary', kind: 'hub', label: 'Trading glossary', lastmod: '2026-12-06', inSitemap: true },
   { path: '/resources', kind: 'hub', label: 'Trading calculators', lastmod: '2026-11-15', inSitemap: true },
   { path: '/resources/position-size', kind: 'resource', label: 'Position size calculator for forex, stocks and F&O', lastmod: '2026-11-21', inSitemap: true },
   { path: '/resources/risk-reward', kind: 'resource', label: 'Risk-reward calculator', lastmod: '2026-11-21', inSitemap: true },
