@@ -377,7 +377,7 @@ const LONDON: SessionPageContent = {
   today: [{ window: 'london', name: 'London session' }],
   table: { window: 'london', heading: 'London session times by time zone' },
   shortAnswer: (c) =>
-    `By the usual convention the London session runs 08:00–17:00 London time: ${c.at('london', 'UTC', 'winter')} UTC while the UK is on GMT and ${c.at('london', 'UTC', 'summer')} UTC during British Summer Time. In New York that is ${c.at('london', NY, 'winter')} ET for most of the year, but ${c.at('london', NY, 'usOnly')} ET in the weeks the US has changed its clocks and the UK has not (${c.dates('usOnly')}). In India it is ${c.at('london', IST, 'winter')} IST in winter and ${c.at('london', IST, 'summer')} IST in summer.`,
+    `By the usual convention the London session runs 08:00–17:00 London time: ${c.at('london', 'UTC', 'winter')} UTC while the UK is on GMT and ${c.at('london', 'UTC', 'summer')} UTC during British Summer Time. In New York that is ${c.at('london', NY, 'winter')} ET for most of the year, but ${c.at('london', NY, 'usOnly')} ET in the weeks the US has changed its clocks and the UK has not (${c.dates('usOnly')}). In India it is ${c.at('london', IST, 'winter')} IST in winter and ${c.at('london', IST, 'summer')} IST in summer, and in the UAE ${c.at('london', 'Asia/Dubai', 'winter')} and ${c.at('london', 'Asia/Dubai', 'summer')} Dubai time.`,
   sections: (c) => [
     {
       heading: `UK clock changes in ${c.year}`,
@@ -434,7 +434,7 @@ const LONDON: SessionPageContent = {
     },
     {
       question: 'What time is the London session in Dubai, Lagos and Johannesburg?',
-      answer: `In winter ${c.at('london', 'Asia/Dubai', 'winter')} in Dubai, ${c.at('london', 'Africa/Lagos', 'winter')} in Lagos and ${c.at('london', 'Africa/Johannesburg', 'winter')} in Johannesburg; during British Summer Time an hour earlier: ${c.at('london', 'Asia/Dubai', 'summer')}, ${c.at('london', 'Africa/Lagos', 'summer')} and ${c.at('london', 'Africa/Johannesburg', 'summer')}. None of the three changes its clocks.`,
+      answer: `In winter ${c.at('london', 'Asia/Dubai', 'winter')} in Dubai and the rest of the UAE, ${c.at('london', 'Africa/Lagos', 'winter')} in Lagos and ${c.at('london', 'Africa/Johannesburg', 'winter')} in Johannesburg; during British Summer Time an hour earlier: ${c.at('london', 'Asia/Dubai', 'summer')}, ${c.at('london', 'Africa/Lagos', 'summer')} and ${c.at('london', 'Africa/Johannesburg', 'summer')}. None of the three changes its clocks.`,
     },
   ],
   convention: 'London hours here are 08:00–17:00 London time, the convention BabyPips publishes for the city\'s working day.',
@@ -606,7 +606,7 @@ const OVERLAP: SessionPageContent = {
     },
   ],
   convention: 'The overlap here is where London\'s 08:00–17:00 London time meets New York\'s 08:00–17:00 New York time, the convention BabyPips publishes.',
-  journal: journal('The starter session list includes London/NY Overlap, so you can check whether your overlap trades really differ from the rest;'),
+  journal: journal('The starter session list includes London/NY Overlap, so you can check whether your overlap trades differ from the rest;'),
   sources: [SRC.babypipsHours, SRC.govUk, SRC.usCode, SRC.bis, SRC.lseg, SRC.iana],
 };
 

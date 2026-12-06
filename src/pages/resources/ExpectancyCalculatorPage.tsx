@@ -166,7 +166,8 @@ export function ExpectancyCalculatorPage() {
 
       <h1 className="mb-2 text-[32px] font-semibold leading-tight text-foreground sm:text-[40px]">Expectancy and break-even win rate calculator</h1>
       <p className="mb-6 text-base text-foreground-soft">
-        What an average trade makes after charges, in money and in R, and the win rate a reward:risk needs to break even.
+        For a trader with a record of closed trades, this calculator shows what an average trade makes after charges, in money and in R, and the win
+        rate a reward:risk needs to break even.
       </p>
 
       <div className="max-w-[72ch]">

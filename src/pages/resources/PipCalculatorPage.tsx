@@ -8,6 +8,7 @@ import {
   calcInputClass,
   calcLabelClass,
 } from '@/components/content/calculator';
+import { SignupCta } from '@/content/components/ArticleParts';
 import { calculatorSchema } from '@/config/seo';
 import { formatMoney } from '@/lib/format';
 import {
@@ -60,7 +61,7 @@ export function PipCalculatorPage() {
 
       <h1 className="mb-2 text-[32px] font-semibold leading-tight text-foreground sm:text-[40px]">Pip value calculator</h1>
       <p className="mb-8 text-base text-foreground-soft">
-        Find out how much each pip is worth for any currency pair, lot size, and account currency.
+        This calculator gives forex and gold traders the value of one pip for a pair and lot size, in the account currency.
       </p>
 
       <CalcLayout
@@ -157,45 +158,60 @@ export function PipCalculatorPage() {
           <Link to="/glossary" className="text-primary underline underline-offset-4">
             pip
           </Link>{' '}
-          (percentage in point) is the smallest standard price movement in a currency pair. For
+          (percentage in point) is the standard unit of price movement in a currency pair. For
           most pairs, one pip equals 0.0001 (the fourth decimal place). For Japanese yen pairs
           like USD/JPY, one pip equals 0.01 (the second decimal place) because the yen is quoted
-          with fewer decimals. Understanding pip values is essential because it translates price
-          movement into actual profit or loss in your account currency.
+          with fewer decimals. Most platforms quote one more decimal than that, a fractional pip
+          (pipette) worth a tenth of a pip. The pip value turns a price move into money: the pips
+          a trade moves, multiplied by the value of one pip, is its profit or loss in your account
+          currency.
         </p>
         <p className="text-muted-foreground leading-relaxed mb-4">
-          Lot sizes determine how many units of the base currency you are trading. A standard lot
-          is 100,000 units, a mini lot is 10,000, and a micro lot is 1,000. The larger the lot
-          size, the more each pip is worth. For example, on EUR/USD with a standard lot, one pip
-          equals $10. With a mini lot, it equals $1. With a micro lot, it equals $0.10. Choosing
-          the right lot size is directly connected to your{' '}
+          The lot size is how many units of the base currency you trade. A standard lot is
+          100,000 units, a mini lot is 10,000, and a micro lot is 1,000. The pip value scales
+          with it: on EUR/USD one pip is worth $10 on a standard lot, $1 on a mini lot and $0.10
+          on a micro lot. Gold (XAU/USD) is in the pair list too. Its lot is counted in ounces
+          instead of currency units, and the lot size menu shows how many ounces each lot holds.
+          Which lot size to trade is a question of{' '}
           <Link to="/resources/position-size" className="text-primary underline underline-offset-4">
-            position sizing strategy
+            position sizing
           </Link>
-          .
+          : the amount you are prepared to lose, divided by what the stop costs on one lot.
         </p>
         <p className="text-muted-foreground leading-relaxed mb-4">
-          When the quote currency of a pair is not your account currency, you need to convert the
-          pip value using the current exchange rate. For a USD-quoted pair like EUR/USD, the pip
-          value is already in US dollars. For a pair like USD/JPY, the raw pip value is in
-          Japanese yen, so you divide by the USD/JPY rate to get the value in USD. This extra
-          conversion step is why pip calculators are so useful: they handle the math for you.
+          A pip is first worth an amount of the quote currency, the second currency in the pair.
+          For a USD-quoted pair like EUR/USD, the pip value is already in US dollars. For a pair
+          like USD/JPY it is in Japanese yen, so you divide by the USD/JPY rate to get the value
+          in USD. When your account is in a third currency, one more conversion follows. The
+          calculator does these conversions at approximate reference rates and shows the pair
+          rate it used under the result, so check the figure against your broker&apos;s live
+          rate before you rely on it.
         </p>
-        <p className="text-muted-foreground leading-relaxed">
-          Knowing the pip value before entering a trade lets you calculate exact dollar risk and
-          combine it with your stop loss distance to determine proper position sizing. For example,
-          if you know one pip on a mini lot of GBP/USD is worth $1 and your stop loss is 30 pips
-          away, your total risk on that trade is $30. Pair this with our{' '}
+        <p className="text-muted-foreground leading-relaxed mb-4">
+          Before a trade, the pip value gives you the money at risk: the stop distance in pips
+          multiplied by the value of one pip. If one pip on a mini lot of GBP/USD is worth $1 and
+          your stop loss is 30 pips away, the trade risks $30, before spread and commission. The{' '}
           <Link to="/resources/position-size" className="text-primary underline underline-offset-4">
             position size calculator
           </Link>{' '}
-          to determine the ideal lot size for your account balance and risk tolerance, or use the{' '}
+          works the other way, from the amount you choose to risk to the lot size, and the{' '}
           <Link to="/resources/risk-reward" className="text-primary underline underline-offset-4">
             risk-reward calculator
           </Link>{' '}
-          to evaluate whether the trade setup is worth taking in the first place.
+          compares that risk with the distance to your target.
+        </p>
+        <p className="text-muted-foreground leading-relaxed">
+          A calculator covers the plan. To see whether you kept to the size and the stop, you need
+          a record of the trades you took. A{' '}
+          <Link to="/forex-trading-journal" className="text-primary underline underline-offset-4">
+            forex trading journal
+          </Link>{' '}
+          keeps it: TradeQut imports your MetaTrader report with the lots, prices, stop and target
+          of each closed trade, and Analytics shows results by pair, session, hour and weekday.
+          P&amp;L there is in your account currency, not in pips.
         </p>
       </section>
+      <SignupCta />
     </ContentPageShell>
   );
 }

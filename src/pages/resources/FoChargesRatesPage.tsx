@@ -176,7 +176,7 @@ const FAQ: FaqItem[] = [
   {
     question: "Does TradeQut use these exact rates in its estimates?",
     answer:
-      "TradeQut estimates charges for trades imported from Indian brokers, and your contract note is authoritative. This page is a separate, source-checked reference. It does not claim that TradeQut's estimates use exactly the rates listed here for every trade date.",
+      "For Dhan files TradeQut takes the charges from Dhan's Global Transaction Report. For files from Zerodha, Upstox, Angel One and Groww it estimates them, and your contract note is authoritative. This page is a separate, source-checked reference. It does not claim that TradeQut's estimates use exactly the rates listed here for every trade date.",
   },
 ];
 
@@ -228,8 +228,8 @@ export function FoChargesRatesPage() {
 
       <h1 className="mb-2 text-[32px] font-semibold leading-tight text-foreground sm:text-[40px]">{H1}</h1>
       <p className="mb-6 text-base text-foreground-soft">
-        STT on equity delivery, intraday, futures and options by the date it applied, and the other statutory charges on an NSE futures or options trade, with
-        the circular each rate comes from.
+        For traders in Indian equities and F&amp;O, this page gives STT on equity delivery, intraday, futures and options by the date it applied, and the
+        other statutory charges on an NSE futures or options trade, with the circular each rate comes from.
       </p>
 
       <div className="max-w-[72ch]">
@@ -580,7 +580,7 @@ export function FoChargesRatesPage() {
 
         <Faq items={FAQ} />
         <P>
-          Planning to use the figures? Brokerage and the total depend on your broker; the <A to="/blog/fo-trading-charges-india">F&amp;O charges in India</A> article
+          Brokerage and the total depend on your broker; the <A to="/blog/fo-trading-charges-india">F&amp;O charges in India</A> article
           walks through a full round trip, and <A to="/blog/gtt-order-charges">GTT order charges by broker</A> lists what brokers publish about fees on
           GTT orders. Charges are not part of turnover for tax audit: see the{' '}
           <A to="/resources/fo-turnover-calculator">F&amp;O turnover calculator</A>, and{' '}
