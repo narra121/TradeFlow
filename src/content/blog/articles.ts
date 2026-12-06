@@ -57,7 +57,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ['beginner', 'journaling', 'template'],
     publishedAt: '2026-04-21',
     readingTime: 6,
-    updatedAt: '2026-11-12',
+    updatedAt: '2026-12-06',
     summary:
       'A good trading journal template has required fields for the numbers (symbol, direction, prices, size, stop, fees, times) and a few context fields (strategy, session, market condition), plus a mistake field and a lesson field on every entry.',
     faq: [
@@ -156,6 +156,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'A deep dive into two critical trading metrics with math, examples, and scenarios showing why profit factor often matters more.',
     tags: ['analytics', 'metrics', 'intermediate'],
     publishedAt: '2026-04-25',
+    updatedAt: '2026-12-06',
     readingTime: 8,
     summary:
       'Win rate is the share of trades that make money; profit factor is gross profit divided by gross loss. A high win rate can still lose money if losses are larger than wins, so profit factor (above 1.0 after fees) says more about profitability.',
@@ -225,6 +226,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Understand drawdown types, the math of recovery, and practical strategies to protect your trading account.',
     tags: ['analytics', 'risk-management', 'drawdown'],
     publishedAt: '2026-04-27',
+    updatedAt: '2026-12-06',
     readingTime: 7,
     summary:
       'Drawdown is the fall from an equity peak to a later low. Recovery is not symmetrical: a 20% drawdown needs a 25% gain and a 50% drawdown needs 100%. Fixed risk per trade, loss limits and reviewing what caused each drawdown keep it small.',
@@ -249,6 +251,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Expectancy, Sharpe ratio, profit factor, average R-multiple — the metrics serious traders track and why.',
     tags: ['analytics', 'metrics', 'advanced'],
     publishedAt: '2026-04-28',
+    updatedAt: '2026-12-06',
     readingTime: 9,
     summary:
       'Win rate alone says little. Expectancy, profit factor, average R, maximum drawdown, the longest losing streak and results by time of day together show whether a strategy makes money and how hard it is to trade.',
@@ -298,6 +301,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'How objective trading data counters the fear/greed cycle and helps you make rational decisions under pressure.',
     tags: ['psychology', 'emotions', 'journaling'],
     publishedAt: '2026-04-30',
+    updatedAt: '2026-12-06',
     readingTime: 7,
     summary:
       'Fear and greed show up in your trades as patterns: revenge trades after losses, oversized trades after wins, early exits. Recording what happened on each trade and comparing results by situation turns feelings into data you can act on.',
@@ -323,7 +327,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ['strategy', 'rules', 'discipline'],
     publishedAt: '2026-05-01',
     readingTime: 6,
-    updatedAt: '2026-11-12',
+    updatedAt: '2026-12-06',
     summary:
       'Signals change with the market; rules decide how you behave in every market. Writing five or so checkable rules, marking which ones each trade broke, and comparing results with and without breaks shows which rules earn their place.',
     faq: [
@@ -397,6 +401,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'FTMO, MFF, and TFT challenge rules, drawdown tracking, consistency requirements, and how journaling prevents failures.',
     tags: ['prop-trading', 'challenges', 'discipline'],
     publishedAt: '2026-05-04',
+    updatedAt: '2026-12-06',
     readingTime: 8,
     summary:
       'Prop-firm challenges fail most often on two rules: the daily loss limit and the maximum drawdown. A daily checklist, fixed risk per trade and a journal of how close each day came to the limits keep you inside them.',
@@ -422,7 +427,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ['analytics', 'advanced', 'edge'],
     publishedAt: '2026-05-05',
     readingTime: 9,
-    updatedAt: '2026-11-12',
+    updatedAt: '2026-12-06',
     summary:
       'An edge is a repeatable pattern with positive expectancy. Break your own results down by symbol, strategy, session, weekday and hour, check the number of trades behind each figure, and concentrate on the segments that hold up.',
     faq: [
