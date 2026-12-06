@@ -5,14 +5,16 @@ export default function RMultipleExplained() {
     <>
       <H2>The definition</H2>
       <P>
-        <strong>1R is the amount you lose if your stop is hit.</strong> A trade&apos;s R multiple is its result divided by
-        that planned risk:
+        <strong>1R is the amount you lose if your stop is hit</strong>: the distance from entry to stop times your
+        position size. It is fixed when you enter, before the trade has a result. A trade&apos;s R multiple is its result
+        divided by that planned risk, and the size cancels out, so prices alone are enough:
       </P>
       <div className="mb-6 rounded-lg border border-border bg-card p-4 text-center font-mono text-foreground">
         R multiple = (exit price − entry price) ÷ (entry price − stop price) for a long trade
       </div>
       <P>
-        Using R makes trades comparable. A ₹500 win on a ₹250 risk and a $50 win on a $25 risk are both +2R, whatever the
+        For a short trade both differences are reversed: (entry price − exit price) ÷ (stop price − entry price). Using R
+        makes trades comparable. A ₹500 win on a ₹250 risk and a $50 win on a $25 risk are both +2R, whatever the
         market or the currency.
       </P>
 
@@ -32,8 +34,8 @@ export default function RMultipleExplained() {
         ]}
       />
       <P>
-        Trade 4 is the interesting one: a loss bigger than 1R means the stop plan was not followed. R makes that visible
-        even when the money amount looks small.
+        Look at trade 4. A loss bigger than 1R means the stop plan was not followed, or price gapped through the stop. R
+        shows that even when the money amount looks small.
       </P>
 
       <H2>What to do with it</H2>

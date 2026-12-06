@@ -3,124 +3,129 @@ import { Link } from 'react-router-dom';
 export default function WhyTradingRulesMatter() {
   return (
     <>
-      <h2 className="text-2xl font-semibold text-foreground mt-8 mb-4">Signals vs. Rules</h2>
+      <h2 className="text-2xl font-semibold text-foreground mt-8 mb-4">Signals vs. rules</h2>
       <p className="text-muted-foreground leading-relaxed mb-4">
         A trading signal tells you what the market is doing. A trading rule tells you what you are allowed to do in
-        response. Signals are external: a moving average cross, a support bounce, a volume spike. Rules are internal:
-        personal constraints you impose on yourself to ensure consistent, disciplined behavior regardless of what the
-        market presents. Many traders spend years optimizing their signals while completely ignoring their rules. This
-        is backward. A mediocre strategy executed with strict rules will outperform a brilliant strategy executed
-        without discipline.
+        response. Signals come from outside: a moving average cross, a support bounce, a volume spike. Rules are
+        limits you set on yourself in advance, such as how many trades you take in a day or how much you risk on
+        one. Signals get most of the attention, because strategies, indicators and courses are all about them. But
+        an edge only shows up if you trade it the same way each time, and the rules are what make that happen. They
+        decide whether a good signal is traded at a sensible size and whether a bad day ends after two losses or
+        after ten.
       </p>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        Rules exist to protect you from yourself. When you are in a live trade, your brain is flooded with dopamine or
-        cortisol depending on whether the position is moving for or against you. In that state, even experienced traders
-        make impulsive decisions. Rules remove the decision from the emotional moment. They pre-commit you to an action
-        before the situation arises, so you do not have to think clearly when clarity is hardest to maintain.
+        Rules protect you from decisions made in the middle of a trade. When a position is moving for or against
+        you, you are either pleased or worried, and in that state even experienced traders act on impulse. A rule
+        moves the decision to a calm moment. You choose the action before the situation arises, and during the
+        trade you only have to carry it out.
       </p>
 
-      <h2 className="text-2xl font-semibold text-foreground mt-8 mb-4">The Consistency Framework</h2>
+      <h2 className="text-2xl font-semibold text-foreground mt-8 mb-4">The consistency framework</h2>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        Consistency is what separates gambling from trading. A gambler makes each bet independently, adjusting based on
-        feel. A trader executes the same process repeatedly, trusting that their edge will play out over a large sample
-        size. Rules are the mechanism that produces consistency. Without them, you are making a different decision
-        every time you sit at the screen, and your results become random even if your underlying strategy has an edge.
+        An edge is a small average advantage that only appears over a large number of trades taken the same way. If
+        you size by feel, skip some signals and chase others, each trade is a different bet. Your results then say
+        little about the strategy, even when the strategy has an edge. Rules keep the process the same from trade
+        to trade, so the sample means something.
       </p>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        The consistency framework has three layers: <strong className="text-foreground">pre-trade rules</strong> that
+        Rules fall into three groups: <strong className="text-foreground">pre-trade rules</strong> that
         determine whether you are allowed to trade at all today, <strong className="text-foreground">in-trade rules</strong>{' '}
-        that govern how you manage open positions, and <strong className="text-foreground">post-trade rules</strong>{' '}
-        that define your review and recovery process. A complete{' '}
-        <Link to="/blog/build-trading-plan" className="text-primary underline underline-offset-4 hover:text-primary/80">trading plan</Link> weaves
-        these three layers together into a seamless operating procedure.
+        for managing open positions, and <strong className="text-foreground">post-trade rules</strong>{' '}
+        for your review and for what you do after a loss. A complete{' '}
+        <Link to="/blog/build-trading-plan" className="text-primary underline underline-offset-4 hover:text-primary/80">trading plan</Link> has
+        rules in all three.
       </p>
 
-      <h2 className="text-2xl font-semibold text-foreground mt-8 mb-4">5 Trading Rules Every Trader Should Consider</h2>
+      <h2 className="text-2xl font-semibold text-foreground mt-8 mb-4">5 trading rules every trader should consider</h2>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        These five rules are not universal prescriptions, but they represent the most impactful constraints based on
-        common trader failure modes. Adapt the specific numbers to your style, but the principles behind each rule
-        apply broadly.
+        The five rules below are examples to adapt. Each one targets a common way of losing money: overtrading,
+        trading on after losses, a poor payoff, oversized positions and news volatility. The numbers are starting
+        points, so set your own from your journal.
       </p>
       <ul className="list-disc pl-6 space-y-4 text-muted-foreground mb-6">
         <li>
-          <strong className="text-foreground">Maximum 3 trades per day.</strong> Overtrading is the silent killer of
-          trading accounts. Every trade carries transaction costs, spread costs, and psychological costs. After three
-          trades, most{' '}
-          <Link to="/blog/day-trading-journal" className="text-primary underline underline-offset-4 hover:text-primary/80">day traders</Link> find
-          that their signal quality degrades as they start forcing setups that do not meet their entry criteria.
-          Capping your trade count forces selectivity.
+          <strong className="text-foreground">Maximum 3 trades per day.</strong> Every trade costs spread or
+          commission, and the more trades you take in a day, the more of them are setups you forced. A cap makes
+          you choose. Your{' '}
+          <Link to="/blog/day-trading-journal" className="text-primary underline underline-offset-4 hover:text-primary/80">day trading journal</Link> shows
+          the trade number in the day after which your results turn negative, and that is where to set the cap.
         </li>
         <li>
           <strong className="text-foreground">No trading after 2 consecutive losses.</strong> Two losses in a row is a
-          signal to stop and reassess. Either the market conditions have shifted and your strategy is misaligned, or
-          your execution has degraded. In both cases, continuing to trade will likely compound losses. Walk away, review
-          your journal, and come back the next session.
+          signal to stop and reassess. Either market conditions have changed and your strategy does not fit them
+          today, or your execution has slipped. In both cases the next trade is likely to be worse than your
+          average. Walk away, review your journal, and come back the next session.
         </li>
         <li>
-          <strong className="text-foreground">Minimum 1:2 risk-to-reward ratio.</strong> Never enter a trade where the
-          potential profit is less than twice the potential loss. A 1:2{' '}
+          <strong className="text-foreground">Minimum 1:2 risk-to-reward ratio.</strong> Do not enter a trade where the
+          potential profit is less than twice the potential loss. At a 1:2{' '}
           <Link to="/glossary#risk-reward-ratio" className="text-primary underline underline-offset-4 hover:text-primary/80">risk-to-reward ratio</Link>{' '}
-          means you only need to win 34% of your trades to break even. This mathematical advantage transforms a modest
-          win rate into a profitable system.
+          one win pays for two losses, so you break even at one win in three and a 34% win rate is already
+          profitable before costs. The ratio only helps if the target is one the market reaches often enough. The{' '}
+          <Link to="/resources/risk-reward" className="text-primary underline underline-offset-4 hover:text-primary/80">risk-reward calculator</Link>{' '}
+          gives the break-even win rate for any ratio.
         </li>
         <li>
           <strong className="text-foreground">No single position risking more than 2% of account.</strong> This is the
-          most fundamental rule in{' '}
-          <Link to="/glossary#position-sizing" className="text-primary underline underline-offset-4 hover:text-primary/80">risk management</Link>.
-          If you risk 2% per trade, you would need 35 consecutive losses to lose half your account. At 5% per trade,
-          that number drops to 14. At 10%, just 7. The math is unforgiving, and capital preservation is the first
-          priority.
+          base rule of{' '}
+          <Link to="/glossary#position-sizing" className="text-primary underline underline-offset-4 hover:text-primary/80">risk management</Link>,
+          and the arithmetic of a losing run shows why. If you risk 2% per trade, it takes 35 consecutive losses to
+          lose half your account. At 5% per trade it takes 14. At 10%, just 7.{' '}
+          <Link to="/blog/position-sizing-fixed-risk" className="text-primary underline underline-offset-4 hover:text-primary/80">Fixed-risk position sizing</Link>{' '}
+          turns the percentage into a position size.
         </li>
         <li>
-          <strong className="text-foreground">No trading during major news events.</strong> Events like Non-Farm
-          Payrolls, FOMC announcements, and CPI releases create extreme volatility with unpredictable direction.
-          Spreads widen, stops get slipped, and price action becomes erratic.{' '}
+          <strong className="text-foreground">No trading during major news events.</strong> Releases like Non-Farm
+          Payrolls, FOMC announcements, and CPI move prices fast in a direction nobody can predict.
+          Spreads widen and stops fill at worse prices than you set.{' '}
           <Link to="/blog/forex-trading-journal" className="text-primary underline underline-offset-4 hover:text-primary/80">Forex traders</Link> are
-          particularly vulnerable. Unless your strategy specifically targets news volatility, stay out of the market
-          during these windows.
+          the most exposed. Unless your strategy is built for news volatility, stay out of the market
+          around these releases.
         </li>
       </ul>
 
-      <h2 className="text-2xl font-semibold text-foreground mt-8 mb-4">Tracking Rule Compliance</h2>
+      <h2 className="text-2xl font-semibold text-foreground mt-8 mb-4">Tracking rule compliance</h2>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        Rules are worthless if you do not track whether you follow them. Every trade in your journal should be tagged
-        with the rules that applied and whether each rule was followed or broken. Over time, this gives you a compliance
-        percentage for each rule, which tells you exactly where your discipline is strong and where it breaks down.
+        A rule you do not track is only an intention. Tag every trade in your journal with any rule it broke. Over
+        time this gives you a compliance percentage for each rule, and you can see which rules you keep and which
+        ones you break.
       </p>
       <p className="text-muted-foreground leading-relaxed mb-4">
         In TradeQut you define your rules once on the Goals &amp; rules page, and mark the rules a trade broke in its
         Broken rules field. The rules table then shows each rule for the current week, what its breaks cost, the last
-        eight weeks and the current streak, and Analytics totals the cost of each broken rule. Perhaps you follow your
-        position sizing rule perfectly but keep breaking your daily trade limit. That specificity is what makes the
-        tracking valuable.
+        eight weeks and the current streak, and Analytics totals the cost of each broken rule. You might find that
+        you keep your position sizing rule every time but break your daily trade limit most weeks, and then you
+        know which rule to work on.
       </p>
       <p className="text-muted-foreground leading-relaxed mb-4">
         Give yourself a compliance target, such as "follow all five rules on at least 85% of trades this month", and
-        check it in your monthly review against the count of broken rules. When you hit the target, you know your
-        discipline improved. When you miss it, you know exactly which rules need more attention.
+        check it in your monthly review against the count of broken rules. If you miss the target, the count for
+        each rule shows which one to work on next month.
       </p>
 
-      <h2 className="text-2xl font-semibold text-foreground mt-8 mb-4">How Broken Rules Correlate with Losses</h2>
+      <h2 className="text-2xl font-semibold text-foreground mt-8 mb-4">How broken rules correlate with losses</h2>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        The most persuasive argument for trading rules comes from your own data. When you separate your trades into two
-        groups, those where all rules were followed and those where at least one rule was broken, you can compare
-        them directly on win rate, average{' '}
+        The best argument for your rules is in your own data. Split your trades into two
+        groups, those where all rules were followed and those where at least one rule was broken, and compare
+        them on win rate, average{' '}
         <Link to="/glossary#pnl" className="text-primary underline underline-offset-4 hover:text-primary/80">P&L</Link> and{' '}
         <Link to="/glossary#drawdown" className="text-primary underline underline-offset-4 hover:text-primary/80">drawdown</Link>. If the
         rule-following group does better, the rules are earning their place. If it does not, the rules need
-        revisiting. Either answer comes from your own trades, not from anyone else&apos;s average.
+        revisiting. Either way the answer comes from your own trades.
       </p>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        This correlation is not coincidence. Broken rules usually happen during emotional states: revenge trading after
-        a loss, greed after a winning streak, or impatience during a slow market. These are exactly the conditions that
-        produce the worst trading decisions. The rule exists to prevent the trade; breaking the rule exposes you to
-        the poor outcome it was designed to avoid.
+        When the rule-breaking group does worse, the usual reason is the state you were in when you broke the rule:
+        a revenge trade after a loss, a bigger size after a winning streak, or a forced trade in a slow market. The
+        rule was written to keep you out of those trades, so the trades that break it are the ones it was meant to
+        stop.{' '}
+        <Link to="/blog/trading-psychology-managing-emotions" className="text-primary underline underline-offset-4 hover:text-primary/80">Managing emotions with data</Link>{' '}
+        covers how to record that state on each trade.
       </p>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        Reviewing this data monthly reinforces the value of your rules in a way that willpower alone cannot. When you
-        see in black and white that your rule-breaking trades cost you $2,400 last month while your rule-following
-        trades earned $3,800 (a hypothetical example), the incentive to comply becomes tangible. Data-driven discipline is sustainable discipline.
-        Build your rules, track your compliance, and let the numbers do the convincing.
+        Run the comparison every month. Seeing that your rule-breaking trades cost you $2,400 last month while your
+        rule-following trades earned $3,800 (a hypothetical example) is a stronger reason to comply than a
+        resolution to be more disciplined. If the breaks of one rule cost nothing over several months, loosen or
+        drop that rule and keep the ones that pay.
       </p>
     </>
   );
