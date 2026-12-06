@@ -829,7 +829,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: 'mtm-vs-realised-pnl-futures-options',
-    title: 'MTM vs realised P&L in futures and options',
+    title: 'Mark to market (MTM) vs realised P&L in F&O, worked example',
     description:
       'One futures position shown three ways: P&L from entry, daily mark-to-market and realised P&L at exit. A worked example and a calculator whose totals reconcile.',
     tags: ['india', 'futures', 'options', 'metrics'],
@@ -877,7 +877,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: 'gtt-order-charges',
-    title: 'GTT order charges by broker: fees, validity and limits',
+    title: 'GTT order charges: Zerodha, Groww, Upstox and 7 more brokers',
     description:
       'What Zerodha, Groww, Upstox, Angel One, Kotak Neo, ICICI Direct, Fyers, mStock, Dhan and 5paisa charge to place a GTT, what applies when it triggers, and its validity, from each broker’s pages.',
     tags: ['india', 'charges'],
