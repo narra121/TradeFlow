@@ -51,6 +51,11 @@ export default function Mt5TradingJournal() {
         consistency rules differ and change. Write your firm&apos;s current rules into your journal from its own page.
       </Callout>
       <P>
+        If you trade from India: the Reserve Bank of India publishes an Alert List of entities that are not authorised to deal in forex under FEMA or to
+        run a forex electronic trading platform. RBI says the list is not exhaustive, so an entity missing from it should not be assumed to be authorised.
+        Check RBI&apos;s current list before you open an account with a broker or a prop firm. TradeQut recommends no firm or broker.
+      </P>
+      <P>
         TradeQut imports MetaTrader 4 and 5 reports; the <A to="/mt5-trading-journal">MT5 trading journal</A> page lists every column it
         reads. Read{' '}
         <A to="/blog/prop-trading-challenges">prop trading challenges</A> and{' '}
@@ -64,6 +69,8 @@ export default function Mt5TradingJournal() {
             url: 'https://www.metatrader5.com/en/terminal/help/trading_advanced/history_report',
             checked: '2026-11-11',
           },
+          { label: 'RBI: Alert List of unauthorised forex platforms', url: 'https://rbi.org.in/scripts/bs_viewcontent.aspx?Id=4235', checked: '2026-12-05' },
+          { label: 'RBI press release: Alert List of entities not authorised to deal in forex (7 September 2022)', url: 'https://www.rbi.org.in/commonman/english/scripts/PressReleases.aspx?Id=3368', checked: '2026-12-05' },
         ]}
       />
       <Disclaimer />

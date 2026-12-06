@@ -106,6 +106,21 @@ export default function ForexTradingJournal() {
         <Link to="/blog/importing-trades-from-broker" className="text-primary underline underline-offset-4 hover:text-primary/80">MetaTrader report, a CSV or screenshots</Link>{' '}
         and the review starts from real numbers.
       </p>
+      <p className="text-muted-foreground leading-relaxed mb-4">
+        If you trade from India: the Reserve Bank of India publishes an{' '}
+        <a
+          href="https://rbi.org.in/scripts/bs_viewcontent.aspx?Id=4235"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-primary underline underline-offset-4 hover:text-primary/80"
+        >
+          Alert List
+        </a>{' '}
+        of entities that are not authorised to deal in forex under FEMA or to run a forex electronic trading platform.
+        RBI says the list is not exhaustive, so an entity missing from it should not be assumed to be authorised. Check
+        RBI&apos;s current list before you open an account with a broker or a prop firm. TradeQut recommends no firm or
+        broker.
+      </p>
     </>
   );
 }
