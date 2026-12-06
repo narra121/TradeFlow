@@ -1,4 +1,5 @@
 import { A, H2, P, ScenarioNote, SignupCta, Table, UL } from '../components/ArticleParts';
+import { RbiAlertNote } from '@/content/components/RbiAlertNote';
 
 export default function MultiAccountManagement() {
   return (
@@ -53,7 +54,7 @@ export default function MultiAccountManagement() {
       <P>
         The prop accounts are reviewed daily because a firm&apos;s daily limit is judged every day. The personal account
         has no such limit, so a weekly review is enough. Prop account A and B stand for any two evaluation or funded
-        accounts. TradeQut recommends no firm.
+        accounts.
       </P>
       <P>
         Read each account in its own currency against its own rules. Across accounts, compare only what has no currency:
@@ -93,6 +94,8 @@ export default function MultiAccountManagement() {
         Kept separate, a good week on one account cannot hide a rule break on another. TradeQut puts no limit on the
         number of trading accounts. See <A to="/blog/getting-started-tradequt">getting started</A>.
       </P>
+
+      <RbiAlertNote listed={['MetaTrader']} />
 
       <SignupCta />
     </>

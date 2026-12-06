@@ -21,6 +21,7 @@ import {
   type WindowId,
 } from '@/content/forex-sessions';
 import { SESSIONS, addDays, dayIn, isMarketOpen, offsetAt, overlaps, sessionIntervals, sessionOn, utcOffsetText, type Interval } from '@/lib/forex/sessions';
+import { RBI_SOURCES, RbiAlertNote } from '@/content/components/RbiAlertNote';
 
 const DAY = 86_400_000;
 
@@ -214,8 +215,10 @@ export function SessionPage({ id }: { id: SessionPageId }) {
         <H2>Journal by session</H2>
         <P>{rich(p.journal)}</P>
         <RelatedLinks links={related} />
+        <RbiAlertNote />
+
         <Faq items={faq} />
-        <Sources items={p.sources} />
+        <Sources items={[...p.sources, ...RBI_SOURCES]} />
         <Disclaimer>
           Educational page. Session hours are conventions and broker hours differ. TradeQut is a journaling and analytics tool, not an investment
           adviser, and nothing here is a recommendation to trade at any time or in any market.

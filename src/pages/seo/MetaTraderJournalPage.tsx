@@ -5,6 +5,7 @@ import { METATRADER_PAGES, getMetaTraderPage, type MetaTraderPage } from '@/cont
 import { PLAN_LIMITS, TRIAL_DAYS, VIDEO_LINKS, proPrice } from '@/content/product-facts';
 import { getSeoPage } from '@/content/seo-pages';
 import { seoPageSchema } from '@/config/seo';
+import { RBI_SOURCES, RbiAlertNote } from '@/content/components/RbiAlertNote';
 
 const usdMonth = proPrice('USD', 'month').display;
 const usdYear = proPrice('USD', 'year').display;
@@ -129,11 +130,7 @@ export function MetaTraderJournalPage({ id }: { id: MetaTraderPage['id'] }) {
         <A to="/resources/mt5-report-analyzer">MT4 and MT5 trade history analyzer</A> reads the same report in your browser, with no account and nothing
         uploaded.
       </P>
-      <P>
-        If you trade from India: the Reserve Bank of India publishes an Alert List of entities that are not authorised to deal in forex under FEMA or to
-        run a forex electronic trading platform. RBI says the list is not exhaustive, so an entity missing from it should not be assumed to be authorised.
-        Check RBI&apos;s current list before you open an account with a broker or a prop firm. TradeQut recommends no firm or broker.
-      </P>
+      <RbiAlertNote listed={['MetaTrader']} />
 
       <H2>What it costs</H2>
       <P>
@@ -151,8 +148,7 @@ export function MetaTraderJournalPage({ id }: { id: MetaTraderPage['id'] }) {
       <Sources
         items={[
           ...m.sources,
-          { label: 'RBI: Alert List of unauthorised forex platforms', url: 'https://rbi.org.in/scripts/bs_viewcontent.aspx?Id=4235', checked: '2026-12-05' },
-          { label: 'RBI press release: Alert List of entities not authorised to deal in forex (7 September 2022)', url: 'https://www.rbi.org.in/commonman/english/scripts/PressReleases.aspx?Id=3368', checked: '2026-12-05' },
+          ...RBI_SOURCES,
         ]}
       />
       <Disclaimer>

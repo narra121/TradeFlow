@@ -27,6 +27,7 @@ import {
   type RiskBasis,
 } from '@/lib/positionSize';
 import { cn } from '@/lib/utils';
+import { RBI_SOURCES, RbiAlertNote } from '@/content/components/RbiAlertNote';
 
 const PATH = '/resources/position-size';
 const NAME = 'Position size calculator';
@@ -63,6 +64,7 @@ const SOURCES = [
     url: 'https://www.axi.com/int/trade/cfds/commodities/precious-metals/xau-usd',
     checked: CHECKED,
   },
+  ...RBI_SOURCES,
 ];
 
 type Mode = 'forex' | 'price';
@@ -671,6 +673,8 @@ export function PositionSizeCalculatorPage() {
           pages for what is recorded. To plan the target, use the <A to="/resources/risk-reward">risk-reward calculator</A>; to see how the risk per trade
           changes the chance of a deep drawdown, the <A to="/resources/risk-of-ruin-calculator">risk of ruin calculator</A>.
         </P>
+
+        <RbiAlertNote />
 
         <Faq items={FAQ} />
         <Sources items={SOURCES} />

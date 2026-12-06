@@ -8,6 +8,7 @@ import { calculatorSchema } from '@/config/seo';
 import { formatMoney, formatPercent } from '@/lib/format';
 import { drawdownRoom, lotsWithinRoom, type DailyBasis, type DrawdownError, type MaxType } from '@/lib/forex/propDrawdown';
 import { cn } from '@/lib/utils';
+import { RBI_SOURCES, RbiAlertNote } from '@/content/components/RbiAlertNote';
 
 const PATH = '/resources/prop-firm-drawdown-calculator';
 const NAME = 'Prop firm drawdown calculator';
@@ -323,7 +324,7 @@ export function PropFirmDrawdownCalculatorPage() {
             ['Overall limit', 'Static, trailing at the end of the day, or trailing intraday; with or without a stop at the starting balance', 'A trailing floor rises with every new high, so gains do not widen your room'],
           ]}
         />
-        <P>FTMO appears on this page, in the presets, the table above and the FAQ, only to show how such rules are written. TradeQut recommends no firm.</P>
+        <P>FTMO appears on this page, in the presets, the table above and the FAQ, only to show how such rules are written.</P>
 
         <H2>Worked example: static and trailing</H2>
         <P>
@@ -364,18 +365,13 @@ export function PropFirmDrawdownCalculatorPage() {
           reset is a clock time), and <A to="/blog/prop-trading-challenges">how to pass a prop challenge with a journal</A>.
         </P>
 
-        <Callout title="If you trade from India">
-          The Reserve Bank of India publishes an Alert List of entities that are not authorised to deal in forex under FEMA or to run a forex electronic
-          trading platform. RBI says the list is not exhaustive, so an entity missing from it should not be assumed to be authorised. Check RBI&apos;s
-          current list before you open an account with a firm. TradeQut recommends no firm or broker.
-        </Callout>
+        <RbiAlertNote listed={['FTMO', 'MetaTrader']} callout />
 
         <Faq items={FAQ} />
         <Sources
           items={[
             FTMO_SOURCE,
-            { label: 'RBI: Alert List of unauthorised forex platforms', url: 'https://rbi.org.in/scripts/bs_viewcontent.aspx?Id=4235', checked: '2026-12-05' },
-            { label: 'RBI press release: Alert List of entities not authorised to deal in forex (7 September 2022)', url: 'https://www.rbi.org.in/commonman/english/scripts/PressReleases.aspx?Id=3368', checked: '2026-12-05' },
+            ...RBI_SOURCES,
           ]}
         />
         <Disclaimer>

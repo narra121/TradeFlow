@@ -4,6 +4,7 @@ import { METATRADER_PAGES } from '@/content/forex-platforms';
 import { PLAN_LIMITS, PRODUCT_DEFINITION, TRIAL_DAYS, proPrice, type FaqItem } from '@/content/product-facts';
 import { getSeoPage } from '@/content/seo-pages';
 import { seoPageSchema } from '@/config/seo';
+import { RBI_SOURCES, RbiAlertNote } from '@/content/components/RbiAlertNote';
 
 const usdMonth = proPrice('USD', 'month').display;
 const usdYear = proPrice('USD', 'year').display;
@@ -150,11 +151,7 @@ export default function ForexTradingJournalPage() {
         the trades that broke them; Analytics shows what the breaks cost. TradeQut does not read live equity or warn you before a limit; the{' '}
         <A to="/prop-firm-trading-journal">prop firm trading journal</A> page explains what it does and does not track.
       </P>
-      <P>
-        If you trade from India: the Reserve Bank of India publishes an Alert List of entities that are not authorised to deal in forex under FEMA or to
-        run a forex electronic trading platform. RBI says the list is not exhaustive, so an entity missing from it should not be assumed to be authorised.
-        Check RBI&apos;s current list before you open an account with a broker or a prop firm. TradeQut recommends no firm or broker.
-      </P>
+      <RbiAlertNote listed={['MetaTrader']} />
 
       <H2>How it compares</H2>
       <P>
@@ -188,8 +185,7 @@ export default function ForexTradingJournalPage() {
         items={[
           { label: 'MetaTrader 4 Help: Account History', url: 'https://www.metatrader4.com/en/trading-platform/help/overview/terminal/terminal_account_history', checked: '2026-11-15' },
           { label: 'MetaTrader 5 Help: Trading Report', url: 'https://www.metatrader5.com/en/terminal/help/trading_advanced/history_report', checked: '2026-11-15' },
-          { label: 'RBI: Alert List of unauthorised forex platforms', url: 'https://rbi.org.in/scripts/bs_viewcontent.aspx?Id=4235', checked: '2026-12-05' },
-          { label: 'RBI press release: Alert List of entities not authorised to deal in forex (7 September 2022)', url: 'https://www.rbi.org.in/commonman/english/scripts/PressReleases.aspx?Id=3368', checked: '2026-12-05' },
+          ...RBI_SOURCES,
         ]}
       />
       <Disclaimer>

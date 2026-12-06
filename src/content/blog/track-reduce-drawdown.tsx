@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { RbiAlertNote } from '@/content/components/RbiAlertNote';
 
 export default function TrackReduceDrawdown() {
   return (
@@ -105,6 +106,7 @@ export default function TrackReduceDrawdown() {
           must never touch $90,000.
         </li>
       </ul>
+      <RbiAlertNote listed={['FTMO']} />
       <p className="text-muted-foreground leading-relaxed mb-4">
         Breaking either rule usually ends the funded account at once. Your strategy might be
         profitable over 12 months and still lose the account in a single undisciplined week. Each firm

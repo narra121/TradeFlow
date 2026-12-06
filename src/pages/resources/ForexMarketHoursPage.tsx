@@ -20,6 +20,7 @@ import {
   type SessionId,
 } from '@/lib/forex/sessions';
 import { cn } from '@/lib/utils';
+import { RBI_SOURCES, RbiAlertNote } from '@/content/components/RbiAlertNote';
 
 const PATH = '/resources/forex-market-hours';
 const NAME = 'Forex market hours and sessions clock';
@@ -362,11 +363,14 @@ export function ForexMarketHoursPage() {
           <A to="/resources/prop-firm-drawdown-calculator">prop-firm drawdown</A>.
         </P>
 
+        <RbiAlertNote listed={['MetaTrader']} />
+
         <Faq items={FAQ} />
         <Sources
           items={[
             { label: 'BabyPips: Forex Market Hours (session convention, weekly open and close)', url: 'https://www.babypips.com/tools/forex-market-hours', checked: '2026-11-15' },
             { label: 'IANA Time Zone Database (the data behind every browser\'s time zones)', url: 'https://www.iana.org/time-zones', checked: '2026-11-15' },
+            ...RBI_SOURCES,
           ]}
         />
         <Disclaimer>

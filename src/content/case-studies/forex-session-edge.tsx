@@ -1,4 +1,5 @@
 import { A, Callout, H2, P, ScenarioNote, SignupCta, Table, UL } from '../components/ArticleParts';
+import { RbiAlertNote } from '@/content/components/RbiAlertNote';
 
 export default function ForexSessionEdge() {
   return (
@@ -98,13 +99,7 @@ export default function ForexSessionEdge() {
         <A to="/resources/pip-calculator">pip value calculator</A>.
       </P>
 
-      <P>
-        If you trade from India: the Reserve Bank of India publishes an{' '}
-        <A to="https://rbi.org.in/scripts/bs_viewcontent.aspx?Id=4235">Alert List</A> of entities that are not authorised
-        to deal in forex under FEMA or to run a forex electronic trading platform. RBI says the list is not exhaustive,
-        so an entity missing from it should not be assumed to be authorised. Check RBI&apos;s current list before you
-        open an account with a broker or a prop firm. TradeQut recommends no firm or broker.
-      </P>
+      <RbiAlertNote listed={['MetaTrader']} />
 
       <SignupCta />
     </>

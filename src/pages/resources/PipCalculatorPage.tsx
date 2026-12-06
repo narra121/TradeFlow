@@ -19,6 +19,7 @@ import {
   pipValue,
   type AccountCurrency,
 } from '@/content/forexPairs';
+import { RbiAlertNote } from '@/content/components/RbiAlertNote';
 
 export function PipCalculatorPage() {
   const [pairIndex, setPairIndex] = useState(0);
@@ -210,6 +211,7 @@ export function PipCalculatorPage() {
           of each closed trade, and Analytics shows results by pair, session, hour and weekday.
           P&amp;L there is in your account currency, not in pips.
         </p>
+        <RbiAlertNote listed={['MetaTrader']} />
       </section>
       <SignupCta />
     </ContentPageShell>

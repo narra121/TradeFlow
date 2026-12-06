@@ -7,6 +7,7 @@ import type { FaqItem } from '@/content/product-facts';
 import { calculatorSchema } from '@/config/seo';
 import { formatMoney, formatPercent } from '@/lib/format';
 import { marginFor, type MarginError } from '@/lib/forex/margin';
+import { RbiAlertNote } from '@/content/components/RbiAlertNote';
 
 const PATH = '/resources/margin-calculator';
 const NAME = 'Forex margin and leverage calculator';
@@ -209,6 +210,8 @@ export function MarginCalculatorPage() {
           calculator</A> shows how much room is left. Once you trade, a <A to="/forex-trading-journal">forex trading journal</A> shows the size, stop and
           result of every trade in lots, from your <A to="/mt5-trading-journal">MT5</A> or <A to="/mt4-trading-journal">MT4</A> report.
         </P>
+
+        <RbiAlertNote listed={['MetaTrader']} />
 
         <Faq items={FAQ} />
         <Disclaimer>

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { RbiAlertNote } from '@/content/components/RbiAlertNote';
 
 export default function PropTradingChallenges() {
   return (
@@ -12,20 +13,7 @@ export default function PropTradingChallenges() {
         with any prop firm and recommends none, and each firm's fees, targets and limits change, so its own rules
         page is the authority.
       </p>
-      <p className="text-muted-foreground leading-relaxed mb-4">
-        If you trade from India: the Reserve Bank of India publishes an{' '}
-        <a
-          href="https://rbi.org.in/scripts/bs_viewcontent.aspx?Id=4235"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-primary underline underline-offset-4 hover:text-primary/80"
-        >
-          Alert List
-        </a>{' '}
-        of entities that are not authorised to deal in forex under FEMA or to run a forex electronic trading platform.
-        RBI says the list is not exhaustive, so a firm missing from it should not be assumed to be authorised. Check
-        RBI&apos;s current list before you pay for a challenge.
-      </p>
+      <RbiAlertNote listed={['FTMO']} />
       <p className="text-muted-foreground leading-relaxed mb-4">
         Many challenges have two phases. Phase 1 sets a profit target (usually 8 to 10% of
         the account), and Phase 2 a smaller one (usually 5%). Time limits, where a firm sets them, have

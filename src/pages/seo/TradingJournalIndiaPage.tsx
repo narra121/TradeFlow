@@ -4,6 +4,7 @@ import { BROKER_PAGES } from '@/content/brokers';
 import { PLAN_LIMITS, PRODUCT_DEFINITION, TRIAL_DAYS, proPrice } from '@/content/product-facts';
 import { getSeoPage } from '@/content/seo-pages';
 import { seoPageSchema } from '@/config/seo';
+import { RbiAlertNote } from '@/content/components/RbiAlertNote';
 
 const inrMonth = proPrice('INR', 'month').display;
 const inrYear = proPrice('INR', 'year').display;
@@ -85,6 +86,7 @@ export default function TradingJournalIndiaPage() {
         <A to="/import-trades-from-screenshot">import trades from a screenshot</A>. Trading forex as well? See the{' '}
         <A to="/forex-trading-journal">forex trading journal</A> (MT4 and MT5 report import).
       </P>
+        <RbiAlertNote listed={['MetaTrader']} />
       <P>
         To look at a Zerodha tradebook before you sign up, the free{' '}
         <A to="/resources/zerodha-tradebook-analyzer">Zerodha tradebook analyzer</A> works out realised P&amp;L per trade, win

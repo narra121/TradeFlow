@@ -3,6 +3,7 @@ import { A, Callout, Crumbs, Disclaimer, Faq, H2, OL, P, ShortAnswer, SignupCta,
 import { TRIAL_DAYS, proPrice, type FaqItem } from '@/content/product-facts';
 import { getSeoPage } from '@/content/seo-pages';
 import { seoPageSchema } from '@/config/seo';
+import { RBI_SOURCES, RbiAlertNote } from '@/content/components/RbiAlertNote';
 
 const usdMonth = proPrice('USD', 'month').display;
 const usdYear = proPrice('USD', 'year').display;
@@ -91,8 +92,7 @@ export default function PropFirmTradingJournalPage() {
         <A to="/resources/prop-firm-drawdown-calculator">prop firm drawdown calculator</A> takes each of those choices and gives the room left today and the
         lot size that fits at your stop. FTMO, for example, describes on its Trading Objectives page a 5% daily and 10% static maximum loss for the 2-Step
         challenge, and a 3% daily and 10% end-of-day trailing maximum loss for the 1-Step (read 15 November 2026). FTMO appears here only to show how
-        such rules are written. TradeQut recommends no firm.
-      </P>
+        such rules are written.      </P>
       <Table
         caption="Which tool answers which question"
         head={['Question', 'Where to look']}
@@ -113,11 +113,7 @@ export default function PropFirmTradingJournalPage() {
         It does not connect to the firm, read live equity, or warn you before a daily or overall limit; the firm&apos;s dashboard is the authority on a
         breach. Automatic sync is planned, not available. It records your closed trades and shows what led to the results.
       </Callout>
-      <Callout title="If you trade from India">
-        The Reserve Bank of India publishes an Alert List of entities that are not authorised to deal in forex under FEMA or to run a forex electronic
-        trading platform. RBI says the list is not exhaustive, so an entity missing from it should not be assumed to be authorised. Check RBI&apos;s
-        current list before you open an account with a firm. TradeQut recommends no firm or broker.
-      </Callout>
+      <RbiAlertNote listed={['FTMO', 'MetaTrader']} callout />
 
       <H2>Other journals for prop traders</H2>
       <P>
@@ -136,8 +132,7 @@ export default function PropFirmTradingJournalPage() {
         items={[
           { label: 'FTMO: Trading Objectives (page modified 2 Nov 2026)', url: 'https://ftmo.com/en/trading-objectives/', checked: '2026-11-15' },
           { label: 'Myfxbook Help: Prop Shield', url: 'https://www.myfxbook.com/help/knowledge-base/prop-shield/', checked: '2026-11-15' },
-          { label: 'RBI: Alert List of unauthorised forex platforms', url: 'https://rbi.org.in/scripts/bs_viewcontent.aspx?Id=4235', checked: '2026-12-05' },
-          { label: 'RBI press release: Alert List of entities not authorised to deal in forex (7 September 2022)', url: 'https://www.rbi.org.in/commonman/english/scripts/PressReleases.aspx?Id=3368', checked: '2026-12-05' },
+          ...RBI_SOURCES,
         ]}
       />
       <Disclaimer>
