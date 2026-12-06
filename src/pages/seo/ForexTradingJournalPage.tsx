@@ -83,7 +83,7 @@ export default function ForexTradingJournalPage() {
         in the file.
       </P>
       <P>
-        Other platforms, such as cTrader, have no dedicated importer: export the trade history as CSV or Excel and match the columns, including the profit
+        cTrader has its own importer: export the account statement as CSV and import it (the Deals table is read, in lots). For other platforms, export the trade history as CSV or Excel and match the columns, including the profit
         column (see <A to="/blog/importing-trades-from-broker">importing trades from your broker</A>). When a broker or prop firm offers no export at all,{' '}
         <A to="/import-trades-from-screenshot">import trades from a screenshot</A> of the trade list and check each row before saving.
       </P>
@@ -168,7 +168,7 @@ export default function ForexTradingJournalPage() {
         <li>
           It never asks for your broker login or investor password. It reads reports you upload, or closed trades sent by the free read-only <A to="/sync/mt5">MT5</A>, <A to="/sync/mt4">MT4</A> or <A to="/sync/ctrader">cTrader</A> add-on.
         </li>
-        <li>It has no file importer for cTrader, TradingView or other forex platforms besides MT4 and MT5; cTrader has a sync add-on, the rest use a CSV or screenshots.</li>
+        <li>Its file importers for forex platforms are MT4, MT5 and the cTrader account statement. cTrader also has a sync add-on; other forex platforms use a CSV or screenshots.</li>
         <li>It does not show P&amp;L in pips, and it does not fill in the session from the trade time.</li>
         <li>It does not track a prop firm&apos;s live equity or limits.</li>
         <li>It gives no signals and has no native mobile app; it is a web app that works in desktop and mobile browsers.</li>

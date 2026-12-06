@@ -242,6 +242,7 @@ function Content() {
         <Bullets
           items={[
             'MetaTrader: from MT4 save the Detailed Report (HTML) from Account History; from MT5 the History report (HTML or XLSX). Commission and swap go into the fees. Report times are the broker server time and are read as UTC, with a warning.',
+            'Futures and cTrader files are read too: NinjaTrader 8 (the Executions or Trades export), cTrader (the account statement), Quantower (the Trades export) and TradingView (the paper trading Order history). NinjaTrader, Quantower and TradingView files import futures only.',
             'Broker not listed? Download the CSV template on the page, fill in your trades and import it as Other CSV.',
             'The bar under the title shows how many broker imports your plan has left this month.',
             'MetaTrader 4 and 5, cTrader, Quantower and NinjaTrader 8 can also sync on their own: a free read-only add-on sends closed trades with an API key from Settings → Connections (Pro and the free trial). Indian brokers and other platforms import by file.',

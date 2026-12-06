@@ -101,7 +101,7 @@ export const SYNC_PLATFORMS: SyncPlatform[] = [
     troubleshooting: [
       ['The chart says “WebRequest blocked” with error 4014', 'MetaQuotes documents 4014 for a WebRequest call from the wrong kind of program: an indicator cannot call it, an Expert Advisor can. Check that you attached TradeQutSync from the Expert Advisors list, then check that https://api.tradequt.com is on the allowed list exactly as written, with https:// and no trailing path. MetaQuotes does not say which code an address missing from the list returns, so treat 4014 as either cause.'],
       ['It does nothing after you attach it', 'Open the Experts tab at the bottom of the terminal; the add-on writes its messages there. Also check that the chart shows the EA’s name in its top right corner, which means it is attached.'],
-      ['The same trade seems to appear twice', 'It should not: a position is saved once, whether it arrived by the add-on or by an MT5 history report. If a trade looks like one you already have but came from a different source, it is held in Needs review for you to keep or discard.'],
+      ['The same trade seems to appear twice', 'It should not: a position is saved once, whether it arrived by the add-on or by an MT5 history report. If a trade looks like one you already have but came from a different source, the add-on holds it in Needs review for you to keep or discard, and a file import shows it unticked as a Possible duplicate.'],
     ],
     faq: [
       {
@@ -219,7 +219,7 @@ export const SYNC_PLATFORMS: SyncPlatform[] = [
       'It runs for one account at a time. For a second cTrader account, start a second instance with that account selected.',
       'cTrader gives one history row for each closing deal. A position closed in parts is added up into one trade before it is sent, and a position that is still open is not sent.',
       'cTrader’s history has no stop loss or take profit, so synced trades arrive without them. Add the stop in TradeQut if you want R multiples.',
-      'There is no TradeQut file importer for cTrader yet, so sync is the way to bring cTrader trades in; screenshots of the history list also work.',
+      'For trades from before you started the cBot, import the account statement: export it from cTrader as CSV for the period you want. TradeQut reads the Deals table, with quantities in lots and the time zone from the statement’s header. A statement lists deals, not position numbers, so a trade the cBot also sent is not matched by number: a statement trade that looks like one the cBot saved starts unticked as a Possible duplicate, and a cBot trade that looks like an imported one waits in Needs review.',
     ],
     troubleshooting: [
       ['Nothing reaches TradeQut and the cBot is running in the cloud', 'Stop it and start it again as a local instance. cTrader documents that a cBot on its cloud servers sends no HTTP requests.'],
@@ -243,7 +243,7 @@ export const SYNC_PLATFORMS: SyncPlatform[] = [
       {
         question: 'Does it work with a prop firm cTrader account?',
         answer:
-          'It works wherever you can run a cBot. Some firms do not allow cBots or third-party tools on their cTrader accounts, so read the firm’s terms before you start it. If the answer is no, screenshots of the history list can be imported instead.',
+          'It works wherever you can run a cBot. Some firms do not allow cBots or third-party tools on their cTrader accounts, so read the firm’s terms before you start it. If the answer is no, the account statement can be imported instead.',
       },
       keyAdvice,
       wrongInstance('in its own cTrader'),
@@ -277,6 +277,7 @@ export const SYNC_PLATFORMS: SyncPlatform[] = [
       'It sends fills, not finished trades. TradeQut keeps a position’s opening fills until it is flat again, then saves the whole trade. A trade held overnight appears the next day it closes.',
       'It runs only while Quantower is open and the connection is logged in. After a restart it asks Quantower for the trades it missed, as far back as that connection provides them.',
       'How much history a connection returns depends on the broker or feed. Zerodha, Dhan and Angel One connections in Quantower return only today’s tradebook, so sync reaches back only to the day you first connected Quantower. Import older trades from your broker’s tradebook file.',
+      'For older futures trades, export the Trades panel: in Quantower open the Trades panel (Portfolio), set the date range, right-click the grid and choose Export to CSV, then import the file in TradeQut. TradeQut reads the Trades export, not the Orders history, and only futures rows; other symbol types are skipped. A trade the add-on also sent is not matched by number: in the import it starts unticked as a Possible duplicate, and an add-on trade that looks like an imported one waits in Needs review.',
       'Where a connection gives little history, fills that happened while Quantower was closed may never be sent; import a file for those.',
       'A closing fill with no opening fill on record cannot make a whole trade. It is listed in Needs review instead of being saved as half a trade.',
     ],
@@ -303,7 +304,7 @@ export const SYNC_PLATFORMS: SyncPlatform[] = [
       {
         question: 'How do I get trades from before I connected Quantower?',
         answer:
-          'Import your broker’s tradebook file. Quantower’s Zerodha, Dhan and Angel One connections return only today’s tradebook, so the add-on can send trades only from the day Quantower was first connected. Other connections return as much history as the broker gives Quantower.',
+          'For futures, import the Trades export from Quantower’s Trades panel. For Zerodha, Dhan and Angel One connections, import your broker’s tradebook file instead: those connections return only today’s tradebook, so the add-on can send trades only from the day Quantower was first connected. Other connections return as much history as the broker gives Quantower.',
       },
       keyAdvice,
       wrongInstance('in its own Quantower'),
@@ -332,13 +333,14 @@ export const SYNC_PLATFORMS: SyncPlatform[] = [
     ],
     limits: [
       'It sees executions live only. NinjaTrader documents no supported way to read older executions, so trades from before you installed the add-on, or made while NinjaTrader was closed, are not sent.',
-      'For older trades, export the Executions grid (right-click → Export) and import the file in TradeQut as Other CSV, matching the columns. TradeQut has no NinjaTrader-specific importer yet.',
+      'For older trades, export your fills and import the file: in the Control Center choose New → Trade Performance, set Display to Executions, set the dates, press Generate, then right-click the grid and choose Export to save a CSV. The Executions tab of the Control Center exports the same fills. TradeQut matches these fills to the ones the add-on sent by Execution ID, so nothing doubles.',
+      'The Trades export (Display: Trades) also imports. It has no IDs, so a trade the add-on also sent starts unticked as a Possible duplicate, and an add-on trade that looks like an imported one waits in Needs review. NinjaTrader files carry no time zone, so TradeQut warns about the times, and only futures are read; other instruments are skipped with a warning.',
       'It sends fills, not finished trades. TradeQut keeps a position’s opening fills until it is flat again, then saves the whole trade.',
       'It runs only while NinjaTrader is open and connected.',
     ],
     troubleshooting: [
       ['Import says the archive failed or has compile errors', 'Open the NinjaScript Editor from the New menu and read the first error. Send us the error text and your NinjaTrader version through the contact page.'],
-      ['Today’s trades arrive but yesterday’s do not', 'That is how NinjaTrader exposes executions: the add-on sees them as they happen. Import a file for anything earlier.'],
+      ['Today’s trades arrive but yesterday’s do not', 'That is how NinjaTrader exposes executions: the add-on sees them as they happen. Import the Executions export for anything earlier.'],
     ],
     faq: [
       {
@@ -395,8 +397,11 @@ export const FILE_IMPORT_CARDS: FileImportCard[] = [
   {
     name: 'TradingView',
     why: 'A TradingView script cannot read your real fills, only the simulated trades of a strategy on the chart.',
-    steps: ['In the Trading panel open Account Manager, choose your broker, and choose Export data.', 'Export the order history as CSV, then import it in TradeQut as Other CSV and match the columns.'],
-    basis: 'Columns differ by broker, and TradingView says the export depends on the broker.',
+    steps: [
+      'In the Trading Panel open the History tab and show the Fill price, Status, Closing time and Order ID columns (all boxes in the column menu).',
+      'From the logo menu choose Export data, then History, then Export, and import the Order history CSV in TradeQut.',
+    ],
+    basis: 'TradeQut reads the paper trading Order history, futures only, and only filled orders. TradingView gives no entry or exit flag, so the first trades of a file that starts in the middle of a position can be wrong. For other accounts, use Other CSV.',
   },
   {
     name: 'Match-Trader',

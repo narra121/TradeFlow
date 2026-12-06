@@ -6,7 +6,7 @@ import { PublicLayout } from '@/components/public/PublicLayout';
 import { PricingTable } from '@/components/public/PricingTable';
 import { Button } from '@/components/ui/button';
 import { LANDING_PAGE_SCHEMA, faqSchema } from '@/config/seo';
-import { IMPORT_SOURCES, PRODUCT_FAQ, TRIAL_DAYS, TRIAL_END_FAQ, type FaqItem } from '@/content/product-facts';
+import { FILE_IMPORT_SOURCES, PRODUCT_FAQ, TRIAL_DAYS, TRIAL_END_FAQ, type FaqItem } from '@/content/product-facts';
 import { HEADLINE_PARTS } from '@/components/showcase/copy';
 import { Eyebrow } from '@/components/showcase/Eyebrow';
 import { SampleDataChip } from '@/components/showcase/SampleDataChip';
@@ -133,7 +133,7 @@ function LandingBody() {
         <div className="lp-wrap lp-import__grid">
           <h2 id="import-heading">Import from your broker</h2>
           <ul className="lp-chips">
-            {IMPORT_SOURCES.map((s) => (
+            {FILE_IMPORT_SOURCES.map((s) => (
               <li key={s.id}>{s.id === 'generic_csv' ? 'Any CSV' : s.name}</li>
             ))}
           </ul>

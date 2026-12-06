@@ -69,7 +69,7 @@ export const COMPETITORS: Competitor[] = [
       {
         question: 'Does TradeQut sync automatically with my broker like TradeZella?',
         answer:
-          'No. TradeQut imports trade files from MetaTrader 4/5, Zerodha, Dhan, Upstox, Angel One, Groww and generic CSV. For MetaTrader, cTrader, Quantower and NinjaTrader it also syncs automatically with a free read-only add-on (Pro and the free trial); Indian brokers import by file.',
+          'No. TradeQut imports trade files from MetaTrader 4/5, cTrader, NinjaTrader 8, Quantower, TradingView (paper trading), Zerodha, Dhan, Upstox, Angel One, Groww and generic CSV. For MetaTrader, cTrader, Quantower and NinjaTrader it also syncs automatically with a free read-only add-on (Pro and the free trial); Indian brokers import by file.',
       },
     ],
   },

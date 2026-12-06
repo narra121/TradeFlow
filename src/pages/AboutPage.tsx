@@ -4,9 +4,9 @@ import { ContentPageShell } from '@/components/content/ContentPageShell';
 import { ContactBlock } from '@/components/content/LegalLayout';
 import { breadcrumbSchema } from '@/config/seo';
 import { SignupCta } from '@/content/components/ArticleParts';
-import { DATA_FACTS, IMPORT_SOURCES, PRODUCT_DEFINITION } from '@/content/product-facts';
+import { DATA_FACTS, FILE_IMPORT_SOURCES, PRODUCT_DEFINITION } from '@/content/product-facts';
 
-const brokers = IMPORT_SOURCES.filter((s) => s.id !== 'generic_csv')
+const brokers = FILE_IMPORT_SOURCES.filter((s) => s.id !== 'generic_csv')
   .map((s) => s.name)
   .join(', ');
 

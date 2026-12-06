@@ -69,7 +69,7 @@ export function SyncGuidePage({ id }: { id: SyncPlatform['id'] }) {
       </UL>
       {id === 'quantower' && (
         <P>
-          For trades from before you connected Quantower, import your broker’s tradebook file; the <A to="/guide#import">import guide</A> has the steps.
+          For trades from before you connected Quantower, import the Trades export (futures) or, for Zerodha, Dhan and Angel One connections, your broker’s tradebook file; the <A to="/guide#import">import guide</A> has the steps.
         </P>
       )}
       <P>
@@ -105,7 +105,7 @@ export function SyncGuidePage({ id }: { id: SyncPlatform['id'] }) {
       <P>
         The add-on reads closed trades only. Open positions, pending orders and balance operations are not sent. For years of old history, or if you
         would rather not install anything, import a file instead: see <A to="/guide#import">importing trades</A> in the guide, or{' '}
-        <A to="/import-trades-from-screenshot">import screenshots of the trade list</A>. A trade that is already saved is skipped, or held in Needs review when it only looks like one you have, so you can use both.
+        <A to="/import-trades-from-screenshot">import screenshots of the trade list</A>. A trade that is already saved is skipped, and one that only looks like a saved trade starts unticked as a Possible duplicate, so you can use both.
         The <A to="/sync">TradeQut Sync page</A> lists the other platforms with an add-on. The add-ons call {SYNC_API_HOST}.
       </P>
 

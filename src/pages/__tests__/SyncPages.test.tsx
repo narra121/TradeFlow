@@ -94,4 +94,18 @@ describe('sync pages', () => {
     const { container } = await render('/sync');
     for (const c of FILE_IMPORT_CARDS) expect(container.querySelector(`section[aria-label="${c.name}: import a file"]`), c.name).not.toBeNull();
   });
+
+  it('name the file each platform imports for older trades', async () => {
+    const want: Record<string, RegExp> = {
+      '/sync/ninjatrader': /Executions/,
+      '/sync/ctrader': /account statement/i,
+      '/sync/quantower': /Trades panel/,
+      '/sync': /paper trading Order history/,
+    };
+    for (const [path, re] of Object.entries(want)) {
+      const { container, unmount } = await render(path);
+      expect(container.querySelector('article')?.textContent ?? '', path).toMatch(re);
+      unmount();
+    }
+  });
 });

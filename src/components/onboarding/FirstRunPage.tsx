@@ -12,7 +12,7 @@ import { fallbackName } from '@/components/auth/passwordRules';
 import { useGettingStarted } from '@/components/onboarding/useGettingStarted';
 import { useEntitlements } from '@/hooks/useEntitlements';
 import { useTradeParam } from '@/hooks/useTradeParam';
-import { IMPORT_SOURCES } from '@/content/product-facts';
+import { FILE_IMPORT_SOURCES } from '@/content/product-facts';
 import { importFlow } from '@/lib/importFlowStore';
 import { readApiError } from '@/lib/apiError';
 import { useCreateAccountMutation, useGetAccountsQuery } from '@/store/api/accountsApi';
@@ -26,7 +26,7 @@ interface FirstRunPageProps {
 
 const ACCEPT = '.csv,.xlsx,.xls,.html,.htm,.png,.jpg,.jpeg,.webp';
 
-const sourceNames = IMPORT_SOURCES.filter((s) => s.id !== 'generic_csv').map((s) => s.name);
+const sourceNames = FILE_IMPORT_SOURCES.filter((s) => s.id !== 'generic_csv').map((s) => s.name);
 
 function StepHeading({ n, title, done, hint }: { n: number; title: string; done: boolean; hint?: string }) {
   return (

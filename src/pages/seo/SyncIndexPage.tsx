@@ -101,7 +101,7 @@ export default function SyncIndexPage() {
 
       <H2>Import a file instead</H2>
       <P>
-        These platforms have no add-on. Their trades come in through a file or screenshots, and nothing is installed. The steps for each are below, and
+        These platforms have no add-on. Their trades come in through a file or screenshots, and nothing is installed. TradingView has its own importer for the paper trading Order history; the others use the generic CSV. The steps for each are below, and
         the <A to="/guide#import">import guide</A> covers matching the columns. The <a href="/import-template.csv" download className="text-primary underline underline-offset-4 hover:text-primary/80">CSV template</a> shows the columns TradeQut
         reads, and <A to="/import-trades-from-screenshot">screenshot import</A> works when there is no export at all.
       </P>
