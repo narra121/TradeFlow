@@ -397,6 +397,7 @@ namespace TradeQut.Sync
             }
 
             var pages = PositionGrouper.Pages(todo, PageSize);
+            if (backfill && pages.Count == 0) pages.Add(new List<ClosedPosition>()); // an empty page with backfillComplete clears backfillFrom
             int sent = 0;
             foreach (var page in pages)
             {
@@ -406,8 +407,7 @@ namespace TradeQut.Sync
                 if (!reply.Ok) return;
                 sent++;
                 Count(page.Count, reply);
-                var tail = page[page.Count - 1];
-                _cursor = (tail.CloseTime, tail.PositionId);
+                if (page.Count > 0) _cursor = (page[page.Count - 1].CloseTime, page[page.Count - 1].PositionId);
             }
 
             if (sent == pages.Count) _cursor = null; // sweep done: the next tick starts again from the window start
