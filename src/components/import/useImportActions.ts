@@ -82,10 +82,11 @@ export function useImportActions() {
     async (name: string, contentBase64: string, mapping?: ColumnMap, source?: ImportSourceId): Promise<ParseImportResponse | null> => {
       const flow = importFlow.get();
       const chosen = source ?? flow.source;
-      // A generic CSV has no broker clock: its times are read in the app time zone, not the parser's IST default. A mapping only exists for a generic CSV.
-      // timeZone lets the server use each row's own offset (summer and winter time); utcOffsetMinutes stays for older servers.
-      const zone = chosen === 'generic_csv' || mapping ? { utcOffsetMinutes: zoneOffsetMinutes(new Date()), timeZone: appTimeZone() } : {};
-      const req = parse({ source: chosen, fileName: name, contentBase64, accountId: flow.accountId ?? undefined, ...(mapping ? { mapping } : {}), ...zone });
+      // timeZone is always sent: the NinjaTrader, Quantower and TradingView parsers read platform-local times with it; the Indian, MetaTrader and cTrader parsers ignore it.
+      // A generic CSV has no broker clock: its times are read in the app time zone, not the parser's IST default (a mapping only exists for a generic CSV).
+      // utcOffsetMinutes is only for that case, for older servers: MetaTrader reads it as the broker server's offset.
+      const offset = chosen === 'generic_csv' || mapping ? { utcOffsetMinutes: zoneOffsetMinutes(new Date()) } : {};
+      const req = parse({ source: chosen, fileName: name, contentBase64, accountId: flow.accountId ?? undefined, ...(mapping ? { mapping } : {}), timeZone: appTimeZone(), ...offset });
       abort.current = req;
       try {
         return await req.unwrap();

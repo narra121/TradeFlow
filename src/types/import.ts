@@ -1,7 +1,7 @@
 // Mirrors JournalAWSSetup src/features/import (GET /import/sources, POST /import/parse).
 import type { AssetClass } from './trade';
 
-export type ImportSourceId = 'zerodha' | 'zerodha_pnl' | 'dhan' | 'upstox' | 'angelone' | 'groww' | 'mt4' | 'mt5' | 'ctrader' | 'quantower' | 'ninjatrader' | 'generic_csv';
+export type ImportSourceId = 'zerodha' | 'zerodha_pnl' | 'dhan' | 'upstox' | 'angelone' | 'groww' | 'mt4' | 'mt5' | 'ctrader' | 'quantower' | 'ninjatrader' | 'tradingview' | 'generic_csv';
 
 /** Rows read from screenshots by AI extraction; not a parser id (the API never returns it). */
 export const SCREENSHOT_SOURCE = 'ai_screenshot' as const;
@@ -80,6 +80,8 @@ export interface ParseImportRequest {
   accountId?: string;
   /** broker-server offset for MetaTrader files; default IST (+330) for Indian brokers, 0 for MT */
   utcOffsetMinutes?: number;
+  /** IANA zone of the app's clock; parsers whose files carry platform-local times (NinjaTrader, Quantower, TradingView) read them in it */
+  timeZone?: string;
   /** generic_csv column mapping: canonical field → header text in the file */
   mapping?: Partial<Record<CanonicalField, string>>;
 }

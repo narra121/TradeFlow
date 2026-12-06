@@ -158,11 +158,21 @@ describe('addFiles', () => {
       expect(parse.mock.calls[2][0]).toMatchObject({ mapping: { symbol: 'a' }, utcOffsetMinutes: 330 });
     });
 
-    it('a broker with its own clock keeps the parser default: nothing is sent for Auto-detect or a named broker', async () => {
+    it('every parse carries the app time zone, for Auto-detect and a named broker too, because some parsers read platform-local times', async () => {
       patchUiState({ timeZone: 'America/New_York' });
       parse.mockReturnValue(call(parsed()));
       await run((x) => x.addFiles([csv()]));
       act(() => importFlow.set({ source: 'zerodha' }));
+      await run((x) => x.reparse());
+      expect(parse.mock.calls).toHaveLength(2);
+      for (const [req] of parse.mock.calls) expect(req.timeZone).toBe('America/New_York');
+    });
+
+    it('a broker with its own clock gets no UTC offset: MetaTrader reads utcOffsetMinutes as its server offset', async () => {
+      patchUiState({ timeZone: 'America/New_York' });
+      parse.mockReturnValue(call(parsed()));
+      await run((x) => x.addFiles([csv()]));
+      act(() => importFlow.set({ source: 'mt5' }));
       await run((x) => x.reparse());
       for (const [req] of parse.mock.calls) expect(req.utcOffsetMinutes).toBeUndefined();
     });
