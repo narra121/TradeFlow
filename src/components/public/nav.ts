@@ -45,6 +45,8 @@ export const FOOTER_GROUPS: { title: string; links: NavLink[] }[] = [
       { to: '/blog', label: 'Blog' },
       { to: '/glossary', label: 'Glossary' },
       { to: '/resources', label: 'Calculators' },
+      { to: '/resources/mt5-report-analyzer', label: 'MT4/MT5 report analyzer' },
+      { to: '/resources/zerodha-tradebook-analyzer', label: 'Zerodha tradebook analyzer' },
       { to: '/case-studies', label: 'Scenarios' },
       { to: '/alternatives', label: 'Alternatives' },
     ],
