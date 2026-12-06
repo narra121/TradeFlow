@@ -428,7 +428,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'prop-trading-challenges',
     title: 'Prop trading challenges: how to pass with better journaling',
     description:
-      'Prop firm challenge rules with FTMO as an example: drawdown limits, consistency requirements, and how journaling prevents failures.',
+      'Prop firm challenge rules: drawdown limits, consistency requirements, and how journaling prevents failures.',
     tags: ['prop-trading', 'challenges', 'discipline'],
     publishedAt: '2026-05-04',
     updatedAt: '2026-12-06',
