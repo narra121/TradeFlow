@@ -39,7 +39,6 @@ function BoundCard({ c }: { c: ConnectionView }) {
     `Last sync ${relativeTime(c.lastHeartbeatAt)}`,
     `${formatCount(counters.created)} imported`,
     `${plural(counters.duplicates, 'duplicate')} skipped`,
-    ...(counters.held > 0 ? [`${formatCount(counters.held)} ${counters.held === 1 ? 'needs' : 'need'} review`] : []),
     ...(counters.rejected > 0 ? [`${formatCount(counters.rejected)} rejected`] : []),
   ].join(' · ');
 
@@ -51,7 +50,7 @@ function BoundCard({ c }: { c: ConnectionView }) {
       </p>
       <p className="mt-1 text-xs text-muted-foreground">{stats}</p>
       {c.lastError && <p className="mt-1 text-xs text-loss">Last error: {c.lastError}</p>}
-      {c.backfillFrom && <p className="mt-1 text-xs text-muted-foreground">A history import is waiting for the add-on (from {formatDateShort(c.backfillFrom, true)}).</p>}
+      {c.backfillFrom && <p className="mt-1 text-xs text-muted-foreground">A history import is waiting for the add-on ({new Date(c.backfillFrom).getUTCFullYear() <= 1970 ? 'all available history' : `from ${formatDateShort(c.backfillFrom, true)}`}).</p>}
       {asking && (
         <form
           className="mt-3 flex flex-wrap items-end gap-2"

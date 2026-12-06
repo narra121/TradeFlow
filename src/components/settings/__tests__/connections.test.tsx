@@ -214,7 +214,8 @@ describe('ConnectionsPanel', () => {
     expect(screen.getByText(/last sync 1 min ago/i)).toBeInTheDocument();
     expect(screen.getByText(/248 imported/)).toBeInTheDocument();
     expect(screen.getByText(/12 duplicates skipped/)).toBeInTheDocument();
-    expect(screen.getByText(/2 need review/)).toBeInTheDocument();
+    // `held` is a running total of what was sent, not what waits: Needs review shows the live list.
+    expect(screen.queryByText(/need review/)).not.toBeInTheDocument();
     expect(screen.getByText(/1 rejected/)).toBeInTheDocument();
     expect(screen.getByText(/bad symbol/i)).toBeInTheDocument();
   });
@@ -222,7 +223,13 @@ describe('ConnectionsPanel', () => {
   it('tells the user a history import is waiting for the add-on', async () => {
     fake = installFakeSync({ connections: [connection({ status: 'bound', accountName: 'IC Live', backfillFrom: '2026-11-01T00:00:00Z' })] });
     renderWithProviders(<ConnectionsPanel />);
-    expect(await screen.findByText(/history import is waiting/i)).toBeInTheDocument();
+    expect(await screen.findByText(/history import is waiting.*from 01 Nov 2026/i)).toBeInTheDocument();
+  });
+
+  it('says all history, not 1970, when the whole history was asked for', async () => {
+    fake = installFakeSync({ connections: [connection({ status: 'bound', accountName: 'IC Live', backfillFrom: '1970-01-01T00:00:00Z' })] });
+    renderWithProviders(<ConnectionsPanel />);
+    expect(await screen.findByText(/history import is waiting for the add-on \(all available history\)/i)).toBeInTheDocument();
   });
 
   it('requests a backfill from a date', async () => {
