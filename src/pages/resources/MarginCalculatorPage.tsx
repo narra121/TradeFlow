@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ContentPageShell } from '@/components/content/ContentPageShell';
 import { CalcLayout, DecimalInput, FormulaDisclosure, LiveResult, calcInputClass, calcLabelClass, parseDecimal } from '@/components/content/calculator';
-import { A, Callout, Crumbs, Disclaimer, Faq, H2, P, ShortAnswer, SignupCta, Table } from '@/content/components/ArticleParts';
+import { A, Callout, Crumbs, Disclaimer, Faq, H2, H3, OL, P, ShortAnswer, SignupCta, Table, UL } from '@/content/components/ArticleParts';
 import { ACCOUNT_CURRENCIES, FOREX_PAIRS, contractSizeOf, type AccountCurrency } from '@/content/forexPairs';
 import type { FaqItem } from '@/content/product-facts';
 import { calculatorSchema } from '@/config/seo';
@@ -209,6 +209,55 @@ export function MarginCalculatorPage() {
           Prop-firm accounts often have their own leverage and loss limits; the <A to="/resources/prop-firm-drawdown-calculator">prop firm drawdown
           calculator</A> shows how much room is left. Once you trade, a <A to="/forex-trading-journal">forex trading journal</A> shows the size, stop and
           result of every trade in lots, from your <A to="/mt5-trading-journal">MT5</A> or <A to="/mt4-trading-journal">MT4</A> report.
+        </P>
+
+        <H2>Worked example: margin on EURUSD and gold by hand</H2>
+        <P>
+          Hypothetical: a trader with a USD account and a $10,000 balance opens two positions at the calculator&apos;s example prices. The leverage on each
+          position is an assumption for the example; your account sets its own, often per instrument. Work each position in the same order:
+        </P>
+        <OL>
+          <li>Find the contract size. One lot of EURUSD is 100,000 euros, and one lot of XAUUSD (gold) is 100 troy ounces in this calculator.</li>
+          <li>Multiply lots by the contract size to get units: 0.40 × 100,000 = 40,000 euros, and 0.10 × 100 = 10 oz of gold.</li>
+          <li>Multiply the units by the price to get the position value: 40,000 × 1.0850 = $43,400, and 10 × $4,200 = $42,000.</li>
+          <li>Convert to the account currency. Both prices are in US dollars, so on a USD account there is nothing to convert.</li>
+          <li>Divide by the leverage: $43,400 ÷ 30 = $1,446.67, and $42,000 ÷ 20 = $2,100.</li>
+        </OL>
+        <Table
+          caption="Hypothetical: USD account with a $10,000 balance"
+          head={['Position', 'Units', 'Position value', 'Leverage', 'Margin', 'Share of balance']}
+          rows={[
+            ['0.40 lots EURUSD at 1.0850', '40,000 EUR', '$43,400.00', '1:30', '$1,446.67', '14.5%'],
+            ['0.10 lots XAUUSD at $4,200', '10 oz', '$42,000.00', '1:20', '$2,100.00', '21.0%'],
+          ]}
+        />
+        <P>
+          The gold position is the smaller of the two, yet it ties up more margin, because the example gives it lower leverage. The calculator works one
+          position at a time, so enter each one and add the margins: $3,546.67 together, or 35.5% of the balance.
+        </P>
+
+        <H3>Common mistakes</H3>
+        <UL>
+          <li>
+            Reading the margin as the risk. Margin comes back when you close. With a 25-pip stop, the 0.40-lot EURUSD position loses about $100 at the
+            stop (25 pips × $10 a pip per lot × 0.40) at any leverage.
+          </li>
+          <li>
+            Using a currency contract size for gold. At 100,000 units a lot, the 0.10-lot gold position would show $2,100,000 of margin instead of $2,100.
+            Check the contract size in your platform&apos;s symbol specification, because some brokers use other sizes.
+          </li>
+          <li>
+            Using the leverage of another account type or instrument. Work the gold position at 1:100 and you plan for $420 of margin; on an account that
+            gives gold 1:20, the same position needs $2,100.
+          </li>
+        </UL>
+
+        <H3>Check your own numbers</H3>
+        <P>
+          Enter each position above with your platform&apos;s price, your lots and the leverage your account applies to that instrument, then compare the
+          result with your platform&apos;s margin figure. If they differ, your platform&apos;s figure counts. For the loss at your stop, use the{' '}
+          <A to="/resources/position-size">position size calculator</A>, and check what a pip is worth with the{' '}
+          <A to="/resources/pip-calculator">pip value calculator</A>.
         </P>
 
         <RbiAlertNote listed={['MetaTrader']} />

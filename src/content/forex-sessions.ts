@@ -5,6 +5,7 @@ import {
   clockArrangements,
   clockChanges,
   dayIn,
+  hhmm,
   instantAt,
   londonNewYorkOn,
   offsetAt,
@@ -49,6 +50,7 @@ const NY = 'America/New_York';
 const LDN = 'Europe/London';
 const IST = 'Asia/Kolkata';
 const SYD = 'Australia/Sydney';
+const DXB = 'Asia/Dubai';
 const HOUR = 3_600_000;
 
 const WINDOWS: Record<WindowId, (day: string) => Interval> = {
@@ -212,6 +214,74 @@ export interface Block {
   table?: { window: WindowId; heading: string };
 }
 
+/** A conversion worked step by step: heading, steps, a small table of the readings, then the autumn note and a journal line. */
+export interface WorkedExample {
+  heading: string;
+  intro: string;
+  steps: string[];
+  caption: string;
+  /** Column headings after "Time zone": the days compared. */
+  columns: string[];
+  rows: { name: string; cells: string[] }[];
+  autumn: string;
+  journal: string;
+}
+
+export interface Ahead {
+  /** Sundays of the spring changes, all in `year`: US and UK forward, Sydney back. */
+  spring: { year: number; us: string; uk: string; sydney: string };
+  /** Sundays of the autumn changes, all in `year`: Sydney forward, UK and US back. */
+  autumn: { year: number; sydney: string; uk: string; us: string };
+}
+
+const firstChange = (year: number, zone: string, forward: boolean) => clockChanges(year, zone).find((x) => x.toOffset > x.fromOffset === forward)!.day;
+
+/**
+ * The next spring and autumn clock changes from `today` (`YYYY-MM-DD`) on. A season moves to the next year once the
+ * change that ends its US-only weeks has passed: the UK's in spring, the US's in autumn.
+ */
+export function aheadOf(today: string): Ahead {
+  const y = Number(today.slice(0, 4));
+  const sy = firstChange(y, LDN, true) > today ? y : y + 1;
+  const ay = firstChange(y, NY, false) > today ? y : y + 1;
+  return {
+    spring: { year: sy, us: firstChange(sy, NY, true), uk: firstChange(sy, LDN, true), sydney: firstChange(sy, SYD, false) },
+    autumn: { year: ay, sydney: firstChange(ay, SYD, true), uk: firstChange(ay, LDN, false), us: firstChange(ay, NY, false) },
+  };
+}
+
+/** The US, the UK and New South Wales change their clocks on Sundays; these are the Wednesdays either side. */
+const wednesdayBefore = (sunday: string) => addDays(sunday, -4);
+const wednesdayAfter = (sunday: string) => addDays(sunday, 3);
+
+interface Reading {
+  time: string;
+  /** Set only when the reading falls on another day than `day` of the session's city. */
+  weekday: string;
+  offset: string;
+}
+
+const readOn = (ms: number, zone: string, day: string): Reading => {
+  const d = dayIn(ms, zone);
+  return { time: clockTime(ms, zone), weekday: d === day ? '' : WEEKDAYS[weekdayOf(d)], offset: utcOffsetText(offsetAt(ms, zone)) };
+};
+const cellOf = (r: Reading, zone: string) => `${r.weekday ? `${r.weekday} ` : ''}${r.time}${zone === 'UTC' ? '' : ` (${r.offset})`}`;
+const openOn = (w: WindowId, zone: string, day: string) => readOn(WINDOWS[w](day).start, zone, day);
+/** `w`'s open on `day` of its city, read on each zone's clock, by key. */
+const opensOn = <K extends string>(w: WindowId, zones: readonly { key: K; zone: string }[], day: string) =>
+  Object.fromEntries(zones.map((z) => [z.key, openOn(w, z.zone, day)])) as Record<K, Reading>;
+const rangeOn = (w: WindowId, zone: string, day: string) => `${windowTimes(w, zone, day).open} to ${windowTimes(w, zone, day).close}`;
+
+/** Minutes after midnight half an hour after `r`, the clock time a journal example uses. */
+const halfHourAfter = (r: Reading) => Number(r.time.slice(0, 2)) * 60 + Number(r.time.slice(3)) + 30;
+
+/** `minutes` after midnight on `zone`'s clock on `day`, read on `cityZone`'s clock, and where it falls against `w` that day. */
+function tradeOn(w: WindowId, zone: string, minutes: number, day: string, cityZone: string) {
+  const ms = instantAt(day, minutes, zone);
+  const { start, end } = WINDOWS[w](day);
+  return { time: clockTime(ms, cityZone), place: ms < start ? ('before' as const) : ms < end ? ('inside' as const) : ('after' as const) };
+}
+
 export interface SessionPageContent {
   id: SessionPageId;
   path: string;
@@ -223,6 +293,8 @@ export interface SessionPageContent {
   /** What the "today in your time zone" line reports, in order. */
   today: { window: WindowId; name: string }[];
   table: { window: WindowId; heading: string };
+  /** The next spring's clock changes, worked through for one of the page's times. */
+  example(a: Ahead): WorkedExample;
   shortAnswer(c: Ctx): string;
   sections(c: Ctx): Block[];
   faq(c: Ctx): FaqItem[];
@@ -287,6 +359,35 @@ const NEW_YORK: SessionPageContent = {
   lede: 'When the New York (North American) session opens and closes on your clock, in summer and in winter, and why it is not the 09:30 stock market open.',
   today: [{ window: 'newYork', name: 'New York session' }],
   table: { window: 'newYork', heading: 'New York session times by time zone' },
+  example: ({ spring: { year, us, uk }, autumn }) => {
+    const [winter, inside, after, autumnDay] = [wednesdayBefore(us), wednesdayBefore(uk), wednesdayAfter(uk), wednesdayBefore(autumn.us)];
+    const zones = [
+      { key: 'ny', zone: NY, name: 'New York (ET)' },
+      { key: 'utc', zone: 'UTC', name: 'UTC' },
+      { key: 'uk', zone: LDN, name: 'UK time' },
+      { key: 'ist', zone: IST, name: 'India (IST)' },
+      { key: 'uae', zone: DXB, name: 'UAE (Dubai)' },
+    ] as const;
+    const [before, w, s, fall] = [winter, inside, after, autumnDay].map((d) => opensOn('newYork', zones, d));
+    const minutes = halfHourAfter(w.uk);
+    const [early, late] = [inside, after].map((d) => tradeOn('newYork', LDN, minutes, d, NY));
+    const where = { before: 'before the session opens', inside: 'after the open', after: 'after the close' };
+    return {
+      heading: `Worked example: the New York open in UK, India and UAE time in ${year}`,
+      intro: `For a trader in the UK the New York open moves twice each spring, once for each country's clock change. In ${year} the US goes to daylight time on ${dayLabel(us)} and the UK to British Summer Time on ${dayLabel(uk)}. India and the UAE keep one offset all year, so they see a single move, on the US date. The steps convert the open for ${longDate(inside)}, between the two changes, and ${longDate(after)}, after the second.`,
+      steps: [
+        `New York opens at ${w.ny.time} on its own clock. From ${dayLabel(us)} that clock is ${w.ny.offset} instead of ${before.ny.offset}, so on ${dayLabel(inside)} the open falls at ${w.utc.time} UTC, not ${before.utc.time}.`,
+        `The UK has not changed yet and is on ${w.uk.offset}, so a UK trader sees New York open at ${w.uk.time}. In winter it opens at ${before.uk.time} UK time.`,
+        `India (${w.ist.offset}) reads ${w.ist.time} IST and the UAE (${w.uae.offset}) ${w.uae.time}. Until ${dayLabel(us)} it is ${before.ist.time} IST and ${before.uae.time} in the UAE.`,
+        `By ${dayLabel(after)} the UK is on ${s.uk.offset}. The open stays at ${s.utc.time} UTC, which puts it at ${s.uk.time} UK time again, while India and the UAE keep ${s.ist.time} and ${s.uae.time}.`,
+      ],
+      caption: `New York open (${w.ny.time} New York time) between and after the spring ${year} clock changes`,
+      columns: [longDate(inside), longDate(after)],
+      rows: zones.map((z) => ({ name: z.name, cells: [w, s].map((r) => cellOf(r[z.key], z.zone)) })),
+      autumn: `In autumn the order flips. The UK goes back on ${longDate(autumn.uk)}, a week before the US on ${longDate(autumn.us)}, and in that week New York opens at ${fall.uk.time} UK time.`,
+      journal: `When you log a trade, pick the session from New York time: a trade at ${hhmm(minutes)} UK time is ${early.time} in New York on ${dayLabel(inside)}, ${where[early.place]}, but ${late.time} on ${dayLabel(after)}, ${where[late.place]}. Analytics in TradeQut reports results for each session tag, so a tag set from the UK clock can file the trade under the wrong session.`,
+    };
+  },
   shortAnswer: (c) =>
     `By the usual convention the New York session runs 08:00–17:00 New York time (ET) all year. That is ${c.at('newYork', LDN, 'winter')} UK time for most of the year, and ${c.at('newYork', LDN, 'usOnly')} in the weeks when the US has changed its clocks and the UK has not (${c.dates('usOnly')}). In UTC it is ${c.at('newYork', 'UTC', 'winter')} in winter and ${c.at('newYork', 'UTC', 'summer')} while New York is on daylight time; in India ${c.at('newYork', IST, 'winter')} or ${c.at('newYork', IST, 'summer')} IST, closing after midnight.`,
   sections: (c) => [
@@ -376,6 +477,36 @@ const LONDON: SessionPageContent = {
   lede: 'When the London (European) session opens and closes on your clock, and how the UK changing its clocks on different Sundays from the US moves it in New York time.',
   today: [{ window: 'london', name: 'London session' }],
   table: { window: 'london', heading: 'London session times by time zone' },
+  example: ({ spring: { year, us, uk }, autumn }) => {
+    const [inside, after, autumnDay] = [wednesdayBefore(uk), wednesdayAfter(uk), wednesdayBefore(autumn.us)];
+    const zones = [
+      { key: 'ldn', zone: LDN, name: 'London (UK time)' },
+      { key: 'utc', zone: 'UTC', name: 'UTC' },
+      { key: 'ny', zone: NY, name: 'New York (ET)' },
+      { key: 'ist', zone: IST, name: 'India (IST)' },
+      { key: 'uae', zone: DXB, name: 'UAE (Dubai, Abu Dhabi)' },
+    ] as const;
+    const [w, s, fall] = [inside, after, autumnDay].map((d) => opensOn('london', zones, d));
+    const winterNy = openOn('london', NY, wednesdayBefore(us));
+    const minutes = halfHourAfter(s.uae);
+    const [early, late] = [inside, after].map((d) => tradeOn('london', DXB, minutes, d, LDN));
+    const where = { before: 'before the open', inside: 'inside the session', after: 'after the close' };
+    return {
+      heading: `Worked example: the London open in New York, India and the UAE in ${year}`,
+      intro: `In ${year} US clocks go forward on ${dayLabel(us)} and UK clocks on ${dayLabel(uk)}. Between those two Sundays New York sits an hour closer to London than usual, while India and the UAE keep the same clocks all year. Here is the London open converted for ${longDate(inside)}, inside that stretch, and for ${longDate(after)}, after both changes.`,
+      steps: [
+        `Start on the London clock, where the session opens at ${w.ldn.time}. On ${dayLabel(inside)} the UK is still on ${w.ldn.offset}, so the open is ${w.utc.time} UTC.`,
+        `New York has been on ${w.ny.offset} since ${dayLabel(us)}. ${w.utc.time} UTC is therefore ${w.ny.time} in New York; before the US change it is ${winterNy.time}.`,
+        `India uses ${w.ist.offset} and the UAE ${w.uae.offset} all year, which gives ${w.ist.time} IST and ${w.uae.time} in Dubai and Abu Dhabi.`,
+        `On ${dayLabel(after)} UK clocks have gone forward to ${s.ldn.offset}. London still opens at ${s.ldn.time} on its own clock, now ${s.utc.time} UTC: ${s.ny.time} in New York, ${s.ist.time} in India and ${s.uae.time} in the UAE.`,
+      ],
+      caption: `London open (${w.ldn.time} London time) on two Wednesdays of spring ${year}`,
+      columns: [longDate(inside), longDate(after)],
+      rows: zones.map((z) => ({ name: z.name, cells: [w, s].map((r) => cellOf(r[z.key], z.zone)) })),
+      autumn: `UK and US clocks also disagree in autumn: the UK goes back on ${longDate(autumn.uk)} and the US on ${longDate(autumn.us)}. On ${dayLabel(autumnDay)}, in the week between, the London open is ${fall.ny.time} in New York, ${fall.ist.time} in India and ${fall.uae.time} in the UAE.`,
+      journal: `Tag trades from these weeks by the London clock: ${hhmm(minutes)} in Dubai is ${early.time} in London on ${dayLabel(inside)}, ${where[early.place]}, but ${late.time} on ${dayLabel(after)}, ${where[late.place]}. TradeQut's Analytics shows results by session, so the tag you set decides which session the trade counts in.`,
+    };
+  },
   shortAnswer: (c) =>
     `By the usual convention the London session runs 08:00–17:00 London time: ${c.at('london', 'UTC', 'winter')} UTC while the UK is on GMT and ${c.at('london', 'UTC', 'summer')} UTC during British Summer Time. In New York that is ${c.at('london', NY, 'winter')} ET for most of the year, but ${c.at('london', NY, 'usOnly')} ET in the weeks the US has changed its clocks and the UK has not (${c.dates('usOnly')}). In India it is ${c.at('london', IST, 'winter')} IST in winter and ${c.at('london', IST, 'summer')} IST in summer, and in the UAE ${c.at('london', 'Asia/Dubai', 'winter')} and ${c.at('london', 'Asia/Dubai', 'summer')} Dubai time.`,
   sections: (c) => [
@@ -455,6 +586,38 @@ const ASIAN: SessionPageContent = {
     { window: 'sydney', name: 'Sydney session' },
   ],
   table: { window: 'tokyo', heading: 'Asian (Tokyo) session times by time zone' },
+  example: ({ spring: { year, us, uk, sydney }, autumn }) => {
+    const [inside, after] = [wednesdayBefore(uk), wednesdayAfter(sydney)];
+    const zones = [
+      { key: 'tyo', zone: 'Asia/Tokyo', name: 'Tokyo' },
+      { key: 'utc', zone: 'UTC', name: 'UTC' },
+      { key: 'ny', zone: NY, name: 'New York (ET)' },
+      { key: 'ldn', zone: LDN, name: 'London (UK time)' },
+      { key: 'ist', zone: IST, name: 'India (IST)' },
+      { key: 'syd', zone: SYD, name: 'Sydney' },
+    ] as const;
+    const [w, s] = [inside, after].map((d) => opensOn('tokyo', zones, d));
+    const utcDay = WEEKDAYS[weekdayOf(dayIn(WINDOWS.tokyo(inside).start, 'UTC'))];
+    const nyDay = (r: Reading) => (r.weekday ? ` on ${r.weekday}` : '');
+    const minutes = halfHourAfter(s.syd);
+    const [early, late] = [inside, after].map((d) => tradeOn('tokyo', SYD, minutes, d, 'Asia/Tokyo'));
+    const where = { before: 'before Tokyo opens', inside: 'with Tokyo open', after: 'after Tokyo closes' };
+    return {
+      heading: `Worked example: the Tokyo open in New York, London, India and Sydney in ${year}`,
+      intro: `Japan stays on ${w.tyo.offset} all year, yet the Tokyo open moves on three other clocks within a few weeks each spring. In ${year} the US goes forward on ${dayLabel(us)}, the UK goes forward on ${dayLabel(uk)} and Sydney goes back on ${dayLabel(sydney)}. The steps below follow the open on ${longDate(inside)}, when only the US has changed, and on ${longDate(after)}, after all three.`,
+      steps: [
+        `Tokyo opens at ${w.tyo.time} Tokyo time, which is ${w.utc.time} UTC on ${utcDay}.`,
+        `New York has been on ${w.ny.offset} since ${dayLabel(us)}, so on ${dayLabel(inside)} the open reaches New York at ${w.ny.time}${nyDay(w.ny)}.`,
+        `London, still on ${w.ldn.offset}, sees it at ${w.ldn.time}. Sydney is still on daylight time (${w.syd.offset}) and sees it at ${w.syd.time}. India, on ${w.ist.offset} all year, reads ${w.ist.time} IST.`,
+        `By ${dayLabel(after)} the UK has gone to ${s.ldn.offset} and Sydney to ${s.syd.offset}, so the open is ${s.ldn.time} in London and ${s.syd.time} in Sydney. New York (${s.ny.time}${nyDay(s.ny)}) and India (${s.ist.time}) read the same as before.`,
+      ],
+      caption: `Tokyo open (${w.tyo.time} Tokyo time) before and after the spring ${year} changes in London and Sydney`,
+      columns: [longDate(inside), longDate(after)],
+      rows: zones.map((z) => ({ name: z.name, cells: [w, s].map((r) => cellOf(r[z.key], z.zone)) })),
+      autumn: `In the second half of ${autumn.year} the same three clocks change the other way: Sydney goes forward on ${dayLabel(autumn.sydney)}, the UK goes back on ${dayLabel(autumn.uk)} and the US goes back on ${dayLabel(autumn.us)}.`,
+      journal: `Read Asian trades on the Tokyo clock before you tag them: ${hhmm(minutes)} in Sydney is ${early.time} in Tokyo on ${dayLabel(inside)}, ${where[early.place]}, and ${late.time} on ${dayLabel(after)}, ${where[late.place]}. TradeQut's Analytics then shows those trades under the session you chose.`,
+    };
+  },
   shortAnswer: (c) =>
     `The Asian session is usually taken to be the Tokyo session: 09:00–18:00 Tokyo time, which is ${c.at('tokyo', 'UTC', 'winter')} UTC all year because Japan has no daylight saving. In New York it starts the evening before, at ${c.open('tokyo', NY, 'winter')} ET in winter and ${c.open('tokyo', NY, 'summer')} ET while the US is on daylight time. In UK time it is ${c.at('tokyo', LDN, 'winter')} in winter and ${c.at('tokyo', LDN, 'summer')} during British Summer Time, and in India ${c.at('tokyo', IST, 'winter')} IST all year.`,
   sections: (c) => [
@@ -540,6 +703,49 @@ const OVERLAP: SessionPageContent = {
   lede: 'The hours when both the London and the New York sessions are open, on your clock, and the weeks each year when the overlap is an hour longer.',
   today: [{ window: 'overlap', name: 'London–New York overlap' }],
   table: { window: 'overlap', heading: 'London–New York overlap by time zone' },
+  example: ({ spring: { year, us, uk }, autumn }) => {
+    const [inside, after, autumnDay] = [wednesdayBefore(uk), wednesdayAfter(uk), wednesdayBefore(autumn.us)];
+    const zones = [
+      { zone: 'UTC', name: 'UTC' },
+      { zone: NY, name: 'New York (ET)' },
+      { zone: LDN, name: 'London (UK time)' },
+      { zone: IST, name: 'India (IST)' },
+      { zone: 'Africa/Lagos', name: 'Lagos' },
+    ];
+    const ends = (d: string) => ({
+      nyOpen: openOn('newYork', NY, d),
+      nyOpenUtc: openOn('newYork', 'UTC', d),
+      ldnClose: readOn(WINDOWS.london(d).end, LDN, d),
+      ldnCloseUtc: readOn(WINDOWS.london(d).end, 'UTC', d),
+      hours: windowTimes('overlap', 'UTC', d).hours,
+    });
+    const [w, s, fall] = [inside, after, autumnDay].map(ends);
+    const r = (zone: string, d: string) => rangeOn('overlap', zone, d);
+    const minutes = halfHourAfter(readOn(WINDOWS.overlap(after).end, IST, after));
+    const [early, late] = [inside, after].map((d) => tradeOn('overlap', IST, minutes, d, 'UTC'));
+    const where = { before: 'comes before New York opens', inside: 'falls inside the overlap', after: 'comes after London has closed' };
+    return {
+      heading: `Worked example: the overlap in New York, UK, India and Lagos time in ${year}`,
+      intro: `The overlap begins with the New York open and finishes with the London close. Each end follows its own city's clock, so the overlap is longer while New York has moved to daylight time and London has not: in ${year}, from ${dayLabel(us)} until ${dayLabel(uk)}. The steps below work it out for ${longDate(inside)}, in those weeks, and for ${longDate(after)}, once both cities are on summer time.`,
+      steps: [
+        `Put the New York end in UTC. On ${dayLabel(inside)} New York is on ${w.nyOpen.offset}, so its ${w.nyOpen.time} open is ${w.nyOpenUtc.time} UTC.`,
+        `Put the London end in UTC. London is still on ${w.ldnClose.offset}, so its ${w.ldnClose.time} close is ${w.ldnCloseUtc.time} UTC.`,
+        `Both markets are open between those two times, ${r('UTC', inside)} UTC, which makes ${hoursText(w.hours)}. On local clocks that is ${r(NY, inside)} in New York, ${r(LDN, inside)} in London, ${r(IST, inside)} in India and ${r('Africa/Lagos', inside)} in Lagos.`,
+        `On ${dayLabel(after)} London has moved to ${s.ldnClose.offset}, so its close comes at ${s.ldnCloseUtc.time} UTC while New York still opens at ${s.nyOpenUtc.time} UTC. The overlap shrinks to ${hoursText(s.hours)}: ${r(IST, after)} in India and ${r('Africa/Lagos', after)} in Lagos.`,
+      ],
+      caption: `London and New York overlap in the last week of UK winter time and the first week of British Summer Time, ${year}`,
+      columns: [longDate(inside), longDate(after)],
+      rows: [
+        ...zones.map((z) => ({
+          name: z.name,
+          cells: [inside, after].map((d) => `${r(z.zone, d)}${z.zone === 'UTC' ? '' : ` (${openOn('overlap', z.zone, d).offset})`}`),
+        })),
+        { name: 'Length', cells: [w, s].map((e) => hoursText(e.hours)) },
+      ],
+      autumn: `The overlap also runs ${hoursText(fall.hours)} from ${longDate(autumn.uk)}, when UK clocks go back, until US clocks follow on ${longDate(autumn.us)}.`,
+      journal: `If you tag overlap trades, check the week first: ${hhmm(minutes)} IST on ${dayLabel(inside)} ${where[early.place]}, while the same time on ${dayLabel(after)} ${where[late.place]}. TradeQut's Analytics groups results by the session tag, so those two trades belong under different tags.`,
+    };
+  },
   shortAnswer: (c) =>
     `The London and New York sessions overlap from 08:00 to 12:00 New York time, which is ${c.at('overlap', LDN, 'winter')} UK time, ${c.at('overlap', 'UTC', 'winter')} UTC in winter and ${c.at('overlap', 'UTC', 'summer')} UTC in summer. From ${c.dates('usOnly')} the US has changed its clocks and the UK has not, and the overlap runs ${hoursText(c.hours('overlap', 'usOnly'))}: ${c.at('overlap', NY, 'usOnly')} ET, ${c.at('overlap', LDN, 'usOnly')} UK time. In India it is ${c.at('overlap', IST, 'winter')} IST in winter and ${c.at('overlap', IST, 'summer')} IST in summer.`,
   sections: (c) => [

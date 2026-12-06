@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ContentPageShell } from '@/components/content/ContentPageShell';
 import { CalcLayout, DecimalInput, FormulaDisclosure, LiveResult, calcInputClass, calcLabelClass, parseDecimal } from '@/components/content/calculator';
-import { A, Callout, Crumbs, Disclaimer, Faq, H2, P, ShortAnswer, SignupCta, Table } from '@/content/components/ArticleParts';
+import { A, Callout, Crumbs, Disclaimer, Faq, H2, H3, OL, P, ShortAnswer, SignupCta, Table, UL } from '@/content/components/ArticleParts';
 import type { FaqItem } from '@/content/product-facts';
 import { calculatorSchema } from '@/config/seo';
 import { formatMoney, formatPercent } from '@/lib/format';
@@ -198,6 +198,60 @@ export function CompoundingCalculatorPage() {
           end the year apart when one has the larger swings. The <A to="/resources/risk-of-ruin-calculator">risk of ruin calculator</A> shows the other side
           of sizing up.
         </Callout>
+
+        <H2>Worked example: compounding a forex account by hand</H2>
+        <P>
+          Take a hypothetical $10,000 account that gains exactly 1% every week for 6 weeks, with no deposits or withdrawals. The 1% is made up to show the
+          arithmetic; real results do not arrive at a steady rate. Each week earns 1% of the balance at the start of that week, so week 2 earns $101.00.
+        </P>
+        <Table
+          caption="Hypothetical $10,000 account at 1% a week"
+          head={['Week', 'Return that week', 'Balance']}
+          rows={[
+            ['1', '+$100.00', '$10,100.00'],
+            ['2', '+$101.00', '$10,201.00'],
+            ['3', '+$102.01', '$10,303.01'],
+            ['4', '+$103.03', '$10,406.04'],
+            ['5', '+$104.06', '$10,510.10'],
+            ['6', '+$105.10', '$10,615.20'],
+          ]}
+        />
+        <OL>
+          <li>Turn the rate into a growth factor: 1% is 0.01, so each week multiplies the balance by 1.01.</li>
+          <li>Raise the factor to the number of periods: 1.01^6 = 1.061520.</li>
+          <li>
+            Multiply by the start. Balance = start × (1 + rate)^periods = $10,000 × 1.061520 = <strong>$10,615.20</strong>, the week 6 balance above.
+          </li>
+          <li>Subtract the start for the gain: $615.20, or +6.2% in six weeks.</li>
+        </OL>
+        <P>
+          To state a weekly rate as a yearly one, compound it over 52 weeks: 1.01^52 − 1 = +67.8%. A monthly rate uses 12 periods, so 1% a month is
+          1.01^12 − 1 = +12.7% a year, and a daily rate uses 260 trading days. With the example inputs, the calculator shows +67.8% as &ldquo;The rate as a yearly return&rdquo;.
+        </P>
+
+        <H3>Common mistakes</H3>
+        <UL>
+          <li>Adding rates instead of compounding them. 1% × 52 weeks gives 52%, while compounding gives +67.8%.</li>
+          <li>
+            Leaving out losing weeks. If week 4 lost 1% instead of gaining it, week 6 would end at $10,405.00, about where the steady run stood after week 4.
+          </li>
+          <li>
+            Counting deposits as gains. With $100 added at the end of each week, week 6 ends at $11,230.40, $1,230.40 above the start. Of that, $600.00 is
+            your own money, so the gain is $630.40, which the calculator shows as &ldquo;Total gain&rdquo;. It has no withdrawal field: after a withdrawal, start a new run
+            from the balance that is left.
+          </li>
+          <li>
+            Treating a back-tested rate as steady. An average of 1% a week from a back-test can include losing weeks, and the test may leave out spread,
+            commission and swap. Compounding the average assumes every week matches it.
+          </li>
+        </UL>
+
+        <H3>Check your own numbers</H3>
+        <P>
+          Keep the starting balance at 10000, set Return per period to 1, Period to Week and Number of periods to 6: the Balance by week table should end at
+          10,615.20. Then replace the 1% with the rate your own closed trades produced after spread, commission and swap. The next section explains where
+          that rate comes from.
+        </P>
 
         <H2>Measure the rate you actually have</H2>
         <P>
