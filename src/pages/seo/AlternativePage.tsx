@@ -2,6 +2,7 @@ import { ContentPageShell } from '@/components/content/ContentPageShell';
 import { A, Crumbs, Disclaimer, Faq, H2, P, ShortAnswer, SignupCta, Sources, Table, UL } from '@/content/components/ArticleParts';
 import { COMPETITORS, checkedOn, getCompetitor, type Competitor } from '@/content/alternatives';
 import { BROKER_PAGES } from '@/content/brokers';
+import { RBI_SOURCES, RbiAlertNote } from '@/content/components/RbiAlertNote';
 import { METATRADER_PAGES } from '@/content/forex-platforms';
 import { getSeoPage } from '@/content/seo-pages';
 import { seoPageSchema } from '@/config/seo';
@@ -12,6 +13,8 @@ export function AlternativePage({ id }: { id: Competitor['id'] }) {
   const page = getSeoPage(`/alternatives/${id}`);
   const usd = proPrice('USD', 'month').display;
   const inr = proPrice('INR', 'month').display;
+  // Forex-subject competitors get the India note (SEO-RUNBOOK section 7); the others mention MetaTrader only in passing.
+  const rbiNote = id === 'myfxbook' || id === 'fxblue';
 
   return (
     <ContentPageShell
@@ -86,6 +89,7 @@ export function AlternativePage({ id }: { id: Competitor['id'] }) {
           win rate, profit factor, expectancy and drawdown from a saved report in your browser, with nothing uploaded.
         </P>
       )}
+      {rbiNote && <RbiAlertNote listed={['MetaTrader']} />}
 
       <H2>If you trade Indian markets</H2>
       <P>
@@ -115,7 +119,7 @@ export function AlternativePage({ id }: { id: Competitor['id'] }) {
       </P>
 
       <Faq items={c.faq} />
-      <Sources items={[{ label: c.pricingLabel ?? `${c.name} pricing page`, url: c.pricingUrl, checked: c.checked }, ...(c.extraSources ?? [])]} />
+      <Sources items={[{ label: c.pricingLabel ?? `${c.name} pricing page`, url: c.pricingUrl, checked: c.checked }, ...(c.extraSources ?? []), ...(rbiNote ? RBI_SOURCES : [])]} />
       <Disclaimer>
         TradeQut is not affiliated with {c.name}. Prices and features change; the vendor pages above are the authority.
         TradeQut is a journaling tool, not investment advice.

@@ -3,6 +3,7 @@ import { checkedOn } from '@/content/alternatives';
 import { getJournalPricing, listPrice, monthlyText, yearlyText } from '../journal-pricing';
 import { IMPORT_SOURCES, TRIAL_DAYS, proPrice } from '../product-facts';
 import { A, Callout, Disclaimer, H2, OL, P, Sources, Table, UL, type Source } from '../components/ArticleParts';
+import { RBI_SOURCES, RbiAlertNote } from '../components/RbiAlertNote';
 
 /** Re-read every page in SOURCES before moving this date: the tables and the text state their contents as of this day. */
 const CHECKED = '2026-12-05';
@@ -305,6 +306,7 @@ export default function BestFreeTradingJournal() {
         <A to="/forex-trading-journal">forex trading journal</A> pages show what the import reads, and{' '}
         <A to="/alternatives/myfxbook">TradeQut and Myfxbook compared</A> sets the two side by side.
       </P>
+      <RbiAlertNote listed={['MetaTrader']} />
 
       <H2>Free trading journal for Indian F&amp;O</H2>
       <P>
@@ -396,7 +398,7 @@ export default function BestFreeTradingJournal() {
         </li>
       </OL>
 
-      <Sources items={SOURCES} />
+      <Sources items={[...SOURCES, ...RBI_SOURCES]} />
       <Disclaimer>
         TradeQut is one of the products in this comparison. We state each tool&apos;s limits as shown on its own pages on {read}; vendors change plans,
         so confirm on the linked page before you rely on a number. Not investment advice.

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { ContentPageShell } from '@/components/content/ContentPageShell';
 import { CalcLayout, DecimalInput, FormulaDisclosure, LiveResult, calcInputClass, calcLabelClass, parseDecimal } from '@/components/content/calculator';
 import { A, Callout, Crumbs, Disclaimer, Faq, H2, H3, OL, P, ShortAnswer, SignupCta, Table, UL } from '@/content/components/ArticleParts';
+import { RbiAlertNote } from '@/content/components/RbiAlertNote';
 import type { FaqItem } from '@/content/product-facts';
 import { calculatorSchema } from '@/config/seo';
 import { formatMoney, formatPercent } from '@/lib/format';
@@ -261,6 +262,7 @@ export function CompoundingCalculatorPage() {
           share of the balance with the <A to="/resources/position-size">position size calculator</A>.
         </P>
 
+        <RbiAlertNote listed={['MetaTrader']} />
         <Faq items={FAQ} />
         <Disclaimer>
           Educational calculator. A steady return is an assumption, not a forecast or a promise. TradeQut is a journaling and analytics tool, not an investment
