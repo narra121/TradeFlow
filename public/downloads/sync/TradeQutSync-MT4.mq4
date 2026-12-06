@@ -312,6 +312,13 @@ int CollectClosed(const datetime fromServer, const datetime toServer, double &pa
    return n;
   }
 
+// An account with no closed ticket needs no time zone to report an empty history.
+bool HasClosedTickets()
+  {
+   double pairs[][2];
+   return CollectClosed(0, D'2037.01.01', pairs) > 0;
+  }
+
 // Returns the HTTP status, or -1 when WebRequest itself failed (err = GetLastError()).
 int Post(const string path, const string body, string &response, string &respHeaders, int &err)
   {
@@ -432,7 +439,8 @@ void SyncHistory(const string backfillFrom, const datetime utcNow)
    int pages = 0;
    string connStatus = "";
    int i = start;
-   while(i < n && pages < MAX_PAGES_PER_TICK)
+   bool completeSent = false;
+   while(pages < MAX_PAGES_PER_TICK && (i < n || (backfill && !completeSent)))
      {
       string items = "";
       int cnt = 0;
@@ -446,7 +454,7 @@ void SyncHistory(const string backfillFrom, const datetime utcNow)
          cnt++;
         }
       bool isLast = (last >= n);
-      if(cnt > 0)
+      if(cnt > 0 || (backfill && isLast))
         {
          if(!SendPage(items, cnt, backfill && isLast, connStatus))
            {
@@ -461,6 +469,8 @@ void SyncHistory(const string backfillFrom, const datetime utcNow)
             return;
            }
         }
+      if(backfill && isLast)
+         completeSent = true;
       pages++;
       i = last;
       if(i > 0)
@@ -532,7 +542,9 @@ void Cycle()
          GlobalVariableSet(OffsetVarName(), g_offsetSec);
         }
      }
-   if(status == "bound" && !g_offsetKnown)
+   if(status == "bound" && !g_offsetKnown && !HasClosedTickets())
+      SyncHistory(JsonField(resp, "backfillFrom"), utcNow);
+   else if(status == "bound" && !g_offsetKnown)
       ShowStatus("Waiting for the first price tick to learn the broker's time zone");
    else if(status == "bound")
       SyncHistory(JsonField(resp, "backfillFrom"), utcNow);
@@ -640,6 +652,10 @@ void RunSelfTest()
    Print(body);
    Check("trades envelope", StringSubstr(body, 0, 120),
          "{\"platform\":\"mt4\",\"brokerServer\":\"ICMarketsSC-Live07\",\"brokerAccount\":\"5012345\",\"backfillComplete\":true,\"items\":[{\"kind\"");
+   string emptyBody = BuildTradesBody("ICMarketsSC-Live07", "5012345", true, "");
+   Print(emptyBody);
+   Check("empty backfill page", emptyBody,
+         "{\"platform\":\"mt4\",\"brokerServer\":\"ICMarketsSC-Live07\",\"brokerAccount\":\"5012345\",\"backfillComplete\":true,\"items\":[]}");
    string hb = BuildHeartbeatBody("ICMarketsSC-Live07", "5012345", "Raw \"Trading\" Ltd", "USD", 120);
    Print(hb);
    Check("heartbeat", hb,
