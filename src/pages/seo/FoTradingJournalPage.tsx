@@ -46,7 +46,7 @@ export default function FoTradingJournalPage() {
       </h1>
       <ShortAnswer>
         TradeQut is a futures and options journal for Indian traders. Import the trade file from your broker, get each
-        trade with its strike, expiry and estimated charges, then see net P&amp;L by calls and puts, expiry day, weekday
+        trade with its strike, expiry and charges (read from a Dhan report, estimated for other brokers), then see net P&amp;L by calls and puts, expiry day, weekday
         and hour, and what each broken rule cost. {inrMonth} a month after a {TRIAL_DAYS}-day free trial.
       </ShortAnswer>
 
@@ -63,7 +63,7 @@ export default function FoTradingJournalPage() {
         rows={[
           ['Underlying, expiry, strike, call or put', 'Compare calls with puts and expiry day with other days', 'Read from the symbol in your broker file'],
           ['Quantity, entry and exit premium, times', 'The trade itself, and how long you held it', 'Read from the broker file'],
-          ['Charges', 'Net P&L, not gross', 'Estimated per trade at the rates of the trade date'],
+          ['Charges', 'Net P&L, not gross', 'Read from a Dhan report; for other brokers, estimated per trade at the rates of the trade date'],
           ['Stop loss and target', 'Without a planned risk there is no R multiple', 'You add them'],
           ['Strategy or setup', 'Which setups earn and which lose', 'You pick from your own short list'],
           ['Mistake and broken rule', 'What each habit costs in rupees', 'You tag the trade'],
@@ -73,10 +73,10 @@ export default function FoTradingJournalPage() {
       <H2>Charges change the answer</H2>
       <P>
         On 1 April 2026 STT on the sell side rose from 0.02% to 0.05% for futures and from 0.10% to 0.15% of premium for
-        options. For a trader taking many small option trades, charges can turn a gross profit into a net loss. Broker
+        options. For a trader taking many small option trades, charges can turn a gross profit into a net loss. Most broker
         tradebooks list fills, not charges, so TradeQut estimates brokerage, STT, exchange transaction charges, SEBI fee,
         stamp duty and GST for each imported trade from a dated rate table (see the FAQ below for how exact that is for older
-        trades). The arithmetic, with a worked
+        trades). A Dhan report lists the charges on each row, and TradeQut reads them instead. The arithmetic, with a worked
         example, is in <A to="/blog/fo-trading-charges-india">F&amp;O charges in India</A>, and STT by the date it applied, with the other statutory charges, is in{' '}
         <A to="/resources/fo-charges-rates">STT and F&amp;O charge rates</A>. SEBI&apos;s figures on how many
         individual F&amp;O traders lose money after costs are in <A to="/sebi-fo-study">the SEBI F&amp;O study, with sources</A>.

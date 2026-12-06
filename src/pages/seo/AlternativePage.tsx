@@ -96,7 +96,7 @@ export function AlternativePage({ id }: { id: Competitor['id'] }) {
             {i < BROKER_PAGES.length - 2 ? ', ' : i === BROKER_PAGES.length - 2 ? ' and ' : ''}
           </span>
         ))}
-        , estimating brokerage, STT and the other charges on each trade. See the{' '}
+        , with brokerage, STT and the other charges on each trade (read from the Dhan report, estimated for the others). See the{' '}
         <A to="/trading-journal-india">journal for Indian traders</A> and the{' '}
         <A to="/fo-trading-journal">F&amp;O journal</A>. Check {c.name}&apos;s own pages for its Indian broker support.
       </P>

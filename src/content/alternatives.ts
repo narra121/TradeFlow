@@ -99,7 +99,7 @@ export const COMPETITORS: Competitor[] = [
     tradequtFits: [
       `A 14-day free trial with every Pro feature and no card, then ${usdMonth}/month or ${usdYear}/year, against $29.95/month for TraderSync Pro.`,
       'MT4 and MT5 report import with commission, taxes and swap in the fees, and screenshot import when there is no export.',
-      'Rule tracking that records when you broke each rule and what the breaks cost; INR pricing and Indian broker files with estimated charges.',
+      'Rule tracking that records when you broke each rule and what the breaks cost; INR pricing and Indian broker files with charges per trade (read from the Dhan report, estimated for the others).',
     ],
     extraSources: [
       { label: 'TraderSync billing, cancellation and refund policy', url: 'https://tradersync.com/billing-cancellation-and-refund-policy/', checked: '2026-11-15' },
@@ -281,7 +281,7 @@ export const COMPETITORS: Competitor[] = [
       "A journal around each trade: setup, session tag, mistakes, notes and screenshots, the rules you broke and what the breaks cost. We found no journal or notes feature in Myfxbook's help centre (searched 15 Nov 2026; not checked inside an account).",
       'No investor password, EA or broker login: upload the MT4 Detailed Report or the MT5 history report, which also works when a broker or prop firm does not allow third-party connections.',
       'Private by default: nothing is published.',
-      `Indian F&O and stock accounts in the same journal, with estimated charges; ${usdMonth}/month or ${usdYear}/year after a 14-day free trial.`,
+      `Indian F&O and stock accounts in the same journal, with charges per trade (read from the Dhan report, estimated for the others); ${usdMonth}/month or ${usdYear}/year after a 14-day free trial.`,
     ],
     unverified: [
       'Not verified: whether Myfxbook has per-trade notes inside a logged-in account, and which broker servers its free Auto Update supports. Myfxbook returns HTTP 403 to automated requests, so its pages were read in a web browser.',

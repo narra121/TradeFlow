@@ -94,10 +94,10 @@ export default function TradingJournalIndiaPage() {
       <H2>See what trading really cost</H2>
       <OL>
         <li>
-          Tradebooks list fills, not charges, so TradeQut estimates brokerage, STT, exchange charges, SEBI fee, stamp duty and
+          Most tradebooks list fills, not charges, so TradeQut estimates brokerage, STT, exchange charges, SEBI fee, stamp duty and
           GST for each trade from a dated table of rates: exact to the trade date for NSE trades from 1 October 2024, an
-          approximation of the transaction charge before that, and without STT on options exercised at expiry. P&amp;L is
-          shown net of them; your contract note stays the final word.
+          approximation of the transaction charge before that, and without STT on options exercised at expiry. A Dhan report
+          lists the charges, and TradeQut reads them. P&amp;L is shown net of them; your contract note stays the final word.
         </li>
         <li>
           Analytics shows results by strategy, session, weekday and hour, and what each mistake and broken rule cost. For
@@ -124,7 +124,7 @@ export default function TradingJournalIndiaPage() {
         head={['If you trade', 'What you get']}
         rows={[
           ['Nifty and Bank Nifty options', 'Strike, expiry and call or put read from the symbol; results by calls and puts and by expiry day'],
-          ['Futures', 'Each contract as a trade with its estimated charges, including the higher STT from 1 April 2026'],
+          ['Futures', 'Each contract as a trade with its charges (read from the Dhan report, estimated for the others), including the higher STT from 1 April 2026'],
           ['Intraday equity', 'Results by hour, by trade number in the day and by holding time of winners against losers'],
           ['Delivery and swing trades', 'One journal across accounts, with strategy, notes, tags and chart screenshots on each trade'],
           ['More than one broker', 'A separate account per broker, viewed together or apart'],
@@ -136,7 +136,7 @@ export default function TradingJournalIndiaPage() {
         <li>It does not connect to your broker. You upload files; automatic sync is planned, not available.</li>
         <li>It gives no tips, signals or strike recommendations, and it is not a SEBI-registered investment adviser.</li>
         <li>It has no native mobile app. It is a web app that works in desktop and mobile browsers.</li>
-        <li>Its charges are estimates from published rates, not a copy of your contract note.</li>
+        <li>Except from a Dhan report, which lists them, its charges are estimates from published rates, not a copy of your contract note.</li>
       </UL>
 
       <H2>How it compares</H2>

@@ -84,7 +84,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     path: '/fo-trading-journal',
     title: 'F&O Trading Journal for Nifty and Bank Nifty | TradeQut',
     description:
-      'An F&O and options journal for India: strike and expiry from your broker file, estimated STT and charges per trade, results by calls, puts and expiry day.',
+      'An F&O and options journal for India: strike and expiry from your broker file, STT and charges per trade, results by calls, puts and expiry day.',
     label: 'F&O trading journal',
     parent: INDIA,
     publishedAt: '2026-11-14',
