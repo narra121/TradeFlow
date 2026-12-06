@@ -88,7 +88,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'F&O trading journal',
     parent: INDIA,
     publishedAt: '2026-11-14',
-    updatedAt: '2026-12-05',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/sebi-fo-study',
@@ -98,7 +98,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'SEBI F&O study',
     parent: INDIA,
     publishedAt: '2026-11-15',
-    updatedAt: '2026-12-05',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/zerodha-trading-journal',
@@ -148,7 +148,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Dhan trading journal',
     parent: INDIA,
     publishedAt: '2026-11-14',
-    updatedAt: '2026-12-05',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/import-trades-from-screenshot',
@@ -186,7 +186,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'TraderSync alternative',
     parent: ALTERNATIVES,
     publishedAt: '2026-11-11',
-    updatedAt: '2026-12-05',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/alternatives/tradesviz',

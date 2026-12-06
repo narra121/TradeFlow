@@ -28,7 +28,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'how-to-keep-trading-journal',
     title: 'How to keep a trading journal: the complete guide',
     description:
-      'Learn why a trading journal is essential for trading success and how to build one that actually improves your performance.',
+      'How to keep a trading journal: the fields to record on every trade, how to make logging a habit, and a fixed weekly time to read the entries back.',
     tags: ['beginner', 'journaling', 'discipline'],
     publishedAt: '2026-04-20',
     readingTime: 8,
@@ -53,7 +53,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'trading-journal-template',
     title: 'Trading journal template: what every entry should include',
     description:
-      'The essential fields and optional context every trade entry needs. Stop guessing what to log — use this template.',
+      'A trading journal template: the fields every trade entry needs, optional context such as setup, session and mood, and the mistake and lesson pair.',
     tags: ['beginner', 'journaling', 'template'],
     publishedAt: '2026-04-21',
     readingTime: 6,
@@ -83,7 +83,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'mistakes-new-traders-make',
     title: '5 mistakes new traders make (and how a journal fixes them)',
     description:
-      'Revenge trading, overtrading, no plan, ignoring risk, and never reviewing. Here is how journaling solves each one.',
+      '5 mistakes new traders make (revenge trading, overtrading, no plan, ignoring risk, never reviewing) and what to log in a journal to spot each one.',
     tags: ['beginner', 'psychology', 'mistakes'],
     publishedAt: '2026-04-22',
     updatedAt: '2026-12-05',
@@ -108,7 +108,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'how-to-review-trades',
     title: 'How to review your trades: a weekly routine',
     description:
-      'A systematic weekly review process that helps you spot patterns, fix mistakes, and track progress over time.',
+      'How to review your trades each week in 20 to 30 minutes: a six-step checklist for your numbers, biggest win and loss, broken rules and repeat mistakes.',
     tags: ['beginner', 'review', 'routine'],
     publishedAt: '2026-04-23',
     readingTime: 6,
@@ -158,7 +158,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'win-rate-vs-profit-factor',
     title: 'Win rate vs profit factor: which matters more?',
     description:
-      'A deep dive into two critical trading metrics with math, examples, and scenarios showing why profit factor often matters more.',
+      'Win rate vs profit factor: how an 80% win rate can lose money, how 35% can make it, and why profit factor is the one to track if you track only one.',
     tags: ['analytics', 'metrics', 'intermediate'],
     publishedAt: '2026-04-25',
     updatedAt: '2026-12-06',
@@ -228,7 +228,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'track-reduce-drawdown',
     title: 'How to track and reduce your maximum drawdown',
     description:
-      'Understand drawdown types, the math of recovery, and practical strategies to protect your trading account.',
+      'Track and reduce your maximum drawdown: the three types, the gain each loss needs to recover, prop firm limits and five measures that keep drawdown small.',
     tags: ['analytics', 'risk-management', 'drawdown'],
     publishedAt: '2026-04-27',
     updatedAt: '2026-12-06',
@@ -258,7 +258,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'trading-metrics-that-matter',
     title: 'Trading metrics that actually matter: beyond win rate',
     description:
-      'Expectancy, Sharpe ratio, profit factor, average R-multiple — the metrics serious traders track and why.',
+      'Trading metrics beyond win rate: expectancy, profit factor, R-multiple, Sharpe ratio, streaks and time-based results, with formulas and worked examples.',
     tags: ['analytics', 'metrics', 'advanced'],
     publishedAt: '2026-04-28',
     updatedAt: '2026-12-06',
@@ -293,7 +293,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'build-trading-plan',
     title: 'How to build a trading plan that works',
     description:
-      'Entry/exit criteria, risk rules, position sizing, daily limits, and a pre-market routine that keeps you disciplined.',
+      'How to build a trading plan: the seven parts, from entry and exit criteria and risk per trade to daily limits and reviews, and how to check you follow it.',
     tags: ['strategy', 'planning', 'discipline'],
     publishedAt: '2026-04-29',
     readingTime: 8,
@@ -323,7 +323,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'trading-psychology-managing-emotions',
     title: 'Trading psychology: managing emotions with data',
     description:
-      'How objective trading data counters the fear/greed cycle and helps you make rational decisions under pressure.',
+      'Trading psychology with a journal: spot tilt, score your emotional state from 1 to 5 on each trade, and compare results by score to decide when to stop.',
     tags: ['psychology', 'emotions', 'journaling'],
     publishedAt: '2026-04-30',
     updatedAt: '2026-12-06',
@@ -353,7 +353,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'why-trading-rules-matter',
     title: 'Why trading rules matter more than trading signals',
     description:
-      'Signals tell you what to trade. Rules tell you how to trade. Here is why the latter determines your success.',
+      'Why trading rules matter more than signals: how rules keep each trade the same, five example rules to adapt, and how to track compliance in a journal.',
     tags: ['strategy', 'rules', 'discipline'],
     publishedAt: '2026-05-01',
     readingTime: 6,
@@ -428,7 +428,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'prop-trading-challenges',
     title: 'Prop trading challenges: how to pass with better journaling',
     description:
-      'Prop firm challenge rules: drawdown limits, consistency requirements, and how journaling prevents failures.',
+      'Prop trading challenges: how daily and maximum drawdown limits work, how oversizing breaks them, and a daily journal checklist to stay inside them.',
     tags: ['prop-trading', 'challenges', 'discipline'],
     publishedAt: '2026-05-04',
     updatedAt: '2026-12-06',
@@ -458,7 +458,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'trading-analytics-find-edge',
     title: 'How to use trading analytics to find your edge',
     description:
-      'Equity curve analysis, hourly patterns, symbol performance, and session analysis to identify what works.',
+      'How to use trading analytics to find your edge: read your equity curve, then break results down by hour, weekday, symbol, session and strategy.',
     tags: ['analytics', 'advanced', 'edge'],
     publishedAt: '2026-05-05',
     readingTime: 9,
@@ -676,7 +676,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'The fields an options journal needs for Nifty and Bank Nifty trades: expiry, strike, structure, units, premium, charges, and the questions the data can answer.',
     tags: ['india', 'options', 'journaling'],
     publishedAt: '2026-11-11',
-    updatedAt: '2026-12-05',
+    updatedAt: '2026-12-06',
     readingTime: 5,
     summary:
       'An options journal should record underlying, expiry, strike, call or put, buy or sell, quantity in units, entry and exit premium, planned stop, structure, charges, setup and a mistake tag. With these you can compare expiry-day trades and option buyers versus sellers.',
@@ -732,8 +732,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'What an R multiple is, how to compute it with a worked EURUSD example, and how to use R to compare trades, find rule breaks and size positions.',
     tags: ['metrics', 'risk', 'beginner'],
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-14',
-    readingTime: 4,
+    updatedAt: '2026-12-06',
+    readingTime: 5,
     summary:
       "1R is the amount you lose if your stop is hit. A trade's R multiple is its result divided by that planned risk, so a trade that makes 1.7 times its risk is +1.7R in any market or currency. Losses bigger than 1R show broken stop rules.",
     faq: [
@@ -760,8 +760,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Expectancy = win rate × average win − loss rate × average loss. Worked examples in R, why 35% win rates can beat 50%, and the sample size you need.',
     tags: ['metrics', 'analytics'],
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-14',
-    readingTime: 4,
+    updatedAt: '2026-12-06',
+    readingTime: 5,
     summary:
       'Expectancy is the average result per trade: win rate times average win minus loss rate times average loss, ideally in R. A 40% win rate with 2R wins and 1R losses gives +0.2R per trade. Use at least 100 trades per setup before trusting it.',
     faq: [
@@ -783,8 +783,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Fixed-risk position sizing: decide the money to risk, then size from the stop distance. Worked examples for Indian shares and forex lots.',
     tags: ['risk', 'position-sizing', 'beginner'],
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-14',
-    readingTime: 4,
+    updatedAt: '2026-12-06',
+    readingTime: 5,
     summary:
       'Position size equals the money you will risk divided by the distance to your stop times the value per unit of price. With ₹5,00,000 and 1% risk, a ₹10 stop gives 500 shares; with $10,000 and 1% risk, a 20-pip stop gives 0.5 lots.',
     faq: [
@@ -806,7 +806,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Drawdown = (peak − current) ÷ peak. Worked example, the gain needed to recover from 10% to 50% drawdowns, and balance versus equity for prop-firm limits.',
     tags: ['risk', 'drawdown', 'metrics'],
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-14',
+    updatedAt: '2026-12-06',
     readingTime: 5,
     summary:
       'Drawdown is the fall from peak equity, as a percentage of the peak: from 1,10,000 to 99,000 is 10%. Recovering needs 1 ÷ (1 − drawdown) − 1, so 10% needs 11.1% and 50% needs 100%. Prop firms define their own limits, so use their rules.',
