@@ -239,7 +239,7 @@ export const BROKER_PAGES: BrokerPage[] = [
       {
         question: 'Dhan already has a Trader’s Diary. Why use a separate journal?',
         answer:
-          'The Trader’s Diary reports P&L and charges for trades placed with Dhan, for ranges of up to three months. TradeQut keeps trades from several brokers in one place and adds your own notes: the setup, the mistake, the rule a trade broke, and analytics by strategy, weekday and hour built on those notes.',
+          'The Trader’s Diary reports P&L and charges for trades placed with Dhan, for ranges of up to three months. TradeQut keeps trades from several brokers in one place and adds your own notes: the setup, the mistake, the rule a trade broke, and analytics by strategy and weekday built on those notes (the report has no trade times, so Dhan trades have no hour-of-day view).',
       },
       {
         question: 'Which Dhan file does TradeQut read?',

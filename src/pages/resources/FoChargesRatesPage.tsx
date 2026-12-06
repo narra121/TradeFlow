@@ -228,8 +228,8 @@ export function FoChargesRatesPage() {
 
       <h1 className="mb-2 text-[32px] font-semibold leading-tight text-foreground sm:text-[40px]">{H1}</h1>
       <p className="mb-6 text-base text-foreground-soft">
-        For traders in Indian equities and F&amp;O, this page gives STT on equity delivery, intraday, futures and options by the date it applied, and the
-        other statutory charges on an NSE futures or options trade, with the circular each rate comes from.
+        Look up STT on equity delivery, intraday, futures and options by the date each rate applied, and the other statutory charges on an NSE
+        futures or options trade, each rate with the circular it comes from.
       </p>
 
       <div className="max-w-[72ch]">

@@ -19,7 +19,7 @@ export default function MistakesNewTradersMake() {
         normally skip, because the loss feels like something that has to be repaired at once.
       </p>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        It feeds itself. The impulsive re-entry is a worse trade than a planned one, so it tends
+        The impulsive re-entry is a worse trade than a planned one, so it tends
         to lose more, and the larger loss strengthens the urge to trade again. A single bad trade
         can turn into a day that wipes out a week of gains.
       </p>
@@ -110,8 +110,7 @@ export default function MistakesNewTradersMake() {
         how you trade.
       </p>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        <strong className="text-foreground">How journaling fixes it:</strong> More logging will
-        not help here. What helps is a{' '}
+        <strong className="text-foreground">How journaling fixes it:</strong> Add a{' '}
         <Link to="/blog/how-to-review-trades" className="text-primary underline underline-offset-4 hover:text-primary/80">
           weekly review routine
         </Link>
@@ -130,10 +129,10 @@ export default function MistakesNewTradersMake() {
         A trading journal supplies that standard, and it is hard to argue with your own numbers.
         If your journal shows a 23% win rate on afternoon trades over a reasonable number of
         trades, you can stop trading in the afternoon, trade smaller there, or find out what is
-        different about those hours. Carrying on unchanged is the one option the numbers rule out.
+        different about those hours, but not carry on unchanged.
       </p>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        You do not need a better strategy to start on any of this. Start with the{' '}
+        Start with the{' '}
         <Link
           to="/blog/trading-journal-template"
           className="text-primary underline underline-offset-4 hover:text-primary/80"

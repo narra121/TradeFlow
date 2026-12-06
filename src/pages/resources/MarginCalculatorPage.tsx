@@ -85,7 +85,7 @@ export function MarginCalculatorPage() {
     <ContentPageShell title={TITLE} description={DESCRIPTION} path={PATH} jsonLd={calculatorSchema(NAME, DESCRIPTION, PATH, FAQ)} maxWidth="max-w-5xl">
       <Crumbs parent={{ path: '/resources', label: 'Resources' }} current={NAME} />
       <h1 className="mb-2 text-[32px] font-semibold leading-tight text-foreground sm:text-[40px]">Forex margin and leverage calculator</h1>
-      <p className="mb-6 text-base text-foreground-soft">This calculator works out the margin a forex or gold position ties up at your leverage, in your account currency.</p>
+      <p className="mb-6 text-base text-foreground-soft">Margin is the money a forex or gold position ties up at your leverage, and the figure here is in your account currency.</p>
 
       <div className="max-w-[72ch]">
         <ShortAnswer>

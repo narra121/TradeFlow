@@ -50,7 +50,7 @@ const FAQ = [
   {
     question: 'Does SEBI say a trading journal helps?',
     answer:
-      'No. None of the SEBI documents cited on this page analyses trading journals, courses or other tools, so they do not show whether keeping a journal changes results. A journal records your own trades; TradeQut estimates charges on each imported trade and shows your net P&L, so you can see your own numbers next to SEBI\'s.',
+      'No. None of the SEBI documents cited on this page analyses trading journals, courses or other tools, so they do not show whether keeping a journal changes results. A journal records your own trades; TradeQut records the charges on each imported trade (read from the Dhan report, estimated for the others) and shows your net P&L, so you can see your own numbers next to SEBI\'s.',
   },
   {
     question: 'Is this page from SEBI?',

@@ -86,7 +86,7 @@ export function RiskOfRuinCalculatorPage() {
     <ContentPageShell title={TITLE} description={DESCRIPTION} path={PATH} jsonLd={calculatorSchema(NAME, DESCRIPTION, PATH, FAQ)} maxWidth="max-w-5xl">
       <Crumbs parent={{ path: '/resources', label: 'Resources' }} current={NAME} />
       <h1 className="mb-2 text-[32px] font-semibold leading-tight text-foreground sm:text-[40px]">Risk of ruin calculator</h1>
-      <p className="mb-6 text-base text-foreground-soft">For a trader who risks a set percentage on each trade, this calculator estimates how likely a losing run is to take the account down to a chosen drawdown, such as a prop firm&apos;s maximum loss.</p>
+      <p className="mb-6 text-base text-foreground-soft">If you risk a set percentage on each trade, this estimates how likely a losing run is to take the account down to a drawdown you choose, such as a prop firm&apos;s maximum loss.</p>
 
       <div className="max-w-[72ch]">
         <ShortAnswer>

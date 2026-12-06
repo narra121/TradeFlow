@@ -93,7 +93,7 @@ export const COMPETITORS: Competitor[] = [
     ],
     strongerAt: [
       'Automatic broker import across a long broker list; TradeQut imports files today and automatic sync is planned.',
-      'Trade replay, a market-replay simulator with forex, an AI assistant and a mobile app, which TradeQut does not have.',
+      'Trade replay, a market-replay simulator with forex and a mobile app, which TradeQut does not have.',
       'A larger user base and a longer track record than TradeQut.',
     ],
     tradequtFits: [
@@ -147,7 +147,7 @@ export const COMPETITORS: Competitor[] = [
     tradequtFits: [
       'A smaller, simpler journal built around rules and review habits.',
       'A 14-day free trial with every Pro feature: unlimited accounts and manual trades, every asset class, forex and MT4/MT5 import included.',
-      'Estimated Indian charges on imported trades, and the cost of each broken rule.',
+      'Indian charges per trade (read from the Dhan report, estimated for the others), and the cost of each broken rule.',
       `Pro at ${inrMonth}/month or ${inrYear}/year.`,
     ],
     extraSources: [

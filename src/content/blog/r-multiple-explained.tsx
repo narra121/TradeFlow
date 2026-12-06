@@ -1,4 +1,4 @@
-import { A, Callout, Disclaimer, H2, P, Table, UL } from '../components/ArticleParts';
+import { A, Callout, Disclaimer, H2, H3, OL, P, Table, UL } from '../components/ArticleParts';
 
 export default function RMultipleExplained() {
   return (
@@ -36,6 +36,55 @@ export default function RMultipleExplained() {
       <P>
         Look at trade 4. A loss bigger than 1R means the stop plan was not followed, or price gapped through the stop. R
         shows that even when the money amount looks small.
+      </P>
+
+      <H2>Step by step: R for a small trade log</H2>
+      <P>Four hypothetical trades in different markets. For each, take the initial stop (the one set at entry), then:</P>
+      <OL>
+        <li>Risk per unit = entry − stop for a long, stop − entry for a short.</li>
+        <li>Result per unit = exit − entry for a long, entry − exit for a short.</li>
+        <li>R = result per unit ÷ risk per unit.</li>
+      </OL>
+      <Table
+        caption="Four hypothetical trades, R from prices"
+        head={['Trade', 'Entry', 'Stop', 'Exit', 'Risk per unit', 'Result per unit', 'R']}
+        rows={[
+          ['GBPUSD long', '1.2700', '1.2675', '1.2760', '0.0025', '+0.0060', '+2.4R'],
+          ['USDJPY short', '156.40', '156.80', '156.60', '0.40', '−0.20', '−0.5R'],
+          ['Indian stock long (₹)', '820', '800', '798', '20', '−22', '−1.1R'],
+          ['NIFTY futures short', '24,500', '24,580', '24,340', '80', '+160', '+2.0R'],
+        ]}
+      />
+      <P>
+        The four trades add up to +2.8R, an average of +0.7R per trade. On the USDJPY short, price rose against the
+        position from 156.40 to 156.60, so the result per unit is negative. The stock lost 1.1R because price gapped
+        through the ₹800 stop and the exit filled at ₹798.
+      </P>
+
+      <H3>Common mistakes</H3>
+      <UL>
+        <li>
+          Measuring risk from a stop you moved after entry. Had the stock&apos;s stop been widened to ₹790, dividing by the
+          new ₹30 gives −22 ÷ 30 = −0.73R and hides the broken rule.
+        </li>
+        <li>
+          Adding up the R of partial exits. If the GBPUSD exit at 1.2760 was really two equal halves, one at 1.2730 (+1.2R)
+          and one at 1.2790 (+3.6R), the trade is still +2.4R, the size-weighted average, not 1.2 + 3.6 = 4.8R.
+        </li>
+        <li>
+          Reading pips or points as R. The GBPUSD trade made 60 pips on a 25-pip stop, so it is +2.4R; the same 60 pips on
+          a 50-pip stop would be +1.2R.
+        </li>
+      </UL>
+
+      <H3>Check your own numbers</H3>
+      <P>
+        A trade that exits exactly at its initial stop is −1.0R on prices; anything below about −1.1R needs a reason, such
+        as a gap or a late exit. When 1R was the same money on every trade, the sum of the R values times 1R should come
+        close to the P&amp;L before fees. TradeQut&apos;s MetaTrader import brings in each closed trade with its prices, stop
+        and target, and TradeQut reports expectancy in R from your own trades. If you moved a stop during a trade, make sure
+        the journal holds the initial one. The <A to="/glossary/r-multiple">R-multiple glossary page</A> works through a
+        short trade with charges and has a calculator for single trades.
       </P>
 
       <H2>What to do with it</H2>

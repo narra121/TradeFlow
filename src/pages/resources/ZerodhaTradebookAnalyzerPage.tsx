@@ -540,9 +540,9 @@ export function ZerodhaTradebookAnalyzerPage() {
 
         <H2 id="privacy">Privacy: the file stays in your browser</H2>
         <P>
-          Choosing or dropping a file hands it to the script on this page, which reads it in memory and builds the tables. No request carrying the file or
-          anything read from it is made, nothing is written to browser storage, and reloading the tab discards it. You can check this yourself: load the
-          page, switch the network off and analyze the file. It works the same.
+          Choosing or dropping a file hands it to the script on this page, which reads it in memory and builds the tables. The page sends no request that
+          carries the file or anything read from it, writes nothing to browser storage, and discards the file when you reload the tab. You can check this
+          yourself: load the page, switch the network off and analyze the file, and the results come out the same.
         </P>
 
         <H2 id="limits">Limits</H2>
@@ -554,7 +554,7 @@ export function ZerodhaTradebookAnalyzerPage() {
             amount you type, not your actual plan.
           </li>
           <li>Times are read as Indian Standard Time, and a round trip belongs to the day it closed.</li>
-          <li>The page analyzes and forgets. It keeps no history, tags or notes; that is what a journal is for.</li>
+          <li>The page keeps no history, tags or notes: close the tab and the results are gone. A journal keeps them.</li>
         </UL>
         <P>
           TradeQut reads the same file, CSV or XLSX, estimates charges on equity trades as well and keeps the result: see the{' '}

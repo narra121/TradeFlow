@@ -82,7 +82,7 @@ export default function FoTradingJournalPage() {
         individual F&amp;O traders lose money after costs are in <A to="/sebi-fo-study">the SEBI F&amp;O study, with sources</A>.
       </P>
       <Callout title="Estimates, not your contract note">
-        The figures come from published rates. Your contract note is the authoritative record of what you were charged.
+        Except for Dhan files, whose charges are read from the report, the figures come from published rates. Your contract note is the authoritative record of what you were charged.
       </Callout>
 
       <H2>Questions the journal answers</H2>

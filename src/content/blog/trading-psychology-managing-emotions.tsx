@@ -30,9 +30,9 @@ export default function TradingPsychologyManagingEmotions() {
         compares trades taken straight after a loss with the rest and describes a cooling-off rule for them.
       </p>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        Tilt compounds losses. One bad trade becomes three, then five. Position sizes increase.{' '}
+        On tilt, one bad trade becomes three, then five, and position sizes grow.{' '}
         <Link to="/glossary#stop-loss" className="text-primary underline underline-offset-4 hover:text-primary/80">Stop losses</Link> get ignored
-        or removed. By the time you calm down, the account can be badly damaged. Learn your own early signs, such
+        or removed, and by the time you calm down the account can be badly damaged. Learn your own early signs, such
         as a raised heart rate, anger at the market, or the urge to re-enter immediately after a loss, so that you
         can act before the second trade.
       </p>

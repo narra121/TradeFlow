@@ -154,8 +154,8 @@ export function PropFirmDrawdownCalculatorPage() {
       <Crumbs parent={{ path: '/resources', label: 'Resources' }} current={NAME} />
       <h1 className="mb-2 text-[32px] font-semibold leading-tight text-foreground sm:text-[40px]">Prop firm drawdown calculator</h1>
       <p className="mb-6 text-base text-foreground-soft">
-        On a prop firm challenge or funded account, this calculator shows how much you can still lose today before a daily loss or maximum loss limit,
-        static or trailing, and what lot size that leaves at your stop.
+        Two figures come out for a prop firm challenge or funded account: how much you can still lose today before a daily loss or maximum loss limit,
+        static or trailing, and the lot size that room allows at your stop.
       </p>
 
       <div className="max-w-[72ch]">

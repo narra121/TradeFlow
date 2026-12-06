@@ -363,7 +363,7 @@ export function FoTurnoverCalculatorPage() {
       <Crumbs parent={{ path: '/resources', label: 'Resources' }} current={NAME} />
 
       <h1 className="mb-2 text-[32px] font-semibold leading-tight text-foreground sm:text-[40px]">F&amp;O turnover calculator for tax audit (ICAI method)</h1>
-      <p className="mb-6 text-base text-foreground-soft">For F&amp;O traders in India, this calculator adds up futures and options turnover the way the ICAI Guidance Note describes it.</p>
+      <p className="mb-6 text-base text-foreground-soft">Add up your futures and options turnover the way the ICAI Guidance Note describes it, for F&amp;O traders in India.</p>
 
       <div className="max-w-[72ch]">
         <ShortAnswer>

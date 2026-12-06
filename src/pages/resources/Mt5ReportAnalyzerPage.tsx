@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ContentPageShell } from '@/components/content/ContentPageShell';
 import { CalcLayout, LiveResult } from '@/components/content/calculator';
 import { A, Crumbs, Disclaimer, Faq, H2, H3, OL, P, ScenarioNote, ShortAnswer, SignupCta, Sources, Table, UL } from '@/content/components/ArticleParts';
+import { RBI_SOURCES, RbiAlertNote } from '@/content/components/RbiAlertNote';
 import { getMetaTraderPage, type MetaTraderPage } from '@/content/forex-platforms';
 import { TRIAL_DAYS, type FaqItem } from '@/content/product-facts';
 import { calculatorSchema } from '@/config/seo';
@@ -334,9 +335,9 @@ export function Mt5ReportAnalyzerPage() {
 
         <H2>Your file stays in your browser</H2>
         <P>
-          The report is opened and read by code running in this browser tab. It is not uploaded to TradeQut or to anyone else, nothing from it is stored, and
-          reloading or closing the page discards the results. The account name and number in the report are not shown. You can check this in your
-          browser&apos;s developer tools: no request in the Network tab carries the file or anything read from it.
+          Code running in this browser tab opens and reads the report. The file is not uploaded to TradeQut or to anyone else, nothing from it is stored,
+          and reloading or closing the page clears the results. The page does not show the account name or number from the report. To check this, open
+          your browser&apos;s developer tools before you choose the file and watch the Network tab: no request carries the file or anything read from it.
         </P>
 
         <H2>Limits</H2>
@@ -353,11 +354,13 @@ export function Mt5ReportAnalyzerPage() {
         </UL>
         <P>
           Sites such as <A to="/alternatives/myfxbook">Myfxbook</A> connect to the account with an investor password and keep the statistics up to date. This
-          page needs no password and no connection, and reads one saved report at a time.
+          page needs no password and no connection, and reads one saved report at a time. To keep a record across reports, import them into
+          TradeQut&apos;s <A to="/forex-trading-journal">forex trading journal</A> and add the setup, tags and notes to each trade.
         </P>
+        <RbiAlertNote listed={['MetaTrader']} />
 
         <Faq items={FAQ} />
-        <Sources items={[...mt5.sources, ...mt4.sources]} />
+        <Sources items={[...mt5.sources, ...mt4.sources, ...RBI_SOURCES]} />
         <Disclaimer>
           TradeQut is not affiliated with MetaQuotes or any broker. Menu names change between MetaTrader builds and brokers; the platform&apos;s own help is the
           reference. Past results in a report say nothing about future results. TradeQut is a journaling and analytics tool, not an investment adviser, and

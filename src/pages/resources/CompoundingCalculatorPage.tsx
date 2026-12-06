@@ -77,7 +77,7 @@ export function CompoundingCalculatorPage() {
     <ContentPageShell title={TITLE} description={DESCRIPTION} path={PATH} jsonLd={calculatorSchema(NAME, DESCRIPTION, PATH, FAQ)} maxWidth="max-w-5xl">
       <Crumbs parent={{ path: '/resources', label: 'Resources' }} current={NAME} />
       <h1 className="mb-2 text-[32px] font-semibold leading-tight text-foreground sm:text-[40px]">Forex compounding calculator</h1>
-      <p className="mb-6 text-base text-foreground-soft">This calculator shows a trader what a steady return per day, week or month would grow a balance to, and what that rate means over a year.</p>
+      <p className="mb-6 text-base text-foreground-soft">The final balance is what a steady return per day, week or month would grow a trading account to, shown with the yearly rate that return implies.</p>
 
       <div className="max-w-[72ch]">
         <ShortAnswer>

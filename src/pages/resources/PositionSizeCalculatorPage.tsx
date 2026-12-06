@@ -327,7 +327,7 @@ export function PositionSizeCalculatorPage() {
       <Crumbs parent={{ path: '/resources', label: 'Resources' }} current={NAME} />
 
       <h1 className="mb-2 text-[32px] font-semibold leading-tight text-foreground sm:text-[40px]">Position size calculator for forex, stocks and F&amp;O</h1>
-      <p className="mb-6 text-base text-foreground-soft">For forex, gold, stock and F&amp;O traders, this calculator turns the money you are prepared to lose at your stop into lots, shares or contracts.</p>
+      <p className="mb-6 text-base text-foreground-soft">You get the lots, shares or contracts to trade in forex, gold, stocks or F&amp;O so that the loss at your stop is no more than the money you are prepared to lose.</p>
 
       <div className="max-w-[72ch]">
         <ShortAnswer>

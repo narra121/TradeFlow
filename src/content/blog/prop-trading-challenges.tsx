@@ -107,8 +107,8 @@ export default function PropTradingChallenges() {
       <h2 className="text-2xl font-semibold text-foreground mt-8 mb-4">Passing and beyond</h2>
       <p className="text-muted-foreground leading-relaxed mb-4">
         A funded account usually carries drawdown rules like those of the evaluation, and breaking them means
-        losing the account. So the routine does not change after you pass: keep journaling, keep to your rules,
-        and keep reviewing your data.
+        losing the account. So the routine does not change after you pass: you still keep to your own rules and
+        review every trade in your journal.
       </p>
       <p className="text-muted-foreground leading-relaxed mb-4">
         TradeQut has{' '}

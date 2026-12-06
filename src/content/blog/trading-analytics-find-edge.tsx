@@ -109,7 +109,7 @@ export default function TradingAnalyticsFindEdge() {
         Suppose your data shows that your best performance comes from trading two specific symbols during the morning
         session using a breakout strategy with strict{' '}
         <Link to="/blog/why-trading-rules-matter" className="text-primary underline underline-offset-4 hover:text-primary/80">rule compliance</Link>.
-        That is your edge for now. Trim your watchlist and stop trading in the afternoon. Try new strategies on
+        Trim your watchlist to those symbols and stop trading in the afternoon. Try new strategies on
         small size or on paper, and keep them out of your main account until they have a sample of their own. Keep
         checking the breakdowns, because an edge can fade when market conditions change.
       </p>

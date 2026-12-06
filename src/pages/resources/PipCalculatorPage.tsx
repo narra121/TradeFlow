@@ -62,7 +62,7 @@ export function PipCalculatorPage() {
 
       <h1 className="mb-2 text-[32px] font-semibold leading-tight text-foreground sm:text-[40px]">Pip value calculator</h1>
       <p className="mb-8 text-base text-foreground-soft">
-        This calculator gives forex and gold traders the value of one pip for a pair and lot size, in the account currency.
+        Find what one pip is worth on a forex or gold pair at your lot size, in your account currency.
       </p>
 
       <CalcLayout

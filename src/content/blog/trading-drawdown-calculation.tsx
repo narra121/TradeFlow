@@ -1,4 +1,4 @@
-import { A, Callout, Disclaimer, H2, P, Table, UL } from '../components/ArticleParts';
+import { A, Callout, Disclaimer, H2, H3, OL, P, Table, UL } from '../components/ArticleParts';
 
 export default function TradingDrawdownCalculation() {
   return (
@@ -29,6 +29,65 @@ export default function TradingDrawdownCalculation() {
           ['50%', '100%'],
         ]}
       />
+
+      <H2>Step by step: maximum drawdown from a trade list</H2>
+      <P>
+        Hypothetical: an account starts at $10,000, has no deposits or withdrawals and closes eight trades. Go down the
+        trades in order:
+      </P>
+      <OL>
+        <li>Add each result to the previous equity.</li>
+        <li>Keep the peak: the highest equity so far, including the current row.</li>
+        <li>Drawdown = peak − equity; divide it by the peak for the percentage.</li>
+        <li>The largest percentage in the column is the maximum drawdown.</li>
+      </OL>
+      <Table
+        caption="Eight hypothetical closed trades from $10,000"
+        head={['Trade', 'Result', 'Equity', 'Peak so far', 'Drawdown']}
+        rows={[
+          ['1', '+$400', '$10,400', '$10,400', '0'],
+          ['2', '−$250', '$10,150', '$10,400', '$250 (2.4%)'],
+          ['3', '+$600', '$10,750', '$10,750', '0'],
+          ['4', '−$300', '$10,450', '$10,750', '$300 (2.8%)'],
+          ['5', '−$500', '$9,950', '$10,750', '$800 (7.4%)'],
+          ['6', '−$350', '$9,600', '$10,750', '$1,150 (10.7%)'],
+          ['7', '+$700', '$10,300', '$10,750', '$450 (4.2%)'],
+          ['8', '+$800', '$11,100', '$11,100', '0'],
+        ]}
+      />
+      <P>
+        Maximum drawdown is 1,150 ÷ 10,750 = 10.7%, from the peak after trade 3 to the low after trade 6, and it ended
+        only when trade 8 set a new peak. Climbing back from $9,600 to $10,750 took a gain of 1,150 ÷ 9,600 = 12.0%, which
+        matches 1 ÷ (1 − 0.107) − 1 from the recovery formula above.
+      </P>
+
+      <H3>Common mistakes</H3>
+      <UL>
+        <li>
+          Quoting a percentage without its base. Divided by the $10,000 starting balance, the same fall is 1,150 ÷ 10,000 =
+          11.5%. Some tools and some prop-firm rules use the starting balance, so say which base a figure uses before you
+          compare it with another; the <A to="/glossary/maximum-drawdown">maximum drawdown page</A> works one series both
+          ways.
+        </li>
+        <li>
+          Counting a withdrawal as a loss. Take $1,000 out after trade 8 and equity drops to $10,100, which reads as a 9.0%
+          drawdown although no trade lost money. Remove deposits and withdrawals from the series first.
+        </li>
+        <li>
+          Adding up the losing trades. Here 300 + 500 + 350 = 1,150 matches only because no win came between those losses;
+          when a smaller win sits inside a losing run, the sum overstates the fall.
+        </li>
+      </UL>
+
+      <H3>Check your own numbers</H3>
+      <P>
+        The peak column never falls, the drawdown is zero on every new peak and never negative, and the last equity equals
+        the start plus the sum of the results ($10,000 + $1,100 = $11,100 here). If the last line does not match the
+        account statement, a trade or a charge is missing. A journal gives you that results column without retyping:
+        TradeQut imports MetaTrader and broker trade files and computes net P&amp;L after charges. A past maximum drawdown
+        is the worst that has happened so far; the <A to="/resources/equity-curve-simulator">equity curve simulator</A>{' '}
+        shows how deep drawdowns get across many simulated runs of a win rate and payoff.
+      </P>
 
       <H2>Balance or equity, and why firms differ</H2>
       <UL>

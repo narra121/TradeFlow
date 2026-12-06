@@ -37,9 +37,8 @@ export default function WinRateVsProfitFactor() {
         Below 1.0 you are losing money overall. At 1.5 you earn $1.50 for every $1.00 you lose, and at
         2.0 your gross profit is twice your gross loss. Profit factor moves with both how often you win
         and how large the wins and losses are, so it says more than win rate about whether a strategy
-        makes money. It has one weakness. With only a few losing trades the gross loss is small, and a
-        single large win or loss can move the ratio a long way, so check how many trades are behind
-        the number.
+        makes money. With only a few losing trades, though, the gross loss is small, and a single large
+        win or loss can move the ratio a long way, so check how many trades are behind the number.
       </p>
 
       <h2 className="text-2xl font-semibold text-foreground mt-8 mb-4">When high win rate loses money</h2>
@@ -65,7 +64,7 @@ export default function WinRateVsProfitFactor() {
 
       <h2 className="text-2xl font-semibold text-foreground mt-8 mb-4">When low win rate makes money</h2>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        Now the opposite case. A second hypothetical trader has only a 35% win rate, which many beginners
+        A second hypothetical trader has only a 35% win rate, which many beginners
         would take as a reason to drop the strategy. The money says otherwise:
       </p>
       <ul className="list-disc pl-6 space-y-2 text-muted-foreground mb-6">
@@ -80,8 +79,8 @@ export default function WinRateVsProfitFactor() {
         the winner run to several times that amount. The profit factor of 2.69 means $2.69 made for
         every $1.00 lost. The strategy is harder to live with, because losing trades come more often,
         but on these numbers it makes money and the high-win-rate strategy above does not. With wins
-        averaging five times the size of losses, it would stay profitable at any win rate between 30%
-        and 45%.
+        averaging five times the size of losses, it would stay profitable at any win rate above about
+        17%, because the break-even win rate at that payoff is 1 ÷ 6.
       </p>
 
       <h2 className="text-2xl font-semibold text-foreground mt-8 mb-4">Which should you optimize?</h2>
@@ -95,7 +94,7 @@ export default function WinRateVsProfitFactor() {
         record usually pairs a high win rate with a modest profit factor, because it is built from many
         small wins and the occasional larger loss. A swing or trend-following record pairs a lower win
         rate with a higher profit factor, because a few large wins pay for many small losses. Neither
-        style is better than the other. What matters is that your profit factor stays above 1.0 after
+        style is better than the other. Either works if your profit factor stays above 1.0 after
         commissions, slippage, and fees.
       </p>
       <p className="text-muted-foreground leading-relaxed mb-4">
