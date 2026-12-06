@@ -705,7 +705,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ['forex', 'mt5', 'prop-trading', 'import'],
     publishedAt: '2026-11-11',
     updatedAt: '2026-12-06',
-    readingTime: 5,
+    readingTime: 7,
     summary:
       "In MetaTrader 5 open the Toolbox History tab, choose a period, right-click and pick Report. Report times are in broker server time, and commission and swap are separate columns. Journal pair, stop, risk in money, session and your firm's loss limits.",
     faq: [
