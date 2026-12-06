@@ -86,7 +86,7 @@ export function RiskOfRuinCalculatorPage() {
     <ContentPageShell title={TITLE} description={DESCRIPTION} path={PATH} jsonLd={calculatorSchema(NAME, DESCRIPTION, PATH, FAQ)} maxWidth="max-w-5xl">
       <Crumbs parent={{ path: '/resources', label: 'Resources' }} current={NAME} />
       <h1 className="mb-2 text-[32px] font-semibold leading-tight text-foreground sm:text-[40px]">Risk of ruin calculator</h1>
-      <p className="mb-6 text-base text-foreground-soft">How likely a losing run is to take the account down to a drawdown you choose, such as a prop firm&apos;s maximum loss.</p>
+      <p className="mb-6 text-base text-foreground-soft">For a trader who risks a set percentage on each trade, this calculator estimates how likely a losing run is to take the account down to a chosen drawdown, such as a prop firm&apos;s maximum loss.</p>
 
       <div className="max-w-[72ch]">
         <ShortAnswer>
@@ -207,7 +207,7 @@ export function RiskOfRuinCalculatorPage() {
 
         <H2>For prop-firm challenges</H2>
         <P>
-          Set the ruin level to the firm&apos;s maximum loss (10% on FTMO&apos;s challenges, for example) and the risk to what you actually lose at the stop, including spread and
+          Set the ruin level to the maximum loss on the firm&apos;s own rules page and the risk to what you actually lose at the stop, including spread and
           commission. With a daily loss limit the account can also end on a single bad day, which this model does not capture; the{' '}
           <A to="/resources/prop-firm-drawdown-calculator">prop firm drawdown calculator</A> checks today&apos;s room against both limits.
         </P>
