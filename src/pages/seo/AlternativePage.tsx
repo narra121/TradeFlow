@@ -80,6 +80,12 @@ export function AlternativePage({ id }: { id: Competitor['id'] }) {
         <A to="/forex-trading-journal">forex trading journal</A>, the <A to="/prop-firm-trading-journal">prop firm journal</A> and the free{' '}
         <A to="/resources/forex-market-hours">forex market hours</A> clock. Check {c.name}&apos;s own pages for its MetaTrader support.
       </P>
+      {id === 'myfxbook' && (
+        <P>
+          For statistics without connecting an account, the free <A to="/resources/mt5-report-analyzer">MT4 and MT5 trade history analyzer</A> works out
+          win rate, profit factor, expectancy and drawdown from a saved report in your browser, with nothing uploaded.
+        </P>
+      )}
 
       <H2>If you trade Indian markets</H2>
       <P>

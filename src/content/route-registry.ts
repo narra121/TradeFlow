@@ -39,8 +39,8 @@ export const CANONICAL_HOST = 'tradequt.com';
 export const REDIRECT_HOSTS = ['www.tradequt.com'] as const;
 
 const STATIC_ROUTES: PublicRoute[] = [
-  { path: '/', kind: 'home', label: 'Home', lastmod: '2026-11-15', inSitemap: true },
-  { path: '/guide', kind: 'static', label: 'User guide', lastmod: '2026-11-15', inSitemap: true },
+  { path: '/', kind: 'home', label: 'Home', lastmod: '2026-12-05', inSitemap: true },
+  { path: '/guide', kind: 'static', label: 'User guide', lastmod: '2026-12-05', inSitemap: true },
   { path: '/about', kind: 'static', label: 'About', lastmod: '2026-11-15', inSitemap: true },
   { path: '/contact', kind: 'static', label: 'Contact', lastmod: '2026-11-11', inSitemap: true },
   { path: '/privacy', kind: 'legal', label: 'Privacy policy', lastmod: '2026-11-25', inSitemap: true },
@@ -57,10 +57,12 @@ const STATIC_ROUTES: PublicRoute[] = [
   { path: '/resources/forex-market-hours', kind: 'resource', label: 'Forex market hours and sessions clock', lastmod: '2026-11-21', inSitemap: true },
   { path: '/resources/prop-firm-drawdown-calculator', kind: 'resource', label: 'Prop firm drawdown calculator', lastmod: '2026-11-15', inSitemap: true },
   { path: '/resources/margin-calculator', kind: 'resource', label: 'Forex margin and leverage calculator', lastmod: '2026-11-15', inSitemap: true },
+  { path: '/resources/mt5-report-analyzer', kind: 'resource', label: 'MT4 and MT5 trade history analyzer', lastmod: '2026-12-05', inSitemap: true, description: 'Win rate, profit factor, expectancy, drawdown and results by symbol, weekday and hour from a MetaTrader 4 or 5 history report, worked out in the browser' },
   { path: '/resources/risk-of-ruin-calculator', kind: 'resource', label: 'Risk of ruin calculator', lastmod: '2026-11-15', inSitemap: true },
   { path: '/resources/compounding-calculator', kind: 'resource', label: 'Forex compounding calculator', lastmod: '2026-11-15', inSitemap: true },
   { path: '/resources/expectancy-calculator', kind: 'resource', label: 'Expectancy and break-even win rate calculator', lastmod: '2026-11-15', inSitemap: true },
   { path: '/resources/fo-turnover-calculator', kind: 'resource', label: 'F&O turnover calculator for tax audit', lastmod: '2026-11-21', inSitemap: true },
+  { path: '/resources/zerodha-tradebook-analyzer', kind: 'resource', label: 'Zerodha tradebook analyzer', lastmod: '2026-12-05', inSitemap: true, description: 'Realised P&L per trade, win rate, profit factor and drawdown from a Zerodha Console tradebook CSV, worked out in the browser with nothing uploaded' },
   { path: '/resources/fo-charges-rates', kind: 'resource', label: 'STT rates 2026: F&O, intraday and delivery', lastmod: '2026-11-21', inSitemap: true },
   { path: '/resources/equity-curve-simulator', kind: 'resource', label: 'Equity curve simulator', lastmod: '2026-11-21', inSitemap: true },
   { path: '/resources/forex-market-hours/new-york-session', kind: 'resource', label: 'New York forex session time', lastmod: '2026-11-21', inSitemap: true, description: 'Open and close of the New York session in 16 time zones, winter and summer, with the year\'s US and UK clock changes' },

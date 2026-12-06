@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { ContentPageShell } from '@/components/content/ContentPageShell';
 import { PricingTable } from '@/components/public/PricingTable';
 import { AnalyticsContents } from '@/components/public/AnalyticsContents';
-import { A, Faq, H2, P, ShortAnswer } from '@/content/components/ArticleParts';
+import { A, Faq, H2, P, ShortAnswer, SignupCta } from '@/content/components/ArticleParts';
 import { COMPETITORS } from '@/content/alternatives';
 import { PRODUCT_FAQ, TRIAL_DAYS, TRIAL_END_FAQ, proPrice, type FaqItem } from '@/content/product-facts';
 import { getSeoPage } from '@/content/seo-pages';
@@ -51,6 +51,7 @@ export default function PricingPage() {
         <PricingTable />
       </div>
       <P>
+        The trial needs no card, so nothing is charged when it ends.
         After the trial, or when Pro ends, your journal is read-only: you can view and export every trade, but adding,
         editing and deleting need Pro. Nothing is deleted, and upgrading makes everything work again at once.
       </P>
@@ -87,6 +88,7 @@ export default function PricingPage() {
         Full terms: <Link to="/refund" className="text-primary underline underline-offset-4">Refund &amp; Cancellation Policy</Link> and{' '}
         <Link to="/terms" className="text-primary underline underline-offset-4">Terms of Service</Link>.
       </p>
+      <SignupCta />
     </ContentPageShell>
   );
 }

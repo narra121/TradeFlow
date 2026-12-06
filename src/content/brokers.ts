@@ -22,6 +22,8 @@ export interface BrokerPage {
   columns: string[];
   /** What the broker's own tools already show, read from the broker's page in `ownToolsSource`. Absent = nothing verified. */
   ownTools?: string;
+  /** A free page on this site that reads the same file without an account. Absent = none. */
+  freeTool?: { path: string; label: string };
   extraSections?: { heading: string; paragraphs: string[] }[];
   /** The broker's file lists the charges on each row, so the importer reads them (parsers/dhan.ts). Absent = charges are estimated from the rate table. */
   chargesFromReport?: true;
@@ -61,6 +63,7 @@ export const BROKER_PAGES: BrokerPage[] = [
       'Each segment is a separate download, so F&O and equity are two files.',
     ],
     columns: ['symbol', 'isin', 'trade_date', 'exchange', 'segment', 'series', 'trade_type', 'quantity', 'price', 'trade_id', 'order_id', 'order_execution_time'],
+    freeTool: { path: '/resources/zerodha-tradebook-analyzer', label: 'Zerodha tradebook analyzer' },
     ownTools:
       'Console already gives you the tradebook, a P&L report and tags. Zerodha introduced tags in 2021 as a way to keep an investment journal on holdings and follow investing goals. Console does not record why you took a trade or which rule it broke, and it does not split your results by setup and time of day. A separate journal adds those.',
     extraSections: [

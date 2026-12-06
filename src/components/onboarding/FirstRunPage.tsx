@@ -6,6 +6,7 @@ import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { currencyOptions } from '@/components/account/currencies';
+import { DEFAULT_ACCOUNT_NAME } from '@/components/account/defaultAccount';
 import { usePageChrome } from '@/components/shell/chrome';
 import { fallbackName } from '@/components/auth/passwordRules';
 import { useGettingStarted } from '@/components/onboarding/useGettingStarted';
@@ -26,8 +27,6 @@ interface FirstRunPageProps {
 const ACCEPT = '.csv,.xlsx,.xls,.html,.htm,.png,.jpg,.jpeg,.webp';
 
 const sourceNames = IMPORT_SOURCES.filter((s) => s.id !== 'generic_csv').map((s) => s.name);
-
-const DEFAULT_ACCOUNT_NAME = 'My trading account';
 
 function StepHeading({ n, title, done, hint }: { n: number; title: string; done: boolean; hint?: string }) {
   return (

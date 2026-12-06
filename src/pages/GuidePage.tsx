@@ -4,7 +4,7 @@ import { SEO } from '@/components/SEO';
 import { PublicLayout } from '@/components/public/PublicLayout';
 import { GUIDE_ALIASES } from '@/content/guideAnchors';
 import { GUIDE_ARTICLE_SCHEMA } from '@/config/seo';
-import { VIDEO_LINKS } from '@/content/product-facts';
+import { TRIAL_DAYS, VIDEO_LINKS } from '@/content/product-facts';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { X } from 'lucide-react';
@@ -174,7 +174,7 @@ function Content() {
       <SectionWrapper id="getting-started" title="Getting started" summary="Create an account, add a trading account, then log or import trades.">
         <Steps
           items={[
-            'Sign up with your email or Google. A new account starts with a 14-day free trial of every Pro feature and no card; after it the journal is read-only unless you upgrade.',
+            `Sign up with your email or Google. A new account starts with a ${TRIAL_DAYS}-day free trial of every Pro feature and no card; after it the journal is read-only unless you upgrade.`,
             'Open Accounts and choose Add account: give it a name, the broker, the type and its currency. Keep one account per real account.',
             'Add your first trade with Add trade, or bring many in at once with Import.',
             'Use the account and period pickers under the page title to choose what every page shows.',
@@ -247,6 +247,17 @@ function Content() {
             'Automatic broker sync is planned for Pro and is not available yet.',
           ]}
         />
+        <Note>
+          The export steps for each source are on its own page, for example{' '}
+          <Link to="/mt5-trading-journal" className="text-primary underline underline-offset-4 hover:text-primary/80">
+            MetaTrader 5
+          </Link>{' '}
+          and{' '}
+          <Link to="/zerodha-trading-journal" className="text-primary underline underline-offset-4 hover:text-primary/80">
+            Zerodha
+          </Link>
+          .
+        </Note>
       </SectionWrapper>
 
       <SectionWrapper id="trade-log" title="Trades and calendar" summary="Every trade in one table, and the same trades by day.">
@@ -290,7 +301,7 @@ function Content() {
             'What is working, what is not names an edge or a leak only with at least 30 trades in the group, 30 outside it and a steady difference. Until then it lists patterns to watch with their trade counts.',
             'Edge groups results by symbol, strategy, session, weekday, hour, tag and more. Timing shows weekday and hour, trade number in the day and holding time. Risk shows losses past the stop, risk per trade, drawdown and R distribution.',
             'Behaviour checks every trade against a fixed list of habits, such as a new trade within 15 minutes of a loss, and shows what each mistake and broken rule cost. What if I had followed a rule? replays the period without the trades a rule would have blocked; it removes trades that happened and predicts nothing.',
-            'Tax (Pro) covers one Indian financial year for accounts in rupees: charges split into STT, exchange charges, SEBI fee and stamp duty, and P&L by tax category to take to your CA. It is not tax advice.',
+            'Tax (in the trial and in Pro) covers one Indian financial year for accounts in rupees: charges split into STT, exchange charges, SEBI fee and stamp duty, and P&L by tax category to take to your CA. It is not tax advice.',
           ]}
         />
         <GuideScreenshot src="/guide/analytics-charts.png" alt="Equity and drawdown chart with the segments table" caption="Equity and drawdown, then the best and worst segments." />
@@ -410,7 +421,13 @@ export function GuidePage() {
 
                 <div className="signed-out-only border-t border-border py-12">
                   <h2 className="mb-3 text-2xl font-semibold text-foreground">Ready to start?</h2>
-                  <p className="mb-6 text-muted-foreground">Start with the 14-day free trial. No card required.</p>
+                  <p className="mb-6 text-muted-foreground">
+                    The {TRIAL_DAYS}-day free trial has every Pro feature and needs no card. What Pro costs after it is on the{' '}
+                    <Link to="/pricing" className="text-primary underline underline-offset-4 hover:text-primary/80">
+                      pricing page
+                    </Link>
+                    .
+                  </p>
                   <Button asChild size="lg">
                     <Link to="/signup">Start free</Link>
                   </Button>

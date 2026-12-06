@@ -32,7 +32,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ['beginner', 'journaling', 'discipline'],
     publishedAt: '2026-04-20',
     readingTime: 8,
-    updatedAt: '2026-11-12',
+    updatedAt: '2026-12-05',
     summary:
       'A trading journal records every trade with its numbers and the reasoning behind it, so you can measure what works. Record entry, exit, size, stop, fees, strategy, mistakes and a one-line lesson, and review the record every week.',
     faq: [
@@ -57,7 +57,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ['beginner', 'journaling', 'template'],
     publishedAt: '2026-04-21',
     readingTime: 6,
-    updatedAt: '2026-11-12',
+    updatedAt: '2026-12-06',
     summary:
       'A good trading journal template has required fields for the numbers (symbol, direction, prices, size, stop, fees, times) and a few context fields (strategy, session, market condition), plus a mistake field and a lesson field on every entry.',
     faq: [
@@ -81,6 +81,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Revenge trading, overtrading, no plan, ignoring risk, and never reviewing. Here is how journaling solves each one.',
     tags: ['beginner', 'psychology', 'mistakes'],
     publishedAt: '2026-04-22',
+    updatedAt: '2026-12-05',
     readingTime: 7,
     summary:
       'Five mistakes cost new traders most: revenge trading, overtrading, trading without a plan, ignoring risk per trade and never reviewing. A journal makes each one visible because it shows when the mistake happened and what it cost.',
@@ -106,7 +107,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ['beginner', 'review', 'routine'],
     publishedAt: '2026-04-23',
     readingTime: 6,
-    updatedAt: '2026-11-12',
+    updatedAt: '2026-12-05',
     summary:
       'A weekly review takes 20 to 30 minutes: check the week\'s net P&L, win rate and broken rules, study the best and the worst trade, look for one repeating pattern, and choose one change for next week.',
     faq: [
@@ -155,6 +156,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'A deep dive into two critical trading metrics with math, examples, and scenarios showing why profit factor often matters more.',
     tags: ['analytics', 'metrics', 'intermediate'],
     publishedAt: '2026-04-25',
+    updatedAt: '2026-12-06',
     readingTime: 8,
     summary:
       'Win rate is the share of trades that make money; profit factor is gross profit divided by gross loss. A high win rate can still lose money if losses are larger than wins, so profit factor (above 1.0 after fees) says more about profitability.',
@@ -224,6 +226,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Understand drawdown types, the math of recovery, and practical strategies to protect your trading account.',
     tags: ['analytics', 'risk-management', 'drawdown'],
     publishedAt: '2026-04-27',
+    updatedAt: '2026-12-06',
     readingTime: 7,
     summary:
       'Drawdown is the fall from an equity peak to a later low. Recovery is not symmetrical: a 20% drawdown needs a 25% gain and a 50% drawdown needs 100%. Fixed risk per trade, loss limits and reviewing what caused each drawdown keep it small.',
@@ -248,6 +251,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Expectancy, Sharpe ratio, profit factor, average R-multiple — the metrics serious traders track and why.',
     tags: ['analytics', 'metrics', 'advanced'],
     publishedAt: '2026-04-28',
+    updatedAt: '2026-12-06',
     readingTime: 9,
     summary:
       'Win rate alone says little. Expectancy, profit factor, average R, maximum drawdown, the longest losing streak and results by time of day together show whether a strategy makes money and how hard it is to trade.',
@@ -273,7 +277,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ['strategy', 'planning', 'discipline'],
     publishedAt: '2026-04-29',
     readingTime: 8,
-    updatedAt: '2026-11-12',
+    updatedAt: '2026-12-05',
     summary:
       'A trading plan writes down what you trade, when, how you enter and exit, how much you risk per trade, your daily loss limit and how you review. Tracking where reality differs from the plan is what makes it useful.',
     faq: [
@@ -297,6 +301,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'How objective trading data counters the fear/greed cycle and helps you make rational decisions under pressure.',
     tags: ['psychology', 'emotions', 'journaling'],
     publishedAt: '2026-04-30',
+    updatedAt: '2026-12-06',
     readingTime: 7,
     summary:
       'Fear and greed show up in your trades as patterns: revenge trades after losses, oversized trades after wins, early exits. Recording what happened on each trade and comparing results by situation turns feelings into data you can act on.',
@@ -322,7 +327,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ['strategy', 'rules', 'discipline'],
     publishedAt: '2026-05-01',
     readingTime: 6,
-    updatedAt: '2026-11-12',
+    updatedAt: '2026-12-06',
     summary:
       'Signals change with the market; rules decide how you behave in every market. Writing five or so checkable rules, marking which ones each trade broke, and comparing results with and without breaks shows which rules earn their place.',
     faq: [
@@ -347,7 +352,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ['forex', 'journaling', 'market-specific'],
     publishedAt: '2026-05-02',
     readingTime: 7,
-    updatedAt: '2026-11-12',
+    updatedAt: '2026-12-05',
     summary:
       'A forex journal needs fields a stock journal does not: P&L in pips and in money, the session (London, New York, Tokyo, Sydney), commission and swap, the spread at entry and major news events.',
     faq: [
@@ -371,6 +376,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Time-of-day analysis, overtrading detection, scalping metrics, and daily P&L limits for day traders.',
     tags: ['day-trading', 'journaling', 'market-specific'],
     publishedAt: '2026-05-03',
+    updatedAt: '2026-12-05',
     readingTime: 7,
     summary:
       'Day traders should track time of day, trades per day, slippage, and results against a daily loss limit. These show overtrading and the hours that cost money, which a trade-by-trade view hides.',
@@ -395,6 +401,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'FTMO, MFF, and TFT challenge rules, drawdown tracking, consistency requirements, and how journaling prevents failures.',
     tags: ['prop-trading', 'challenges', 'discipline'],
     publishedAt: '2026-05-04',
+    updatedAt: '2026-12-06',
     readingTime: 8,
     summary:
       'Prop-firm challenges fail most often on two rules: the daily loss limit and the maximum drawdown. A daily checklist, fixed risk per trade and a journal of how close each day came to the limits keep you inside them.',
@@ -420,7 +427,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ['analytics', 'advanced', 'edge'],
     publishedAt: '2026-05-05',
     readingTime: 9,
-    updatedAt: '2026-11-12',
+    updatedAt: '2026-12-06',
     summary:
       'An edge is a repeatable pattern with positive expectancy. Break your own results down by symbol, strategy, session, weekday and hour, check the number of trades behind each figure, and concentrate on the segments that hold up.',
     faq: [
@@ -474,7 +481,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Every charge on an F&O trade in India: the new STT rates from 1 April 2026 against the old, rates from Zerodha as of November 2026, and a worked net P&L example.',
     tags: ['india', 'charges', 'options', 'futures'],
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-12-05',
     readingTime: 8,
     summary:
       'An F&O trade pays brokerage, STT, exchange charges, a SEBI fee, GST and stamp duty. From 1 April 2026 STT is 0.05% on a futures sale (was 0.02%), 0.15% on an option sale (was 0.10%) and 0.15% on an exercised option (was 0.125%); delivery and intraday STT did not change. On a hypothetical option trade with a ₹1,000 gross gain, charges at Zerodha rates came to ₹72.83, leaving ₹927.17.',
@@ -634,7 +641,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'The fields an options journal needs for Nifty and Bank Nifty trades: expiry, strike, structure, units, premium, charges, and the questions the data can answer.',
     tags: ['india', 'options', 'journaling'],
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-14',
+    updatedAt: '2026-12-05',
     readingTime: 5,
     summary:
       'An options journal should record underlying, expiry, strike, call or put, buy or sell, quantity in units, entry and exit premium, planned stop, structure, charges, setup and a mistake tag. With these you can compare expiry-day trades and option buyers versus sellers.',
@@ -772,7 +779,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'One futures position shown three ways: P&L from entry, daily mark-to-market and realised P&L at exit. A worked example and a calculator whose totals reconcile.',
     tags: ['india', 'futures', 'options', 'metrics'],
     publishedAt: '2026-11-15',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-05',
     readingTime: 6,
     summary:
       'Futures are marked to market every day: each day’s credit or debit is the change from the previous settlement price, so daily figures look nothing like the P&L from your entry price. Their running total matches it, and the last total equals the realised P&L. Option premium settles on the trade instead.',
@@ -820,7 +827,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'What Zerodha, Groww, Upstox, Angel One, Kotak Neo, ICICI Direct, Fyers, mStock, Dhan and 5paisa charge to place a GTT, what applies when it triggers, and its validity, from each broker’s pages.',
     tags: ['india', 'charges'],
     publishedAt: '2026-11-21',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-12-05',
     readingTime: 10,
     summary:
       'A GTT (good till triggered) order is held by your broker until the price reaches your trigger, then sent to the exchange as an order; it lasts up to a year at all ten brokers checked. Seven of the ten say placing one costs nothing extra (Angel One “usually”, ICICI Direct “typically”) and that their standard charges apply when it executes; Kotak Neo adds a ₹10 minimum for dealer-placed GTTs executed from T+1, and Dhan and 5paisa do not state charges.',
@@ -865,7 +872,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Price and open interest together: long build-up, short build-up, long unwinding and short covering in one table, the option-chain versions, worked examples and what each one cannot tell you.',
     tags: ['india', 'futures', 'options'],
     publishedAt: '2026-11-22',
-    updatedAt: '2026-11-22',
+    updatedAt: '2026-12-05',
     readingTime: 11,
     summary:
       'Long build-up, short build-up, long unwinding and short covering describe how a contract’s price and open interest moved together over the same period: price up with open interest up is a long build-up, price down with it up a short build-up, price down with it down long unwinding, and price up with it down short covering. They say which positions opened or closed, not what the price does next, and in an option chain the same four labels apply to each strike’s own premium.',

@@ -30,7 +30,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
       `A 14-day free trial with every Pro feature and no card, then Pro at ${usdMonth}/month or ${usdYear}/year (${inrMonth}/month or ${inrYear}/year in India). Currency and cancel FAQ.`,
     label: 'Pricing',
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-05',
   },
   {
     path: FOREX.path,
@@ -39,7 +39,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
       `A forex trading journal: import MT4 and MT5 reports with commission and swap, tag sessions and setups, track prop accounts. ${usdMonth} a month after a free trial.`,
     label: FOREX.label,
     publishedAt: '2026-11-15',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-05',
   },
   {
     path: '/mt5-trading-journal',
@@ -49,7 +49,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'MT5 trading journal',
     parent: FOREX,
     publishedAt: '2026-11-15',
-    updatedAt: '2026-11-24',
+    updatedAt: '2026-12-05',
   },
   {
     path: '/mt4-trading-journal',
@@ -59,7 +59,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'MT4 trading journal',
     parent: FOREX,
     publishedAt: '2026-11-15',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-05',
   },
   {
     path: '/prop-firm-trading-journal',
@@ -69,16 +69,16 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Prop firm trading journal',
     parent: FOREX,
     publishedAt: '2026-11-15',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-05',
   },
   {
     path: INDIA.path,
     title: 'Trading Journal for India: F&O, Zerodha Import | TradeQut',
     description:
-      `A trading journal for Indian traders: import Zerodha, Dhan, Upstox, Angel One and Groww files, see P&L after estimated charges, track rules. ${inrMonth} a month.`,
+      `A trading journal for Indian traders: import Zerodha, Dhan, Upstox, Angel One and Groww files, see P&L after charges, track rules. ${inrMonth} a month.`,
     label: INDIA.label,
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-14',
+    updatedAt: '2026-12-05',
   },
   {
     path: '/fo-trading-journal',
@@ -88,7 +88,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'F&O trading journal',
     parent: INDIA,
     publishedAt: '2026-11-14',
-    updatedAt: '2026-11-14',
+    updatedAt: '2026-12-05',
   },
   {
     path: '/sebi-fo-study',
@@ -98,7 +98,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'SEBI F&O study',
     parent: INDIA,
     publishedAt: '2026-11-15',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-05',
   },
   {
     path: '/zerodha-trading-journal',
@@ -108,7 +108,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Zerodha trading journal',
     parent: INDIA,
     publishedAt: '2026-11-14',
-    updatedAt: '2026-11-14',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/upstox-trading-journal',
@@ -148,7 +148,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Dhan trading journal',
     parent: INDIA,
     publishedAt: '2026-11-14',
-    updatedAt: '2026-11-24',
+    updatedAt: '2026-12-05',
   },
   {
     path: '/import-trades-from-screenshot',
@@ -176,7 +176,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'TradeZella alternative',
     parent: ALTERNATIVES,
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-05',
   },
   {
     path: '/alternatives/tradersync',
@@ -196,7 +196,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'TradesViz alternative',
     parent: ALTERNATIVES,
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-05',
   },
   {
     path: '/alternatives/tradervue',
@@ -206,7 +206,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Tradervue alternative',
     parent: ALTERNATIVES,
     publishedAt: '2026-11-14',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-12-05',
   },
   {
     path: '/alternatives/edgewonk',
@@ -226,7 +226,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Myfxbook alternative',
     parent: ALTERNATIVES,
     publishedAt: '2026-11-15',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-05',
   },
   {
     path: '/alternatives/fxblue',
@@ -246,7 +246,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Trading journal pricing compared',
     parent: ALTERNATIVES,
     publishedAt: '2026-11-21',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-12-05',
   },
 ];
 

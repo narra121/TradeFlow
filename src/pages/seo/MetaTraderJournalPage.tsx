@@ -125,7 +125,9 @@ export function MetaTraderJournalPage({ id }: { id: MetaTraderPage['id'] }) {
         investor password or an Expert Advisor, and publish statistics and track records. TradeQut does neither: it reads the report you upload, keeps the
         journal private, and is built for the notes, setups and rules around each trade. Prop-firm traders can mark the account as a challenge or funded
         account and use the <A to="/resources/prop-firm-drawdown-calculator">drawdown calculator</A> for the firm&apos;s limits; see the{' '}
-        <A to="/prop-firm-trading-journal">prop firm trading journal</A> page.
+        <A to="/prop-firm-trading-journal">prop firm trading journal</A> page. For the statistics alone, the free{' '}
+        <A to="/resources/mt5-report-analyzer">MT4 and MT5 trade history analyzer</A> reads the same report in your browser, with no account and nothing
+        uploaded.
       </P>
       <P>
         If you trade from India: the Reserve Bank of India publishes an Alert List of entities that are not authorised to deal in forex under FEMA or to

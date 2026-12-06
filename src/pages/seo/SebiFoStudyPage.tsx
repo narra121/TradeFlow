@@ -286,11 +286,11 @@ export default function SebiFoStudyPage() {
         gross losses. A journal can show the same split for your own trades: gross P&amp;L, charges and net P&amp;L.
       </P>
       <P>
-        TradeQut imports the trade file from Zerodha, Dhan, Upstox, Angel One or Groww, estimates brokerage, STT, exchange
-        charges, SEBI fee, stamp duty and GST for each trade from a dated table of rates (exact to the trade date for NSE
-        trades from 1 October 2024, an approximation of the transaction charge before that, and without STT on options
-        exercised at expiry), and shows net P&amp;L by calls and puts, expiry day, weekday and hour. The charges are estimates from published rates; your contract note
-        is the authoritative figure. Goals &amp; rules records the rules you set and what each broken rule cost.
+        TradeQut imports the trade file from Zerodha, Dhan, Upstox, Angel One or Groww and shows net P&amp;L by calls and puts,
+        expiry day, weekday and hour. The Dhan report carries the charges on each row and TradeQut reads them; for the other four it
+        estimates brokerage, STT, exchange charges, SEBI fee, stamp duty and GST for each trade from a dated table of rates (exact
+        to the trade date for NSE trades from 1 October 2024, an approximation of the transaction charge before that, and without
+        STT on options exercised at expiry). Those estimates come from published rates; your contract note is the authoritative figure. Goals &amp; rules records the rules you set and what each broken rule cost.
       </P>
       <P>
         The <A to="/fo-trading-journal">F&amp;O trading journal</A> page shows what is recorded on each trade,{' '}

@@ -2,7 +2,7 @@ import { ContentPageShell } from '@/components/content/ContentPageShell';
 import { CalculatorCard } from '@/components/content/CalculatorCard';
 import { RESOURCES_SCHEMA } from '@/config/seo';
 import { A, H2, P } from '@/content/components/ArticleParts';
-import { Crosshair, Scale, DollarSign, Sigma, Receipt, Landmark, FileSpreadsheet, BarChart3, Clock, ShieldAlert, Gauge, TrendingDown, TrendingUp, LineChart } from 'lucide-react';
+import { Crosshair, Scale, DollarSign, Sigma, Receipt, Landmark, FileSpreadsheet, BarChart3, Clock, ShieldAlert, Gauge, TrendingDown, TrendingUp, LineChart, FileSearch } from 'lucide-react';
 
 export function ResourcesPage() {
   return (
@@ -87,6 +87,13 @@ export function ResourcesPage() {
           href="/resources/margin-calculator"
           icon={Gauge}
         />
+        <CalculatorCard
+          title="MT4 and MT5 trade history analyzer"
+          description="Drop a MetaTrader history report and get win rate, profit factor, expectancy, drawdown and results by symbol, weekday and hour. Nothing is uploaded."
+          href="/resources/mt5-report-analyzer"
+          icon={FileSearch}
+          cta="Analyze a report"
+        />
       </div>
       <P>
         Session times in your own time zone, with this year&apos;s daylight-saving dates: the{' '}
@@ -98,6 +105,13 @@ export function ResourcesPage() {
 
       <H2>India F&amp;O tools and data</H2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <CalculatorCard
+          title="Zerodha tradebook analyzer"
+          description="Drop the Console tradebook CSV to see realised P&L per trade, win rate, profit factor and drawdown. It runs in your browser; the file is not uploaded."
+          href="/resources/zerodha-tradebook-analyzer"
+          icon={FileSearch}
+          cta="Analyze a tradebook"
+        />
         <CalculatorCard
           title="F&O turnover calculator"
           description="Turnover for tax audit purposes by the ICAI method: the sum of absolute profits and losses, with the premium rule shown."

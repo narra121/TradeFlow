@@ -222,7 +222,7 @@ export default function JournalPricingPage() {
         {inrPaid.length > 0 &&
           `Priced in rupees, ${andList(inrNames)} lists ${money('INR', inrPaid[0].amount)} to ${money('INR', inrPaid[inrPaid.length - 1].amount)} a month. `}
         {andList(freeNames)} have a free plan or are free. TradeQut Pro is {usdMonth} a month or {usdYear} a year ({inrMonth} or{' '}
-        {inrYear} in India) after a {TRIAL_DAYS}-day free trial.
+        {inrYear} in India) after a {TRIAL_DAYS}-day free trial with every Pro feature and no card.
       </ShortAnswer>
 
       <H2 id="table">Plans and list prices side by side</H2>
@@ -298,6 +298,7 @@ export default function JournalPricingPage() {
       <H2 id="currency">Prices in rupees and dollars</H2>
       <P>
         {PRICING_NOTE} TradeQut Pro is {inrMonth} a month or {inrYear} a year in India and {usdMonth} or {usdYear} elsewhere.
+        When the trial ends nothing is charged and the journal is read-only: you can still view and export every trade.
       </P>
       <P>
         The other vendors&apos; pages showed US dollars, except {andList(inrNames)}, which showed Indian rupees. No price here

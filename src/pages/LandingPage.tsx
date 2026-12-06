@@ -90,8 +90,8 @@ function LandingBody() {
         </div>
         <div className="lp-hero__copy">
           <p className="lp-lead">
-            Import your broker or MetaTrader file, journal each trade, and see what your habits and broken rules cost, net of
-            fees. Each finding says how far it can be trusted.
+            For forex, F&amp;O, stock and crypto traders: import your MetaTrader or broker file, journal each trade, and see what
+            your habits and broken rules cost, net of fees. Each finding says how far it can be trusted.
           </p>
           <div className="lp-cta-row">
             <Button size="lg" asChild className="lp-cta">
@@ -224,7 +224,7 @@ function LandingBody() {
                 Pricing
               </h2>
             </div>
-            <p>Monthly or yearly, in USD or INR.</p>
+            <p>The trial needs no card and nothing is charged when it ends. Pro is monthly or yearly, in USD or INR.</p>
           </div>
           <PricingTable headingLevel={3} />
           <div className="lp-pricing__links">
