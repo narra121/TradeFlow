@@ -1,4 +1,4 @@
-import { A, Callout, Disclaimer, H2, OL, P, Sources, UL } from '../components/ArticleParts';
+import { A, Callout, Disclaimer, H2, H3, OL, P, Sources, Table, UL } from '../components/ArticleParts';
 import { getMetaTraderPage } from '../forex-platforms';
 import { VIDEO_LINKS } from '../product-facts';
 import { RBI_SOURCES, RbiAlertNote } from '@/content/components/RbiAlertNote';
@@ -39,6 +39,83 @@ export default function Mt5TradingJournal() {
           want one result per decision.
         </li>
       </UL>
+
+      <H2>Worked example: one MT5 trade from the report to the journal</H2>
+      <P>
+        Take a hypothetical buy of 0.50 lot EURUSD on a USD account, held overnight. Below is its row from the Positions table,
+        one column per line in report order. The figures are made up.
+      </P>
+      <Table
+        caption="One hypothetical closed position from an MT5 history report, Positions table"
+        head={['Report column', 'Value', 'What it holds']}
+        rows={[
+          ['Time', '2026.11.10 15:20:00', 'Open time, server clock'],
+          ['Position', '700245', 'Position number'],
+          ['Symbol', 'EURUSD', 'Pair'],
+          ['Type', 'buy', 'Direction'],
+          ['Volume', '0.50', 'Lots'],
+          ['Price', '1.08500', 'Entry price'],
+          ['S / L', '1.08300', 'Stop loss'],
+          ['T / P', '1.08900', 'Take profit'],
+          ['Time', '2026.11.11 10:05:00', 'Close time, server clock'],
+          ['Price', '1.08800', 'Exit price'],
+          ['Commission', '−3.50', 'Broker charge, printed as a negative number'],
+          ['Swap', '−1.20', 'Overnight financing the trade paid'],
+          ['Profit', '150.00', 'Result in USD before commission and swap'],
+        ]}
+      />
+      <OL>
+        <li>
+          Add the three money columns as the report prints them. Commission and swap already carry a minus sign, so the net
+          result is 150.00 + (−3.50) + (−1.20) = <strong>145.30 USD</strong>.
+        </li>
+        <li>
+          Work out the planned risk. The S/L sits 1.08500 − 1.08300 = 0.00200 below the entry, which is 20 pips at 0.0001 a
+          pip. On a USD account one pip on 1.00 lot of EURUSD is worth 10 USD, so 0.50 lot risked 20 × 10 × 0.50 ={' '}
+          <strong>100 USD</strong> at the stop. The <A to="/resources/pip-calculator">pip value calculator</A> covers other
+          pairs, and the <A to="/resources/position-size">position size calculator</A> runs the sum backwards, from the money
+          at risk to the lot size.
+        </li>
+        <li>
+          Check the Profit column against the prices. The exit is 30 pips above the entry (1.08800 against 1.08500), and 30
+          × 10 × 0.50 = 150 USD, the figure in the report.
+        </li>
+        <li>
+          Express the result in R. On prices the trade made 30 ÷ 20 = 1.5R; after costs it made 145.30 ÷ 100 = 1.45R. Pick
+          one of the two and use it for every trade.
+        </li>
+        <li>
+          Convert the times before you tag the session. The report&apos;s 15:20 is on the broker&apos;s server clock. If that
+          server runs at UTC+2, the trade opened at 13:20 UTC, or 18:50 in India (UTC+5:30). Tag the session and the hour
+          from the converted time.
+        </li>
+      </OL>
+
+      <H3>Common mistakes</H3>
+      <UL>
+        <li>
+          Journaling the Profit column as the result. Had this position hit its stop with the same costs, Profit would read
+          −100.00, but the account would lose 104.70 USD: 1R on prices, 1.05R after costs.
+        </li>
+        <li>
+          Subtracting costs that are already negative. 150.00 − (−3.50) − (−1.20) gives 154.70 USD, which adds the 4.70 USD
+          of costs back instead of taking it off.
+        </li>
+      </UL>
+
+      <H3>Check your own numbers</H3>
+      <P>
+        Repeat step 3 on a few trades in a pair quoted in your account currency, such as EURUSD on a USD account: pips ×
+        pip value × lots must equal Profit. Then add Profit, Commission and Swap across every closed position and compare
+        the total with the net P&amp;L of the free <A to="/resources/mt5-report-analyzer">MT5 report analyzer</A>, which
+        does the same sum in your browser.
+      </P>
+      <P>
+        TradeQut reads the same file: this position comes in with its lots, prices, stop and target, the 4.70 USD of
+        commission and swap in its fees, a net P&amp;L of 145.30 USD in the account currency (not in pips) and 1.5R, because
+        TradeQut takes R from the prices and the S/L before costs. The import treats report times as UTC and warns you about
+        it, so if your broker&apos;s server runs at UTC+2, hour-of-day and weekday results are shifted by two hours.
+      </P>
 
       <H2>What forex and prop traders should journal</H2>
       <UL>
