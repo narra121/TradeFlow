@@ -39,7 +39,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
       `A forex trading journal: import MT4 and MT5 reports with commission and swap, tag sessions and setups, track prop accounts. ${usdMonth} a month after a free trial.`,
     label: FOREX.label,
     publishedAt: '2026-11-15',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-05',
   },
   {
     path: '/mt5-trading-journal',
@@ -78,7 +78,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
       `A trading journal for Indian traders: import Zerodha, Dhan, Upstox, Angel One and Groww files, see P&L after charges, track rules. ${inrMonth} a month.`,
     label: INDIA.label,
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-14',
+    updatedAt: '2026-12-05',
   },
   {
     path: '/fo-trading-journal',
