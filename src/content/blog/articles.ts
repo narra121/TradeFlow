@@ -352,7 +352,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ['forex', 'journaling', 'market-specific'],
     publishedAt: '2026-05-02',
     readingTime: 7,
-    updatedAt: '2026-12-05',
+    updatedAt: '2026-12-06',
     summary:
       'A forex journal needs fields a stock journal does not: P&L in pips and in money, the session (London, New York, Tokyo, Sydney), commission and swap, the spread at entry and major news events.',
     faq: [
@@ -664,7 +664,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Export the MetaTrader 5 history report, check server time, commission and swap, and journal forex and prop-firm trades with the right fields.',
     tags: ['forex', 'mt5', 'prop-trading', 'import'],
     publishedAt: '2026-11-11',
-    updatedAt: '2026-12-05',
+    updatedAt: '2026-12-06',
     readingTime: 5,
     summary:
       "In MetaTrader 5 open the Toolbox History tab, choose a period, right-click and pick Report. Report times are in broker server time, and commission and swap are separate columns. Journal pair, stop, risk in money, session and your firm's loss limits.",
