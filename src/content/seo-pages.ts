@@ -226,7 +226,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Myfxbook alternative',
     parent: ALTERNATIVES,
     publishedAt: '2026-11-15',
-    updatedAt: '2026-12-05',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/alternatives/fxblue',
@@ -236,7 +236,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'FX Blue alternative',
     parent: ALTERNATIVES,
     publishedAt: '2026-11-15',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/trading-journal-pricing',

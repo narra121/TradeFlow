@@ -587,7 +587,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Which trading journals are really free in December 2026, and the catch with each: limits, asset classes, imports and analytics for 12 options, read on each vendor's own pricing page.",
     tags: ['comparison', 'journaling', 'free'],
     publishedAt: '2026-11-11',
-    updatedAt: '2026-12-05',
+    updatedAt: '2026-12-06',
     readingTime: 12,
     summary:
       'As of December 2026, seven trading journals stay free, each with a catch. TradesViz Basic: 3,000 executions a month, one account, stocks only. Tradervue Basic: 30 trades a month. Trademetria Free: 30 orders a month. Kinfo: full history is paid. Myfxbook and FX Blue: account statistics, not notes. TradeNote: self-hosted. A spreadsheet is unlimited but manual. TraderSync, TradeZella, Edgewonk and TradeQut have no free plan; TradeQut has a 14-day free trial, then $4.99 a month.',
