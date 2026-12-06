@@ -114,7 +114,7 @@ export default function FoTradingJournalPage() {
       <P>
         Any other broker works through a CSV or Excel file where you match the columns. When there is no export at all,{' '}
         <A to="/import-trades-from-screenshot">import the trades from a screenshot</A>. TradeQut does not connect to your
-        broker account; automatic sync is planned, not available.
+        broker account: the <A to="/sync">sync add-ons</A> cover MetaTrader, cTrader, Quantower and NinjaTrader, not Indian brokers, so these import by file.
       </P>
       <P>
         To look at a Zerodha F&amp;O tradebook before you sign up, the free{' '}

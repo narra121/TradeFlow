@@ -51,8 +51,8 @@ export default function AlternativesIndexPage() {
       <P>
         TradeQut is the smaller and newer product in every comparison here. It has one plan: a {TRIAL_DAYS}-day free trial
         with every feature and no card, then Pro at {usdMonth} a month ({inrMonth} in India). Trades come in through MetaTrader
-        4/5 reports, Indian broker files, a generic CSV or <A to="/import-trades-from-screenshot">screenshots</A>; automatic broker sync is planned, not
-        available. Its focus is the cost of your own habits: what each mistake and broken rule cost, net of charges.
+        4/5 reports, Indian broker files, a generic CSV or <A to="/import-trades-from-screenshot">screenshots</A>, and MetaTrader, cTrader, Quantower
+        and NinjaTrader can sync on their own with a free read-only add-on (<A to="/sync">TradeQut Sync</A>). Its focus is the cost of your own habits: what each mistake and broken rule cost, net of charges.
       </P>
       <P>
         If you trade forex, start with the <A to="/forex-trading-journal">forex trading journal</A> (MT4 and MT5 report import) or the{' '}

@@ -487,7 +487,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ['tradequt', 'import', 'practical'],
     publishedAt: '2026-05-06',
     readingTime: 5,
-    updatedAt: '2026-11-24',
+    updatedAt: '2026-12-06',
     summary:
       'TradeQut imports trade files from Zerodha, Dhan, Upstox, Angel One, Groww, MetaTrader 4 and MetaTrader 5, or any CSV or Excel file with column matching, and reads screenshots with AI when there is no file. You review every trade before it is saved and trades already imported are skipped. Charges are estimated for Zerodha, Upstox, Angel One and Groww files and taken from the report for Dhan.',
     faq: [
@@ -504,7 +504,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         question: 'Does TradeQut connect to my broker automatically?',
         answer:
-          'No. You upload the file your broker gives you. Automatic broker sync is planned for Pro and is not available yet.',
+          'Not for most brokers: you upload the file your broker gives you. MetaTrader, cTrader, Quantower and NinjaTrader can sync on their own with a free read-only add-on and an API key, on Pro and the free trial (see /sync).',
       },
     ],
     content: () => import('./importing-trades-from-broker'),

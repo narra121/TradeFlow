@@ -23,7 +23,7 @@ const FAQ = [
   },
   {
     question: 'Does TradeQut connect to my broker account automatically?',
-    answer: 'No. You upload the trade file your broker gives you. Automatic sync is planned, not available.',
+    answer: 'No. You upload the trade file your broker gives you. TradeQut Sync add-ons exist only for MetaTrader, cTrader, Quantower and NinjaTrader, so Indian brokers still import by file.',
   },
   {
     question: 'Does TradeQut include brokerage, STT and other charges?',
@@ -135,7 +135,7 @@ export default function TradingJournalIndiaPage() {
 
       <H2>What TradeQut does not do</H2>
       <UL>
-        <li>It does not connect to your broker. You upload files; automatic sync is planned, not available.</li>
+        <li>It does not connect to your broker. You upload files; the <A to="/sync">sync add-ons</A> cover MetaTrader, cTrader, Quantower and NinjaTrader, not Indian brokers.</li>
         <li>It gives no tips, signals or strike recommendations, and it is not a SEBI-registered investment adviser.</li>
         <li>It has no native mobile app. It is a web app that works in desktop and mobile browsers.</li>
         <li>Except from a Dhan report, which lists them, its charges are estimates from published rates, not a copy of your contract note.</li>

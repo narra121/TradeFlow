@@ -48,7 +48,7 @@ const LANDING_FAQ: FaqItem[] = [
   ...PRODUCT_FAQ,
   {
     question: 'Do I need to connect my broker account?',
-    answer: 'No. You download the trade file from your broker or MetaTrader and upload it. TradeQut never asks for your broker login. Automatic sync is planned, not available.',
+    answer: 'No. You download the trade file from your broker or MetaTrader and upload it. For MetaTrader, cTrader, Quantower and NinjaTrader you can instead install a free read-only add-on that sends closed trades with an API key (Pro and the free trial). TradeQut never asks for your broker login.',
   },
   TRIAL_END_FAQ,
   {
@@ -137,7 +137,13 @@ function LandingBody() {
               <li key={s.id}>{s.id === 'generic_csv' ? 'Any CSV' : s.name}</li>
             ))}
           </ul>
-          <p className="lp-small">File import today. Automatic sync is planned.</p>
+          <p className="lp-small">
+            Import a file, or sync MetaTrader, cTrader, Quantower and NinjaTrader with a free{' '}
+            <Link to="/sync" className="lp-link" style={{ display: 'inline', fontSize: 13 }}>
+              read-only add-on
+            </Link>
+            .
+          </p>
         </div>
       </section>
 

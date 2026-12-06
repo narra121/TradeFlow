@@ -31,7 +31,7 @@ const FAQ: FaqItem[] = [
   },
   {
     question: 'Does TradeQut connect to my prop firm account?',
-    answer: 'No. You upload reports or screenshots; there is no investor password, EA or firm integration. Automatic sync is planned, not available.',
+    answer: 'No firm integration and no investor password. You upload reports or screenshots, or install the free read-only TradeQut Sync add-on where the firm allows EAs and third-party tools; check the firm\u2019s rules first.',
   },
   {
     question: 'What does it cost for a prop trader?',
@@ -111,7 +111,7 @@ export default function PropFirmTradingJournalPage() {
 
       <Callout title="What TradeQut does not do for prop accounts">
         It does not connect to the firm, read live equity, or warn you before a daily or overall limit; the firm&apos;s dashboard is the authority on a
-        breach. Automatic sync is planned, not available. It records your closed trades and shows what led to the results.
+        breach. It records your closed trades, from reports you upload or from the read-only <A to="/sync">sync add-ons</A> where your firm allows them, and shows what led to the results.
       </Callout>
       <RbiAlertNote listed={['FTMO', 'MetaTrader']} callout />
 

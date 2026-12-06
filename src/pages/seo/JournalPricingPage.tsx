@@ -275,7 +275,7 @@ export default function JournalPricingPage() {
         <li>
           How trades arrive: by automatic broker sync or by a file you upload. TradeQut imports files from{' '}
           {andList(IMPORT_SOURCES.filter((s) => s.id !== 'generic_csv').map((s) => s.name))} and any broker through a generic
-          CSV, and reads screenshots with AI extraction; automatic broker sync is planned, not available.
+          CSV, and reads screenshots with AI extraction. For MetaTrader, cTrader, Quantower and NinjaTrader it also syncs automatically with a free read-only add-on, a Pro feature included in the trial (see <A to="/sync">TradeQut Sync</A>); Indian brokers import by file.
         </li>
         <li>Limits per plan, such as trading accounts or trades a month, which are listed under each product above.</li>
         <li>Which markets the plan you pick covers: forex, futures, options or Indian brokers. Check the vendor&apos;s page for yours.</li>

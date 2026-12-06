@@ -244,7 +244,7 @@ function Content() {
             'MetaTrader: from MT4 save the Detailed Report (HTML) from Account History; from MT5 the History report (HTML or XLSX). Commission and swap go into the fees. Report times are the broker server time and are read as UTC, with a warning.',
             'Broker not listed? Download the CSV template on the page, fill in your trades and import it as Other CSV.',
             'The bar under the title shows how many broker imports your plan has left this month.',
-            'Automatic broker sync is planned for Pro and is not available yet.',
+            'MetaTrader 4 and 5, cTrader, Quantower and NinjaTrader 8 can also sync on their own: a free read-only add-on sends closed trades with an API key from Settings → Connections (Pro and the free trial). Indian brokers and other platforms import by file.',
           ]}
         />
         <Note>
@@ -256,7 +256,11 @@ function Content() {
           <Link to="/zerodha-trading-journal" className="text-primary underline underline-offset-4 hover:text-primary/80">
             Zerodha
           </Link>
-          .
+          . Setup guides for the sync add-ons start on the{' '}
+          <Link to="/sync" className="text-primary underline underline-offset-4 hover:text-primary/80">
+            TradeQut Sync
+          </Link>{' '}
+          page.
         </Note>
       </SectionWrapper>
 
@@ -364,6 +368,7 @@ function Content() {
           items={[
             'Profile: your name is shown in the user menu and in emails we send you. Your email is your log-in name.',
             'Trade options holds the lists you pick from when you add a trade, such as strategies, sessions and mistakes.',
+            'Connections: the API keys for the sync add-ons, the broker accounts they found and are connected to, and trades held in Needs review.',
             'Data & privacy: export your data and delete your account.',
             'Plan & billing: your plan and usage this month, the upgrade options, and the billing portal for payment details and cancellation.',
           ]}

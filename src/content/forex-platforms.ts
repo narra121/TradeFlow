@@ -36,7 +36,7 @@ const SHARED_COLUMNS = {
 
 const noPassword = (short: string): FaqItem => ({
   question: `Does TradeQut need my ${short} password, investor password or an EA?`,
-  answer: `No. You save the report from ${short} yourself and upload it. TradeQut never asks for a broker login or investor password, installs nothing in the terminal, and automatic sync is planned, not available.`,
+  answer: `No password or investor password, ever. You can save the report from ${short} yourself and upload it, with nothing installed. Or you can install TradeQut Sync, a free read-only Expert Advisor that sends closed trades with an API key (Pro and the free trial); the ${short} sync guide is at /sync/${short.toLowerCase()}.`,
 });
 
 const serverTime: FaqItem = {

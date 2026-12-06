@@ -32,6 +32,7 @@ export const FOOTER_GROUPS: { title: string; links: NavLink[] }[] = [
       { to: '/pricing', label: 'Pricing' },
       { to: '/forex-trading-journal', label: 'For forex traders' },
       { to: '/mt5-trading-journal', label: 'MT4 / MT5 journal' },
+      { to: '/sync', label: 'TradeQut Sync' },
       { to: '/prop-firm-trading-journal', label: 'Prop firm journal' },
       { to: '/trading-journal-india', label: 'For Indian traders' },
       { to: '/zerodha-trading-journal', label: 'Zerodha journal' },

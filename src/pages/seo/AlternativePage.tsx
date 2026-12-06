@@ -67,7 +67,7 @@ export function AlternativePage({ id }: { id: Competitor['id'] }) {
         rows={[
           ['Free plan or trial', c.table.free, `${TRIAL_DAYS}-day free trial with every Pro feature, then read-only`],
           ['Pro / paid price', c.table.price, `${usd}/month or ${inr}/month`],
-          ['Broker connection', c.table.connection, 'File import (auto sync planned)'],
+          ['Broker connection', c.table.connection, 'File import, plus read-only sync add-ons for MetaTrader, cTrader, Quantower and NinjaTrader'],
         ]}
       />
       <H2>If you trade forex</H2>
@@ -79,7 +79,8 @@ export function AlternativePage({ id }: { id: Competitor['id'] }) {
             {i === 0 ? ' and the ' : ''}
           </span>
         ))}{' '}
-        that you upload, with commission, taxes and swap in each trade&apos;s fees and no investor password. See the{' '}
+        that you upload, with commission, taxes and swap in each trade&apos;s fees and no investor password. The free read-only{' '}
+        <A to="/sync/mt5">MT5</A> and <A to="/sync/mt4">MT4</A> sync add-ons do the same without a file. See the{' '}
         <A to="/forex-trading-journal">forex trading journal</A>, the <A to="/prop-firm-trading-journal">prop firm journal</A> and the free{' '}
         <A to="/resources/forex-market-hours">forex market hours</A> clock. Check {c.name}&apos;s own pages for its MetaTrader support.
       </P>

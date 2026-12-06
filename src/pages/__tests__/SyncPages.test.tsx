@@ -82,7 +82,9 @@ describe('sync pages', () => {
       const { container, unmount } = await render(path);
       const text = container.querySelector('article')?.textContent ?? '';
       expect(text, path).toMatch(/check your firm’s rules on EAs/i);
-      expect(text, path).not.toMatch(/FTMO|FundedNext|FundingPips|The5ers|Alpha Capital|Zerodha|Dhan\b/);
+      expect(text, path).not.toMatch(/FTMO|FundedNext|FundingPips|The5ers|Alpha Capital/);
+      // Indian brokers appear only where Quantower's history limit names them.
+      if (path !== '/sync/quantower') expect(text, path).not.toMatch(/Zerodha|Dhan\b/);
       unmount();
     }
   });

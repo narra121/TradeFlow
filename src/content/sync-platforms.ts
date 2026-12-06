@@ -276,7 +276,8 @@ export const SYNC_PLATFORMS: SyncPlatform[] = [
     limits: [
       'It sends fills, not finished trades. TradeQut keeps a position’s opening fills until it is flat again, then saves the whole trade. A trade held overnight appears the next day it closes.',
       'It runs only while Quantower is open and the connection is logged in. After a restart it asks Quantower for the trades it missed, as far back as that connection provides them.',
-      'How much history a connection returns depends on the broker or feed. Where it gives little, fills that happened while Quantower was closed may never be sent; import a file for those.',
+      'How much history a connection returns depends on the broker or feed. Zerodha, Dhan and Angel One connections in Quantower return only today’s tradebook, so sync reaches back only to the day you first connected Quantower. Import older trades from your broker’s tradebook file.',
+      'Where a connection gives little history, fills that happened while Quantower was closed may never be sent; import a file for those.',
       'A closing fill with no opening fill on record cannot make a whole trade. It is listed in Needs review instead of being saved as half a trade.',
     ],
     troubleshooting: [
@@ -298,6 +299,11 @@ export const SYNC_PLATFORMS: SyncPlatform[] = [
         question: 'Why does a trade show up only after I close the whole position?',
         answer:
           'The add-on sends fills, and TradeQut builds a trade from a position’s opening fills to the fill that takes it flat. Scaling in and out stays one trade. A position still open is not shown as a trade.',
+      },
+      {
+        question: 'How do I get trades from before I connected Quantower?',
+        answer:
+          'Import your broker’s tradebook file. Quantower’s Zerodha, Dhan and Angel One connections return only today’s tradebook, so the add-on can send trades only from the day Quantower was first connected. Other connections return as much history as the broker gives Quantower.',
       },
       keyAdvice,
       wrongInstance('in its own Quantower'),

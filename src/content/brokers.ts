@@ -39,7 +39,7 @@ const NSE_STT: Source = {
 
 const noPassword = (name: string, app: string): FaqItem => ({
   question: `Does TradeQut need my ${name} login or connect to ${app}?`,
-  answer: `No. You download the file from ${name} yourself and upload it to TradeQut. TradeQut never asks for a broker password, and automatic broker sync is planned, not available.`,
+  answer: `No. You download the file from ${name} yourself and upload it to TradeQut. TradeQut never asks for a broker password. TradeQut Sync add-ons exist for MetaTrader, cTrader, Quantower and NinjaTrader but not for ${name}, so it imports by file; the list is at /sync.`,
 });
 
 export const BROKER_PAGES: BrokerPage[] = [

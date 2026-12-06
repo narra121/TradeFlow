@@ -15,4 +15,4 @@ These files are served at `https://tradequt.com/downloads/sync/<file>` and linke
 
 Each add-on only reads closed trades and sends them to TradeQut with an API key from Settings → Connections. None of them places or changes an order.
 
-The guides link these names whether or not a file is here yet; a missing file is a dead download link until it is added.
+The guides link these names whether or not a file is here yet; a missing file is a dead download link until it is added. At the last check every name above was present except `TradeQutSync-MT5.ex5` and `TradeQutSync-MT5.mq5`.

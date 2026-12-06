@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ContentPageShell } from '@/components/content/ContentPageShell';
 import { ContactBlock } from '@/components/content/LegalLayout';
@@ -19,9 +20,15 @@ const DOES = [
   'Writes a review around one rule and whether you kept it, and answers chat questions by calculation. Both are about your own recorded trades and have monthly limits.',
 ];
 
-const DOES_NOT = [
+const DOES_NOT: ReactNode[] = [
   'Give trading tips, signals or recommendations. TradeQut is not an investment adviser or research analyst in any country, and in India not a SEBI-registered investment adviser.',
-  'Place or change orders, or connect to your broker account. You upload the files your broker gives you; automatic sync is planned, not available.',
+  <>
+    Place or change orders, or ask for your broker login. Trades come from files you upload, or from the free read-only{' '}
+    <Link to="/sync" className="text-primary underline underline-offset-4 hover:text-primary/80">
+      TradeQut Sync
+    </Link>{' '}
+    add-ons for MetaTrader, cTrader, Quantower and NinjaTrader, which send closed trades with an API key.
+  </>,
   'Show ads inside the app, or sell your data.',
   'Promise results. We have found no peer-reviewed study showing that a journal or an AI coach improves trading results, so we do not claim it.',
 ];
@@ -67,8 +74,8 @@ export function AboutPage() {
           What it does not do
         </h2>
         <ul className="list-disc space-y-2 pl-6 text-foreground-soft">
-          {DOES_NOT.map((d) => (
-            <li key={d}>{d}</li>
+          {DOES_NOT.map((d, i) => (
+            <li key={i}>{d}</li>
           ))}
         </ul>
       </section>

@@ -380,8 +380,8 @@ export default function BestFreeTradingJournal() {
         <A to="/trading-journal-pricing">trading journal pricing compared</A>.
       </P>
       <P>
-        Price is one input. Tradervue Silver lists Broker Sync, and TradesViz and Kinfo include auto-sync even on their free plans. TradeQut has no
-        sync: it reads files you upload. If sync is what you would be paying for, the cheapest plan is not the right one. TradeQut Pro covers
+        Price is one input. Tradervue Silver lists Broker Sync, and TradesViz and Kinfo include auto-sync even on their free plans. TradeQut syncs
+        MetaTrader, cTrader, Quantower and NinjaTrader with free read-only add-ons on Pro and the trial, and reads files for other brokers. If sync is what you would be paying for, the cheapest plan is not the right one. TradeQut Pro covers
         unlimited trading accounts and manual trades, broker file imports (fair use 200 a month) and analytics that show the cost of each broken rule;
         the <A to="/pricing">pricing page</A> has the whole list.
       </P>

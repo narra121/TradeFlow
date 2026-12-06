@@ -141,7 +141,7 @@ export const GUIDE_ARTICLE_SCHEMA = {
         description:
           'How to use TradeQut: add trading accounts, log or import trades, read the dashboard, calendar and analytics, use AI reports and chat, set goals and rules.',
         publishedAt: '2026-04-18',
-        updatedAt: '2026-12-05',
+        updatedAt: '2026-12-06',
       },
       `${SITE_URL}/guide`,
     ),

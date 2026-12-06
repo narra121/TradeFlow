@@ -48,7 +48,7 @@ export const COMPETITORS: Competitor[] = [
       'Its help pages (read 15 Nov 2026) describe MT4 and MT5 auto-sync with an investor password and an MT4 HTML report upload; its MT4/MT5 guide gives automatic sync every 3 hours and manual sync every 30 minutes.',
     ],
     strongerAt: [
-      'Automatic broker sync across a very large list of brokers, MetaTrader included; TradeQut imports files today and automatic sync is planned.',
+      'Automatic broker sync across a very large list of brokers, MetaTrader included; TradeQut syncs MetaTrader, cTrader, Quantower and NinjaTrader with free read-only add-ons and imports files for other brokers.',
       'A broader product with higher tiers for heavy users.',
     ],
     tradequtFits: [
@@ -69,7 +69,7 @@ export const COMPETITORS: Competitor[] = [
       {
         question: 'Does TradeQut sync automatically with my broker like TradeZella?',
         answer:
-          'No. TradeQut imports trade files from MetaTrader 4/5, Zerodha, Dhan, Upstox, Angel One, Groww and generic CSV. Automatic sync is planned, not available.',
+          'No. TradeQut imports trade files from MetaTrader 4/5, Zerodha, Dhan, Upstox, Angel One, Groww and generic CSV. For MetaTrader, cTrader, Quantower and NinjaTrader it also syncs automatically with a free read-only add-on (Pro and the free trial); Indian brokers import by file.',
       },
     ],
   },
@@ -92,7 +92,7 @@ export const COMPETITORS: Competitor[] = [
       'The pricing page lists auto-sync with "over 700 brokers and trading platforms", file import, notes on each trade, trade replay and a mobile app.',
     ],
     strongerAt: [
-      'Automatic broker import across a long broker list; TradeQut imports files today and automatic sync is planned.',
+      'Automatic broker import across a long broker list; TradeQut syncs MetaTrader, cTrader, Quantower and NinjaTrader with free read-only add-ons and imports files for other brokers.',
       'Trade replay, a market-replay simulator with forex and a mobile app, which TradeQut does not have.',
       'A larger user base and a longer track record than TradeQut.',
     ],
@@ -180,7 +180,7 @@ export const COMPETITORS: Competitor[] = [
       'New users can start a 7-day trial of Silver or Gold; the page says the card is charged when the trial ends unless you switch to a free plan first.',
     ],
     strongerAt: [
-      'Broker sync and imports from many brokers; TradeQut imports files today and automatic sync is planned.',
+      'Broker sync and imports from many brokers; TradeQut syncs MetaTrader, cTrader, Quantower and NinjaTrader with free read-only add-ons and imports files for other brokers.',
       'A longer track record and a larger user base than TradeQut.',
     ],
     tradequtFits: [
@@ -229,7 +229,7 @@ export const COMPETITORS: Competitor[] = [
     ],
     strongerAt: [
       'A longer track record and a larger user base than TradeQut.',
-      'Automated trade imports are listed on its pricing page; TradeQut imports files you upload, and automatic sync is planned.',
+      'Automated trade imports are listed on its pricing page; TradeQut syncs MetaTrader, cTrader, Quantower and NinjaTrader with free read-only add-ons and imports files for other brokers.',
     ],
     tradequtFits: [
       `A 14-day free trial with every Pro feature and no card, then Pro at ${usdMonth}/month or ${usdYear}/year.`,
@@ -272,14 +272,14 @@ export const COMPETITORS: Competitor[] = [
       'The help centre also lists cTrader, TradeLocker, Match-Trader, Oanda and DXtrade connections.',
     ],
     strongerAt: [
-      'Free, with automatic updates from MT4 and MT5; TradeQut reads report files you upload, and automatic sync is planned.',
+      'Free, with automatic updates from MT4 and MT5; TradeQut reads report files you upload, or syncs MT4, MT5 and cTrader with a free read-only add-on on Pro and the trial.',
       'Verified, public track records that others can view; TradeQut has no public record.',
       'Automatic prop-challenge rule tracking; TradeQut records a challenge account and its status but does not track the limits.',
       'More platforms: cTrader, TradeLocker, Match-Trader, Oanda and DXtrade.',
     ],
     tradequtFits: [
       "A journal around each trade: setup, session tag, mistakes, notes and screenshots, the rules you broke and what the breaks cost. We found no journal or notes feature in Myfxbook's help centre (searched 15 Nov 2026; not checked inside an account).",
-      'No investor password, EA or broker login: upload the MT4 Detailed Report or the MT5 history report, which also works when a broker or prop firm does not allow third-party connections.',
+      'No investor password or broker login: upload the MT4 Detailed Report or the MT5 history report with nothing installed, which also works when a broker or prop firm does not allow third-party connections. A read-only sync add-on is optional.',
       'Private by default: nothing is published.',
       `Indian F&O and stock accounts in the same journal, with charges per trade (read from the Dhan report, estimated for the others); ${usdMonth}/month or ${usdYear}/year after a 14-day free trial.`,
     ],
@@ -334,7 +334,7 @@ export const COMPETITORS: Competitor[] = [
     ],
     tradequtFits: [
       "Per-trade setups, session tags, mistakes, notes and screenshots that you can edit at any time, and the cost of each broken rule. We found no free-text journal in FX Blue's FAQ or public pages.",
-      'Private by default, with no EA, publishing step or investor password: upload the MT4 Detailed Report or the MT5 history report.',
+      'Private by default, with no publishing step or investor password: upload the MT4 Detailed Report or the MT5 history report, or install the read-only sync add-on.',
       'Commission, taxes and swap in the fees of each trade; screenshot import when there is no export.',
       `${usdMonth}/month or ${usdYear}/year after a 14-day free trial, for a review habit rather than a results page.`,
     ],

@@ -83,7 +83,7 @@ describe('ImportCenter before a file', () => {
   it('shows the account, the source, one drop zone, the export guide and the sync sentence', async () => {
     renderCenter();
     expect(screen.getByText(/Drop a broker export or screenshots here/)).toBeInTheDocument();
-    expect(screen.getByText('Automatic broker sync is planned for Pro. It is not available yet.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'See TradeQut Sync' })).toHaveAttribute('href', '/sync');
     expect(screen.getByRole('button', { name: 'Zerodha' })).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Other CSV' }));
     expect(screen.getByText('Use the template.')).toBeInTheDocument();

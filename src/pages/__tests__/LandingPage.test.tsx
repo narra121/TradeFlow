@@ -49,13 +49,13 @@ describe('LandingPage', () => {
     expect(screen.getAllByText('14-day free trial. No card.')).toHaveLength(2); // hero and closing band
   });
 
-  it('lists every import source and says sync is planned', () => {
+  it('lists every import source and points to the sync add-ons', () => {
     renderWithProviders(<LandingPage />);
     const section = screen.getByRole('region', { name: 'Import from your broker' });
     for (const s of IMPORT_SOURCES) {
       expect(within(section).getByText(s.id === 'generic_csv' ? 'Any CSV' : s.name)).toBeInTheDocument();
     }
-    expect(within(section).getByText('File import today. Automatic sync is planned.')).toBeInTheDocument();
+    expect(within(section).getByRole('link', { name: 'read-only add-on' })).toHaveAttribute('href', '/sync');
   });
 
   it('compares a spreadsheet with TradeQut without competitor claims', () => {

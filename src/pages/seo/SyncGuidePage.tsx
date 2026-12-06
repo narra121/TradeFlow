@@ -67,6 +67,11 @@ export function SyncGuidePage({ id }: { id: SyncPlatform['id'] }) {
           <li key={l}>{l}</li>
         ))}
       </UL>
+      {id === 'quantower' && (
+        <P>
+          For trades from before you connected Quantower, import your broker’s tradebook file; the <A to="/guide#import">import guide</A> has the steps.
+        </P>
+      )}
       <P>
         The add-on sends the trades themselves (symbol, direction, size, times, prices, stop and target where the platform has them, and the costs and
         profit it reports), plus your broker’s server name and account number so TradeQut can tell your accounts apart. It never sends a password.

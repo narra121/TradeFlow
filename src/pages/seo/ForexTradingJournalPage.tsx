@@ -24,7 +24,7 @@ const FAQ: FaqItem[] = [
   },
   {
     question: 'Does TradeQut connect to my broker or need my investor password?',
-    answer: 'No. You upload the report yourself; there is no Expert Advisor, investor password or broker login. Automatic sync is planned, not available.',
+    answer: 'No investor password or broker login. You can upload the report yourself with nothing installed, or install the free read-only TradeQut Sync Expert Advisor (MT4, MT5) or cBot (cTrader), which sends closed trades with an API key on Pro and the free trial.',
   },
   {
     question: 'Does it show my results by session?',
@@ -61,7 +61,7 @@ export default function ForexTradingJournalPage() {
       <ShortAnswer>
         TradeQut builds a forex trading journal from your MetaTrader history. Upload the MetaTrader 4 or 5 report and it records every closed trade with
         its lots, stop and target, with commission and swap counted in the fees. You tag the session and setup and mark the rules you broke, and Analytics
-        shows which pairs, sessions, hours and habits make or lose money. There is no investor password or EA to set up. The {TRIAL_DAYS}-day free trial
+        shows which pairs, sessions, hours and habits make or lose money. There is no investor password to give, and sync with a free read-only add-on is optional. The {TRIAL_DAYS}-day free trial
         needs no card, and after it Pro is {usdMonth} a month.
       </ShortAnswer>
       <P>{PRODUCT_DEFINITION}</P>
@@ -165,8 +165,10 @@ export default function ForexTradingJournalPage() {
 
       <H2>What TradeQut does not do</H2>
       <UL>
-        <li>It does not connect to your broker: there is no EA and no investor password. You upload reports; automatic sync is planned, not available.</li>
-        <li>It has no importer for cTrader, TradingView or other forex platforms besides MT4 and MT5; use a CSV or screenshots.</li>
+        <li>
+          It never asks for your broker login or investor password. It reads reports you upload, or closed trades sent by the free read-only <A to="/sync/mt5">MT5</A>, <A to="/sync/mt4">MT4</A> or <A to="/sync/ctrader">cTrader</A> add-on.
+        </li>
+        <li>It has no file importer for cTrader, TradingView or other forex platforms besides MT4 and MT5; cTrader has a sync add-on, the rest use a CSV or screenshots.</li>
         <li>It does not show P&amp;L in pips, and it does not fill in the session from the trade time.</li>
         <li>It does not track a prop firm&apos;s live equity or limits.</li>
         <li>It gives no signals and has no native mobile app; it is a web app that works in desktop and mobile browsers.</li>

@@ -275,7 +275,10 @@ export function ImportCenter() {
         )}
         {!accountId && writable.length > 0 && <p className="text-xs text-muted-foreground">Choose the account first: duplicates are checked per account.</p>}
         <SourceGuide sources={sources} value={flow.source} onChange={(id) => importFlow.set({ source: id })} />
-        <p className="text-xs text-muted-foreground">Automatic broker sync is planned for Pro. It is not available yet.</p>
+        <p className="text-xs text-muted-foreground">
+          MetaTrader, cTrader, Quantower and NinjaTrader can also send trades on their own with a free add-on (Pro).{' '}
+          <Link to="/sync" className="text-primary underline underline-offset-2">See TradeQut Sync</Link>.
+        </p>
         {accounts.length > 0 && <PastImports accounts={accounts} sources={sources} onView={actions.viewBatch} />}
       </div>
     );

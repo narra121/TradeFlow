@@ -70,7 +70,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Prop firm trading journal',
     parent: FOREX,
     publishedAt: '2026-11-15',
-    updatedAt: '2026-12-05',
+    updatedAt: '2026-12-06',
   },
   {
     path: INDIA.path,
@@ -119,7 +119,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Upstox trading journal',
     parent: INDIA,
     publishedAt: '2026-11-14',
-    updatedAt: '2026-11-24',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/groww-trading-journal',
@@ -129,7 +129,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Groww trading journal',
     parent: INDIA,
     publishedAt: '2026-11-14',
-    updatedAt: '2026-11-14',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/angel-one-trading-journal',
@@ -139,7 +139,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Angel One trading journal',
     parent: INDIA,
     publishedAt: '2026-11-14',
-    updatedAt: '2026-11-24',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/dhan-trading-journal',
@@ -236,7 +236,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'TradeZella alternative',
     parent: ALTERNATIVES,
     publishedAt: '2026-11-11',
-    updatedAt: '2026-12-05',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/alternatives/tradersync',
@@ -256,7 +256,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'TradesViz alternative',
     parent: ALTERNATIVES,
     publishedAt: '2026-11-11',
-    updatedAt: '2026-12-05',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/alternatives/tradervue',
@@ -266,7 +266,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Tradervue alternative',
     parent: ALTERNATIVES,
     publishedAt: '2026-11-14',
-    updatedAt: '2026-12-05',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/alternatives/edgewonk',
@@ -276,7 +276,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Edgewonk alternative',
     parent: ALTERNATIVES,
     publishedAt: '2026-11-14',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/alternatives/myfxbook',
