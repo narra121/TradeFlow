@@ -22,6 +22,7 @@ import {
   CompoundingCalculatorPage,
   ExpectancyCalculatorPage,
   FoTurnoverCalculatorPage,
+  ZerodhaTradebookAnalyzerPage,
   FoChargesRatesPage,
   EquityCurveSimulatorPage,
   NewYorkSessionPage,
@@ -64,6 +65,7 @@ export const PublicRoutes = (
         <Route path="/resources/compounding-calculator" element={<CompoundingCalculatorPage />} />
         <Route path="/resources/expectancy-calculator" element={<ExpectancyCalculatorPage />} />
         <Route path="/resources/fo-turnover-calculator" element={<FoTurnoverCalculatorPage />} />
+        <Route path="/resources/zerodha-tradebook-analyzer" element={<ZerodhaTradebookAnalyzerPage />} />
         <Route path="/resources/fo-charges-rates" element={<FoChargesRatesPage />} />
         <Route path="/resources/equity-curve-simulator" element={<EquityCurveSimulatorPage />} />
         <Route path="/resources/forex-market-hours/new-york-session" element={<NewYorkSessionPage />} />

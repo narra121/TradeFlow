@@ -23,7 +23,7 @@ describe('ResourcesPage', () => {
 
   it('links the India F&O tools, the Excel template and the SEBI study', () => {
     renderWithProviders(<ResourcesPage />);
-    for (const href of ['/resources/expectancy-calculator', '/resources/fo-turnover-calculator', '/resources/fo-charges-rates', '/blog/trading-journal-excel-template', '/sebi-fo-study']) {
+    for (const href of ['/resources/expectancy-calculator', '/resources/fo-turnover-calculator', '/resources/zerodha-tradebook-analyzer', '/resources/fo-charges-rates', '/blog/trading-journal-excel-template', '/sebi-fo-study']) {
       expect(document.querySelector(`a[href="${href}"]`), href).not.toBeNull();
     }
   });

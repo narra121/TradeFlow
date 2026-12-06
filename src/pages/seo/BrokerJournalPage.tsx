@@ -30,6 +30,12 @@ export function BrokerJournalPage({ id }: { id: BrokerPage['id'] }) {
       {b.exportNotes.map((n) => (
         <P key={n}>{n}</P>
       ))}
+      {b.freeTool && (
+        <P>
+          To look at the CSV before you sign up, the free <A to={b.freeTool.path}>{b.freeTool.label}</A> works out realised
+          P&amp;L per trade, win rate and drawdown in your browser. The file is not uploaded.
+        </P>
+      )}
       <SignupCta />
 
       <H2>What the {b.name} file contains</H2>

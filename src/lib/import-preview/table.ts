@@ -1,6 +1,45 @@
 // Vendored from JournalAWSSetup src/features/import/table.ts at commit 3195a83: the helpers the MetaTrader parser uses; keep in step.
+// Also vendored from the same file and commit, for the Zerodha tradebook analyzer: findHeaderRow, cellGetter and istDate.
+import type { Row } from './csv';
 
 export const normHeader = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+export interface HeaderMatch {
+  index: number;
+  /** normalised header name → column index (first occurrence) */
+  col: Map<string, number>;
+  headers: string[];
+}
+
+/**
+ * First row (within the first `scanRows`) containing every `required` header (normalised). Preamble rows
+ * such as client id or date range are skipped this way.
+ */
+export function findHeaderRow(rows: Row[], required: string[], scanRows = 60): HeaderMatch | null {
+  const req = required.map(normHeader);
+  for (let i = 0; i < Math.min(rows.length, scanRows); i++) {
+    const normed = rows[i].map(normHeader);
+    if (req.every((r) => normed.includes(r))) {
+      const col = new Map<string, number>();
+      normed.forEach((h, j) => {
+        if (h && !col.has(h)) col.set(h, j);
+      });
+      return { index: i, col, headers: rows[i] };
+    }
+  }
+  return null;
+}
+
+/** Accessor for one data row by normalised header (first match among aliases). */
+export function cellGetter(m: HeaderMatch, row: Row) {
+  return (...aliases: string[]): string => {
+    for (const a of aliases) {
+      const j = m.col.get(normHeader(a));
+      if (j != null && row[j] != null && row[j] !== '') return row[j];
+    }
+    return '';
+  };
+}
 
 /**
  * Parses numbers as brokers print them: "1,23,456.50", "1 234.56", "(12.30)" negative, "₹ 1,200", "-",
@@ -74,8 +113,15 @@ export function parseLocalDateTime(date: string, time = '', order: DateOrder = '
   return { y, mo, d, h, mi, s: sec };
 }
 
+export const IST_OFFSET_MINUTES = 330;
+
 /** Wall-clock time at `offsetMinutes` east of UTC → UTC ISO string ('…Z'). */
 export function toUtcIso(t: LocalDateTime, offsetMinutes: number): string {
   const ms = Date.UTC(t.y, t.mo - 1, t.d, t.h, t.mi, t.s) - offsetMinutes * 60000;
   return new Date(ms).toISOString();
+}
+
+/** IST calendar date (YYYY-MM-DD) of a UTC ISO instant. */
+export function istDate(iso: string): string {
+  return new Date(Date.parse(iso) + IST_OFFSET_MINUTES * 60000).toISOString().slice(0, 10);
 }

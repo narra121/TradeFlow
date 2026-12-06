@@ -116,6 +116,11 @@ export default function FoTradingJournalPage() {
         <A to="/import-trades-from-screenshot">import the trades from a screenshot</A>. TradeQut does not connect to your
         broker account; automatic sync is planned, not available.
       </P>
+      <P>
+        To look at a Zerodha F&amp;O tradebook before you sign up, the free{' '}
+        <A to="/resources/zerodha-tradebook-analyzer">Zerodha tradebook analyzer</A> works out realised P&amp;L, win rate and
+        drawdown from the CSV in your browser.
+      </P>
 
       <H2>Rules, and a tax report for your CA</H2>
       <P>

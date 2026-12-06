@@ -62,6 +62,7 @@ const STATIC_ROUTES: PublicRoute[] = [
   { path: '/resources/compounding-calculator', kind: 'resource', label: 'Forex compounding calculator', lastmod: '2026-11-15', inSitemap: true },
   { path: '/resources/expectancy-calculator', kind: 'resource', label: 'Expectancy and break-even win rate calculator', lastmod: '2026-11-15', inSitemap: true },
   { path: '/resources/fo-turnover-calculator', kind: 'resource', label: 'F&O turnover calculator for tax audit', lastmod: '2026-11-21', inSitemap: true },
+  { path: '/resources/zerodha-tradebook-analyzer', kind: 'resource', label: 'Zerodha tradebook analyzer', lastmod: '2026-12-05', inSitemap: true, description: 'Realised P&L per trade, win rate, profit factor and drawdown from a Zerodha Console tradebook CSV, worked out in the browser with nothing uploaded' },
   { path: '/resources/fo-charges-rates', kind: 'resource', label: 'STT rates 2026: F&O, intraday and delivery', lastmod: '2026-11-21', inSitemap: true },
   { path: '/resources/equity-curve-simulator', kind: 'resource', label: 'Equity curve simulator', lastmod: '2026-11-21', inSitemap: true },
   { path: '/resources/forex-market-hours/new-york-session', kind: 'resource', label: 'New York forex session time', lastmod: '2026-11-21', inSitemap: true, description: 'Open and close of the New York session in 16 time zones, winter and summer, with the year\'s US and UK clock changes' },

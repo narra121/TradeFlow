@@ -28,6 +28,7 @@ export const RiskOfRuinCalculatorPage = lazyPage(() => import('@/pages/resources
 export const CompoundingCalculatorPage = lazyPage(() => import('@/pages/resources/CompoundingCalculatorPage').then(m => ({ default: m.CompoundingCalculatorPage })));
 export const ExpectancyCalculatorPage = lazyPage(() => import('@/pages/resources/ExpectancyCalculatorPage').then(m => ({ default: m.ExpectancyCalculatorPage })));
 export const FoTurnoverCalculatorPage = lazyPage(() => import('@/pages/resources/FoTurnoverCalculatorPage').then(m => ({ default: m.FoTurnoverCalculatorPage })));
+export const ZerodhaTradebookAnalyzerPage = lazyPage(() => import('@/pages/resources/ZerodhaTradebookAnalyzerPage').then(m => ({ default: m.ZerodhaTradebookAnalyzerPage })));
 export const FoChargesRatesPage = lazyPage(() => import('@/pages/resources/FoChargesRatesPage').then(m => ({ default: m.FoChargesRatesPage })));
 export const EquityCurveSimulatorPage = lazyPage(() => import('@/pages/resources/EquityCurveSimulatorPage').then(m => ({ default: m.EquityCurveSimulatorPage })));
 export const NewYorkSessionPage = lazyPage(() => import('@/pages/resources/sessions/NewYorkSessionPage').then(m => ({ default: m.NewYorkSessionPage })));
@@ -68,6 +69,7 @@ export const PAGE_AT: Record<string, LazyPage> = {
   '/resources/compounding-calculator': CompoundingCalculatorPage,
   '/resources/expectancy-calculator': ExpectancyCalculatorPage,
   '/resources/fo-turnover-calculator': FoTurnoverCalculatorPage,
+  '/resources/zerodha-tradebook-analyzer': ZerodhaTradebookAnalyzerPage,
   '/resources/fo-charges-rates': FoChargesRatesPage,
   '/resources/equity-curve-simulator': EquityCurveSimulatorPage,
   '/resources/forex-market-hours/new-york-session': NewYorkSessionPage,
