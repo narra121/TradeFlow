@@ -32,6 +32,9 @@ export function RbiAlertNote({ listed = [], callout = false }: { listed?: Listed
       open an account with a broker or a prop firm. TradeQut recommends no firm or broker.
     </>
   );
-  if (callout) return <Callout title="If you trade from India">{text}</Callout>;
-  return <P>If you trade from India: {text}</P>;
+  return (
+    <div data-shared-note="rbi-alert-list">
+      {callout ? <Callout title="If you trade from India">{text}</Callout> : <P>If you trade from India: {text}</P>}
+    </div>
+  );
 }
