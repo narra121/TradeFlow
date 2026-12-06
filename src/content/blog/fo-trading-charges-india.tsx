@@ -124,7 +124,7 @@ export default function FoTradingChargesIndia() {
         <li>Your gross and net P&amp;L, so you can see how much charges cost over a month.</li>
       </UL>
       <P>
-        In TradeQut, trades imported from Indian brokers carry estimated charges. Pro includes a tax report for each financial year: the charges split into STT, exchange charges, SEBI fee and stamp duty, with brokerage, GST and other charges as the remainder, and P&amp;L by tax category (intraday equity, F&amp;O, commodity, short- and long-term delivery) to take to your CA. TradeQut does not
+        In TradeQut, trades imported from Indian brokers carry their charges: read from the Dhan report, and estimated for Zerodha, Upstox, Angel One and Groww files. Pro includes a tax report for each financial year: the charges split into STT, exchange charges, SEBI fee and stamp duty, with brokerage, GST and other charges as the remainder, and P&amp;L by tax category (intraday equity, F&amp;O, commodity, short- and long-term delivery) to take to your CA. TradeQut does not
         file taxes and this is not tax advice; speak to a chartered accountant for ITR treatment of F&amp;O income.
       </P>
 
