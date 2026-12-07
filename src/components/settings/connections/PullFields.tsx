@@ -140,7 +140,7 @@ function RithmicTarget({ id, state, errors }: { id: string; state: PullCredentia
           <ul role="listbox" aria-label="Systems" className="max-h-32 overflow-y-auto rounded-md border border-input">
             {shown.map((s) => (
               <li key={s} role="none">
-                <button type="button" role="option" aria-selected={s === systemName} onClick={() => set('systemName', s)} className={cn('w-full px-3 py-1.5 text-left text-sm hover:bg-secondary [@media(pointer:coarse)]:min-h-11', s === systemName && 'bg-secondary font-medium')}>
+                <button type="button" role="option" aria-selected={s === systemName} onClick={() => { set('systemName', s); setSearch(s); }} className={cn('w-full px-3 py-1.5 text-left text-sm hover:bg-secondary [@media(pointer:coarse)]:min-h-11', s === systemName && 'bg-secondary font-medium')}>
                   {s}
                 </button>
               </li>
