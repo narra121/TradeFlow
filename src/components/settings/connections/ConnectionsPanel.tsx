@@ -96,7 +96,7 @@ function BoundCard({ c }: { c: ConnectionView }) {
       )}
       {failure && <p role="alert" className="mt-2 text-xs text-error">{failure}</p>}
       <div className="mt-3 flex flex-wrap gap-2">
-        {c.needsToken && !pasting && <Button type="button" size="sm" onClick={() => setPasting(true)}>Paste a new token</Button>}
+        {c.needsToken && !pasting && <Button type="button" size="sm" onClick={() => { setFailure(null); setTestResult(null); setPasting(true); }}>Paste a new token</Button>}
         {pull && (
           <Button
             type="button"

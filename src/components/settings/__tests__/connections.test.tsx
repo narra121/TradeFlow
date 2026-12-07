@@ -416,6 +416,18 @@ describe('Server pulls', () => {
     expect(JSON.stringify(store.getState())).not.toContain('NEW-SECRET-TOKEN');
   });
 
+  it('a failed Test connection does not stay on screen next to the token form', async () => {
+    fake = installFakeSync({ connections: [pullConnection({ needsToken: true })], accounts: [account()] });
+    const user = userEvent.setup();
+    renderWithProviders(<ConnectionsPanel />);
+    fake.failNext(/pulls\/c_pull\/test$/, 400, 'TOKEN_REJECTED', 'rejected');
+    await user.click(await screen.findByRole('button', { name: /test connection/i }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(/broker rejected this token/i);
+    await user.click(await screen.findByRole('button', { name: /paste a new token/i }));
+    await user.type(screen.getByLabelText(/access token/i), 'x');
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
   it('IBKR token update asks for the query ID again; OANDA asks for the token only', async () => {
     fake = installFakeSync({
       connections: [
