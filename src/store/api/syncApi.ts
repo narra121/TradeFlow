@@ -1,4 +1,4 @@
-import type { ApiKeyView, BindRequest, ConnectionsResponse, ConnectionView, CreatedKey, HeldView } from '@/lib/sync/types';
+import type { ApiKeyView, BindRequest, ConnectionsResponse, ConnectionView, CreatedKey, HeldView, PullConnectRequest } from '@/lib/sync/types';
 import { api } from './baseApi';
 
 const apiWithTags = api.enhanceEndpoints({ addTagTypes: ['SyncKeys', 'SyncConnections', 'SyncHeld'] });
@@ -49,6 +49,23 @@ export const syncApi = apiWithTags.injectEndpoints({
       ...connectionAction,
     }),
 
+    /** §11: the token is checked with the broker before it is saved; the new connection arrives already bound. */
+    connectPull: builder.mutation<ConnectionView, PullConnectRequest>({
+      query: (body) => ({ url: '/sync/pulls/connect', method: 'POST', body }),
+      transformResponse: (r: { connection: ConnectionView }) => r.connection,
+      invalidatesTags: ['SyncConnections', { type: 'Accounts', id: 'LIST' }],
+    }),
+    updatePullToken: builder.mutation<ConnectionView, { ref: string; credentials: Record<string, string> }>({
+      query: ({ ref, credentials }) => ({ url: `/sync/pulls/${encodeURIComponent(ref)}/token`, method: 'PUT', body: { credentials } }),
+      transformResponse: (r: { connection: ConnectionView }) => r.connection,
+      ...connectionAction,
+    }),
+    /** A refused token also sets `needsToken` on the server, so the list is read again. */
+    testPullConnection: builder.mutation<{ ok: true; tokenExpiresAt: string | null }, string>({
+      query: (ref) => ({ url: `/sync/pulls/${encodeURIComponent(ref)}/test`, method: 'POST' }),
+      ...connectionAction,
+    }),
+
     getSyncHeld: builder.query<HeldView[], void>({
       query: () => '/sync/held',
       transformResponse: (r: { items: HeldView[] }) => r.items,
@@ -74,6 +91,9 @@ export const {
   useIgnoreSyncConnectionMutation,
   useDisconnectSyncConnectionMutation,
   useBackfillSyncConnectionMutation,
+  useConnectPullMutation,
+  useUpdatePullTokenMutation,
+  useTestPullConnectionMutation,
   useGetSyncHeldQuery,
   useKeepSyncHeldMutation,
   useDiscardSyncHeldMutation,

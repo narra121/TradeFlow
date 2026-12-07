@@ -1,4 +1,4 @@
-// In-memory stand-in for CONTRACT §2, §5 and §6 behind `fetch`, for tests. Responses use the real envelope and error body.
+// In-memory stand-in for CONTRACT §2, §5, §6 and §11 behind `fetch`, for tests. Responses use the real envelope and error body.
 import { vi } from 'vitest';
 import type { ApiKeyView, ConnectionView, HeldView } from '../types';
 
@@ -49,8 +49,8 @@ class FakeRequest {
 
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 const ok = (data: unknown, status = 200) => json(status, { success: true, message: 'Success', data });
-export const apiError = (status: number, errorCode: string, message: string) =>
-  json(status, { success: false, message, errorCode, errorMessage: message, error: { code: errorCode } });
+export const apiError = (status: number, errorCode: string, message: string, extra: Record<string, unknown> = {}) =>
+  json(status, { success: false, message, errorCode, errorMessage: message, error: { code: errorCode, ...extra } });
 
 export const account = (over: Partial<FakeAccount> = {}): FakeAccount => ({
   id: 'a1', name: 'IC Live', broker: 'IC Markets', type: 'personal', status: 'active', balance: 0, initialBalance: 0, currency: 'USD', createdAt: '2026-12-01T00:00:00Z', tradeCount: 0, ...over,
@@ -61,6 +61,12 @@ export const connection = (over: Partial<ConnectionView> = {}): ConnectionView =
   status: 'pending', accountId: null, accountName: null, firstSeenAt: '2026-12-06T10:00:00Z', lastHeartbeatAt: '2026-12-06T10:00:00Z', addonVersion: '1.0.0',
   backfillFrom: null, counters: { received: 0, created: 0, duplicates: 0, held: 0, rejected: 0 }, lastError: null, ...over,
 });
+
+export const pullConnection = (over: Partial<ConnectionView> = {}): ConnectionView =>
+  connection({
+    connectionRef: 'c_pull', platform: 'dhan', brokerServer: 'dhan', brokerAccount: '1100123456', brokerName: 'Dhan', accountCurrency: 'INR', status: 'bound', accountId: 'a1', accountName: 'IC Live',
+    addonVersion: 'pull', route: 'pull', needsToken: false, tokenExpiresAt: '2026-12-08T04:10:00.000Z', lastSyncAt: '2026-12-06T10:00:00Z', ...over,
+  });
 
 export const key = (over: Partial<ApiKeyView> = {}): ApiKeyView => ({ keyId: 'k_1', name: 'MT5 laptop', last4: 'k9Qx', createdAt: '2026-12-01T00:00:00Z', lastUsedAt: null, ...over });
 
@@ -77,21 +83,21 @@ export interface FakeSync {
   state: FakeSyncState;
   calls: FakeCall[];
   /** The next call whose path matches answers with this error instead. */
-  failNext: (path: RegExp, status: number, errorCode: string, message: string) => void;
+  failNext: (path: RegExp, status: number, errorCode: string, message: string, extra?: Record<string, unknown>) => void;
   uninstall: () => void;
 }
 
 export function installFakeSync(initial: Partial<FakeSyncState> = {}): FakeSync {
   const state: FakeSyncState = { keys: [], connections: [], held: [], accounts: [], ...initial };
   const calls: FakeCall[] = [];
-  const failures: { path: RegExp; status: number; code: string; message: string }[] = [];
+  const failures: { path: RegExp; status: number; code: string; message: string; extra?: Record<string, unknown> }[] = [];
   let seq = 0;
 
   const route = (method: string, path: string, body: Record<string, unknown> | undefined): Response => {
     const fail = failures.findIndex((f) => f.path.test(path));
     if (fail >= 0) {
       const [f] = failures.splice(fail, 1);
-      return apiError(f.status, f.code, f.message);
+      return apiError(f.status, f.code, f.message, f.extra);
     }
     let m: RegExpExecArray | null;
     if (method === 'GET' && path === '/accounts') return ok({ accounts: state.accounts });
@@ -127,6 +133,31 @@ export function installFakeSync(initial: Partial<FakeSyncState> = {}): FakeSync 
       }
       return ok({ connection: c });
     }
+    if (method === 'POST' && path === '/sync/pulls/connect') {
+      const platform = String(body?.platform) as 'dhan' | 'ibkr' | 'oanda';
+      const creds = (body?.credentials ?? {}) as Record<string, string>;
+      const target = typeof body?.accountId === 'string' ? state.accounts.find((a) => a.id === body.accountId) : undefined;
+      seq += 1;
+      const identity = { dhan: ['dhan', creds.clientId], ibkr: ['ibkr', creds.brokerAccountId], oanda: [`oanda-${creds.environment}`, creds.brokerAccountId ?? '101-001-1234567-001'] }[platform];
+      const created = pullConnection({
+        connectionRef: `c_pull${seq}`, platform, brokerServer: identity[0], brokerAccount: identity[1], accountId: target?.id ?? 'a_new', accountName: target?.name ?? String(body?.newAccountName ?? ''),
+        tokenExpiresAt: platform === 'dhan' ? '2026-12-08T04:10:00.000Z' : null, lastSyncAt: null, lastHeartbeatAt: '2026-12-07T05:30:00Z',
+      });
+      state.connections.push(created);
+      return ok({ connection: created }, 201);
+    }
+    if (method === 'PUT' && (m = /^\/sync\/pulls\/([^/]+)\/token$/.exec(path))) {
+      const c = state.connections.find((x) => x.connectionRef === m![1] && x.route === 'pull');
+      if (!c) return apiError(404, 'NOT_FOUND', 'Connection not found.');
+      c.needsToken = false;
+      c.lastError = null;
+      return ok({ connection: c });
+    }
+    if (method === 'POST' && (m = /^\/sync\/pulls\/([^/]+)\/test$/.exec(path))) {
+      const c = state.connections.find((x) => x.connectionRef === m![1] && x.route === 'pull');
+      if (!c) return apiError(404, 'NOT_FOUND', 'Connection not found.');
+      return ok({ ok: true, tokenExpiresAt: c.tokenExpiresAt ?? null });
+    }
     if (method === 'GET' && path === '/sync/held') return ok({ items: state.held });
     if (method === 'POST' && (m = /^\/sync\/held\/([^/]+)\/(keep|discard)$/.exec(path))) {
       if (!state.held.some((h) => h.heldId === m![1])) return apiError(404, 'NOT_FOUND', 'Item not found.');
@@ -151,7 +182,7 @@ export function installFakeSync(initial: Partial<FakeSyncState> = {}): FakeSync 
   return {
     state,
     calls,
-    failNext: (path, status, code, message) => failures.push({ path, status, code, message }),
+    failNext: (path, status, code, message, extra) => failures.push({ path, status, code, message, extra }),
     uninstall: () => {
       vi.unstubAllGlobals();
     },

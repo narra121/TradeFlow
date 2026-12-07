@@ -7,7 +7,7 @@ import { configureStore } from '@reduxjs/toolkit';
 vi.mock('@/lib/auth/authService', () => ({ getIdToken: vi.fn(async () => 'tok') }));
 
 import { api } from '@/store/api/baseApi';
-import { connection, installFakeSync, type FakeSync } from '@/lib/sync/__tests__/fakeServer';
+import { connection, installFakeSync, pullConnection, type FakeSync } from '@/lib/sync/__tests__/fakeServer';
 import { useStaleSync } from '../useStaleSync';
 
 let fake: FakeSync;
@@ -31,6 +31,17 @@ describe('useStaleSync', () => {
   it('lists the bound connections with no heartbeat for 24 h', async () => {
     const { result } = renderHook(() => useStaleSync(true), { wrapper });
     await waitFor(() => expect(result.current).toEqual([{ ref: 'c_old', name: 'IC Live', lastHeartbeatAt: old }]));
+  });
+
+  it('never lists a pull connection, however old its last poll', async () => {
+    fake.state.connections.push(
+      pullConnection({ connectionRef: 'c_dhan', lastHeartbeatAt: old }),
+      pullConnection({ connectionRef: 'c_ibkr', platform: 'ibkr', lastHeartbeatAt: old }),
+      pullConnection({ connectionRef: 'c_tok', needsToken: true, lastHeartbeatAt: old }),
+    );
+    const { result } = renderHook(() => useStaleSync(true), { wrapper });
+    await waitFor(() => expect(result.current).toEqual([{ ref: 'c_old', name: 'IC Live', lastHeartbeatAt: old }]));
+    expect(fake.calls.some((c) => c.path === '/sync/connections')).toBe(true);
   });
 
   it('asks the server nothing when the plan has no sync', async () => {

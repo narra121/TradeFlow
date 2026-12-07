@@ -3,6 +3,9 @@ import type { NormalizedTrade } from '@/types/import';
 
 export type SyncPlatform = 'mt5' | 'mt4' | 'ctrader' | 'quantower' | 'ninjatrader';
 
+/** Brokers TradeQut fetches from with a token the user pastes (CONTRACT §11). */
+export type PullPlatform = 'dhan' | 'ibkr' | 'oanda';
+
 export interface ApiKeyView {
   keyId: string;
   name: string;
@@ -23,7 +26,7 @@ export interface ConnectionCounters {
 
 export interface ConnectionView {
   connectionRef: string;
-  platform: SyncPlatform;
+  platform: SyncPlatform | PullPlatform;
   brokerServer: string;
   brokerAccount: string;
   brokerName: string | null;
@@ -38,6 +41,13 @@ export interface ConnectionView {
   backfillFrom: string | null;
   counters: ConnectionCounters;
   lastError: string | null;
+  /** Only pull connections (§11): a missing `route` is an add-on connection. */
+  route?: 'pull';
+  /** The broker refused the saved token; polling is stopped until a new one is pasted. */
+  needsToken?: boolean;
+  /** Dhan only, else null. */
+  tokenExpiresAt?: string | null;
+  lastSyncAt?: string | null;
 }
 
 export type SyncHistory = 'all' | 'last_30_days' | 'from_last_imported' | 'from_date';
@@ -62,6 +72,12 @@ export interface ConnectionsResponse {
   connections: ConnectionView[];
   heldCount: number;
 }
+
+/** §11.1: one of accountId / newAccountName, history and, for from_date, fromDate, plus the broker credentials. */
+export type PullConnectRequest = { platform: PullPlatform; credentials: Record<string, string> } & (
+  | { accountId: string; newAccountName?: never; history: SyncHistory; fromDate?: string }
+  | { newAccountName: string; accountId?: never; history: SyncHistory; fromDate?: string }
+);
 
 export interface CreatedKey {
   key: ApiKeyView;

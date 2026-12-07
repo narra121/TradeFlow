@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { defaultHistory, STALE_AFTER_MS, staleConnections, syncErrorMessage, PLATFORMS, platformLabel, relativeTime, historyLabel } from '../api';
+import { defaultHistory, STALE_AFTER_MS, staleConnections, syncErrorMessage, PLATFORMS, platformLabel, relativeTime, historyLabel, PULL_PLATFORMS, pullErrorInfo, isPullConnection, PLAN_PAUSED_TEXT, pullIdentity } from '../api';
 import type { ConnectionView } from '../types';
 
 const conn = (over: Partial<ConnectionView>): ConnectionView => ({
@@ -26,6 +26,12 @@ describe('staleConnections', () => {
     const lastHeartbeatAt = '2026-11-01T00:00:00Z';
     expect(staleConnections([conn({ status: 'pending', lastHeartbeatAt }), conn({ status: 'ignored', lastHeartbeatAt }), conn({ status: 'disconnected', lastHeartbeatAt })], now)).toEqual([]);
   });
+  it('leaves out every pull connection, whether or not it needs a token: its schedule is not the add-on heartbeat', () => {
+    const lastHeartbeatAt = '2026-11-01T00:00:00Z';
+    expect(staleConnections([conn({ route: 'pull', platform: 'dhan', needsToken: true, lastHeartbeatAt })], now)).toEqual([]);
+    expect(staleConnections([conn({ route: 'pull', platform: 'dhan', needsToken: false, lastHeartbeatAt }), conn({ route: 'pull', platform: 'ibkr', lastHeartbeatAt }), conn({ route: 'pull', platform: 'oanda', lastHeartbeatAt })], now)).toEqual([]);
+    expect(staleConnections([conn({ route: 'pull', platform: 'dhan', lastHeartbeatAt }), conn({ lastHeartbeatAt })], now)).toHaveLength(1);
+  });
   it('ignores a bound connection that never sent a heartbeat time', () => {
     expect(staleConnections([conn({ lastHeartbeatAt: null })], now)).toEqual([]);
   });
@@ -45,6 +51,44 @@ describe('syncErrorMessage', () => {
   it('falls back to the API message for other errors', () => {
     expect(syncErrorMessage(http(400, 'VALIDATION_ERROR', 'Name is required.'))).toBe('Name is required.');
   });
+});
+
+describe('pull connections', () => {
+  it('lists Dhan, IBKR and OANDA with a cadence line each (CONTRACT §11.5) and no invented steps', () => {
+    expect(PULL_PLATFORMS.map((p) => p.id)).toEqual(['dhan', 'ibkr', 'oanda']);
+    expect(PULL_PLATFORMS.find((p) => p.id === 'dhan')?.cadence).toBe('Checked every 15 minutes from 09:15 to 15:30 IST on weekdays, and once after the close at 15:45 IST.');
+    expect(PULL_PLATFORMS.find((p) => p.id === 'ibkr')?.cadence).toBe('Checked once a day at 09:30 UTC, after IBKR has built the statement.');
+    expect(PULL_PLATFORMS.find((p) => p.id === 'oanda')?.cadence).toBe('Checked every 15 minutes, all week.');
+    expect(PULL_PLATFORMS.find((p) => p.id === 'dhan')?.steps.join(' ')).toMatch(/web\.dhan\.co.*My Profile.*DhanHQ Trading APIs/);
+    expect(PULL_PLATFORMS.find((p) => p.id === 'ibkr')?.steps.join(' ')).toMatch(/Performance & Reports.*Flex Queries.*Trades.*Execution/);
+  });
+  it('names the pull platforms and tells pull from add-on by route', () => {
+    expect(platformLabel('dhan')).toBe('Dhan');
+    expect(platformLabel('ibkr')).toBe('IBKR');
+    expect(platformLabel('oanda')).toBe('OANDA');
+    expect(isPullConnection(conn({ route: 'pull', platform: 'dhan' }))).toBe(true);
+    expect(isPullConnection(conn({}))).toBe(false);
+  });
+  it('shows who the connection is without the server-set brokerServer for Dhan and IBKR, and the environment for OANDA', () => {
+    expect(pullIdentity(conn({ route: 'pull', platform: 'dhan', brokerServer: 'dhan', brokerAccount: '1100123456' }))).toBe('Dhan · client 1100123456');
+    expect(pullIdentity(conn({ route: 'pull', platform: 'ibkr', brokerServer: 'ibkr', brokerAccount: 'U1234567' }))).toBe('IBKR · U1234567');
+    expect(pullIdentity(conn({ route: 'pull', platform: 'oanda', brokerServer: 'oanda-practice', brokerAccount: '101-001-1-001' }))).toBe('OANDA practice · 101-001-1-001');
+    expect(pullIdentity(conn({ route: 'pull', platform: 'oanda', brokerServer: 'oanda-live', brokerAccount: '001-001-1-001' }))).toBe('OANDA live · 001-001-1-001');
+  });
+  it('reads field errors and the OANDA account list from the error body', () => {
+    const err = { status: 400, data: { success: false, message: 'Check the credentials.', errorCode: 'VALIDATION_ERROR', error: { code: 'VALIDATION_ERROR', fields: [{ field: 'credentials.accessToken', message: 'Paste the access token from web.dhan.co.' }] } } };
+    expect(pullErrorInfo(err)).toMatchObject({ code: 'VALIDATION_ERROR', fields: { accessToken: 'Paste the access token from web.dhan.co.' } });
+    const several = { status: 400, data: { errorCode: 'ACCOUNT_REQUIRED', message: 'Choose one.', error: { code: 'ACCOUNT_REQUIRED', accounts: ['101-001-1-001', '101-001-1-002'] } } };
+    expect(pullErrorInfo(several).accounts).toEqual(['101-001-1-001', '101-001-1-002']);
+    expect(pullErrorInfo({ status: 500, data: {} }).fields).toEqual({});
+  });
+  it('words the pull errors', () => {
+    const http = (status: number, errorCode: string) => ({ status, data: { success: false, message: 'server text', errorCode, error: { code: errorCode } } });
+    expect(syncErrorMessage(http(400, 'TOKEN_REJECTED'))).toBe('The broker rejected this token. Check it and paste it again.');
+    expect(syncErrorMessage(http(502, 'BROKER_UNAVAILABLE'))).toBe('The broker did not answer. Try again in a moment.');
+    expect(syncErrorMessage(http(402, 'TRIAL_EXPIRED'))).toBe('Your free trial has ended. Upgrade to Pro to connect a broker account.');
+  });
+  it('the plan-paused sentence is the one the server writes into lastError', () => expect(PLAN_PAUSED_TEXT).toBe('Sync paused: TradeQut Pro needed.'));
 });
 
 describe('labels and time', () => {

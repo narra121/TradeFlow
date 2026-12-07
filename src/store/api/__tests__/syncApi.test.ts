@@ -5,7 +5,7 @@ vi.mock('@/lib/auth/authService', () => ({ getIdToken: vi.fn(async () => 'tok') 
 import { api } from '../baseApi';
 import { accountsApi } from '../accountsApi';
 import { syncApi } from '../syncApi';
-import { account, connection, held, installFakeSync, key, type FakeSync } from '@/lib/sync/__tests__/fakeServer';
+import { account, connection, held, installFakeSync, key, pullConnection, type FakeSync } from '@/lib/sync/__tests__/fakeServer';
 
 const makeStore = () => configureStore({ reducer: { [api.reducerPath]: api.reducer }, middleware: (g) => g().concat(api.middleware) });
 let fake: FakeSync;
@@ -84,5 +84,35 @@ describe('syncApi', () => {
     fake.failNext(/bind$/, 409, 'BROKER_ACCOUNT_CONFLICT', 'conflict');
     const res = await store.dispatch(syncApi.endpoints.bindSyncConnection.initiate({ ref: 'c_aaa', accountId: 'a1', history: 'all' }));
     expect(res.error).toMatchObject({ status: 409, data: { errorCode: 'BROKER_ACCOUNT_CONFLICT' } });
+  });
+
+  describe('pulls', () => {
+    it('connect posts the credentials and binding to /pulls/connect, returns the bound connection and refreshes the list', async () => {
+      const store = makeStore();
+      await store.dispatch(syncApi.endpoints.getSyncConnections.initiate()).unwrap();
+      const created = await store.dispatch(syncApi.endpoints.connectPull.initiate({ platform: 'dhan', credentials: { clientId: '1100123456', accessToken: 'tok' }, accountId: 'a1', history: 'all' })).unwrap();
+      expect(created).toMatchObject({ platform: 'dhan', status: 'bound', route: 'pull' });
+      expect(fake.calls.find((c) => c.path === '/sync/pulls/connect')?.body).toEqual({ platform: 'dhan', credentials: { clientId: '1100123456', accessToken: 'tok' }, accountId: 'a1', history: 'all' });
+      const list = await store.dispatch(syncApi.endpoints.getSyncConnections.initiate()).unwrap();
+      expect(list.connections.some((c) => c.connectionRef === created.connectionRef)).toBe(true);
+    });
+
+    it('update token PUTs only the credentials; test POSTs without a body', async () => {
+      fake.state.connections.push(pullConnection({ needsToken: true, lastError: 'The broker rejected the saved token. Paste a new one.' }));
+      const store = makeStore();
+      const updated = await store.dispatch(syncApi.endpoints.updatePullToken.initiate({ ref: 'c_pull', credentials: { accessToken: 'new' } })).unwrap();
+      expect(updated.needsToken).toBe(false);
+      expect(fake.calls.find((c) => c.method === 'PUT')).toMatchObject({ path: '/sync/pulls/c_pull/token', body: { credentials: { accessToken: 'new' } } });
+      const tested = await store.dispatch(syncApi.endpoints.testPullConnection.initiate('c_pull')).unwrap();
+      expect(tested).toEqual({ ok: true, tokenExpiresAt: '2026-12-08T04:10:00.000Z' });
+      expect(fake.calls.find((c) => c.path === '/sync/pulls/c_pull/test')?.body).toBeUndefined();
+    });
+
+    it('keeps the OANDA account list of ACCOUNT_REQUIRED on the error', async () => {
+      const store = makeStore();
+      fake.failNext(/pulls\/connect$/, 400, 'ACCOUNT_REQUIRED', 'Pick an account.', { accounts: ['101-001-1-001', '101-001-1-002'] });
+      const res = await store.dispatch(syncApi.endpoints.connectPull.initiate({ platform: 'oanda', credentials: { token: 't', environment: 'practice' }, newAccountName: 'OANDA', history: 'all' }));
+      expect(res.error).toMatchObject({ status: 400, data: { errorCode: 'ACCOUNT_REQUIRED', error: { accounts: ['101-001-1-001', '101-001-1-002'] } } });
+    });
   });
 });

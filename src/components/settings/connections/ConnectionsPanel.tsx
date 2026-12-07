@@ -7,16 +7,18 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { SectionHeading } from '@/components/settings/primitives';
-import { formatCount, formatDateShort } from '@/lib/format';
-import { platformLabel, relativeTime, syncErrorMessage } from '@/lib/sync/api';
-import type { ConnectionView } from '@/lib/sync/types';
+import { formatCount, formatDateShort, formatDateTime } from '@/lib/format';
+import { isPullConnection, PLAN_PAUSED_TEXT, platformLabel, PULL_PLATFORMS, pullIdentity, relativeTime, syncErrorMessage } from '@/lib/sync/api';
+import type { ConnectionView, PullPlatform } from '@/lib/sync/types';
 import { cn } from '@/lib/utils';
 import type { TradingAccount } from '@/types/trade';
 import { useGetAccountsQuery } from '@/store/api/accountsApi';
-import { useBackfillSyncConnectionMutation, useDisconnectSyncConnectionMutation, useGetSyncConnectionsQuery } from '@/store/api/syncApi';
+import { useBackfillSyncConnectionMutation, useDisconnectSyncConnectionMutation, useGetSyncConnectionsQuery, useTestPullConnectionMutation } from '@/store/api/syncApi';
 import { BindForm } from './BindForm';
 import { ConfirmDialog } from './ConfirmDialog';
 import { PlatformPickerDialog } from './PlatformPickerDialog';
+import { PullConnectDialog } from './PullConnectDialog';
+import { PullTokenForm } from './PullTokenForm';
 
 /** A new add-on shows up as a pending card without a page reload. */
 const POLL_MS = 15_000;
@@ -24,6 +26,7 @@ const POLL_MS = 15_000;
 const plural = (n: number, one: string, many = `${one}s`) => `${formatCount(n)} ${n === 1 ? one : many}`;
 
 function identity(c: ConnectionView): string {
+  if (isPullConnection(c)) return pullIdentity(c);
   return `${platformLabel(c.platform)} · ${c.brokerServer} · ${c.brokerAccount}`;
 }
 
@@ -34,9 +37,15 @@ function BoundCard({ c }: { c: ConnectionView }) {
   const [asking, setAsking] = useState(false);
   const [fromDate, setFromDate] = useState('');
   const [failure, setFailure] = useState<string | null>(null);
+  const [test, testState] = useTestPullConnectionMutation();
+  const [testResult, setTestResult] = useState<string | null>(null);
+  const [pasting, setPasting] = useState(false);
+  const pull = isPullConnection(c);
   const { counters } = c;
+  const paused = pull && c.lastError === PLAN_PAUSED_TEXT;
+  const lastSync = pull ? c.lastSyncAt ?? null : c.lastHeartbeatAt;
   const stats = [
-    `Last sync ${relativeTime(c.lastHeartbeatAt)}`,
+    lastSync || !pull ? `Last sync ${relativeTime(lastSync)}` : 'First sync within 15 minutes',
     `${formatCount(counters.created)} imported`,
     `${plural(counters.duplicates, 'duplicate')} skipped`,
     ...(counters.rejected > 0 ? [`${formatCount(counters.rejected)} rejected`] : []),
@@ -45,11 +54,22 @@ function BoundCard({ c }: { c: ConnectionView }) {
   return (
     <>
       <p className="flex items-center gap-2 text-13 font-medium">
-        <span className="h-2 w-2 shrink-0 rounded-full bg-profit" aria-hidden="true" />
+        <span className={cn('h-2 w-2 shrink-0 rounded-full', c.needsToken ? 'bg-loss' : 'bg-profit')} aria-hidden="true" />
         <span className="min-w-0 truncate">{identity(c)} → “{c.accountName}”</span>
       </p>
       <p className="mt-1 text-xs text-muted-foreground">{stats}</p>
-      {c.lastError && <p className="mt-1 text-xs text-loss">Last error: {c.lastError}</p>}
+      {pull && <p className="mt-1 text-xs text-muted-foreground">{PULL_PLATFORMS.find((p) => p.id === c.platform)?.cadence}</p>}
+      {pull && c.platform === 'dhan' && c.tokenExpiresAt && !c.needsToken && <p className="mt-1 text-xs text-muted-foreground">Token valid until {formatDateTime(c.tokenExpiresAt)}. TradeQut renews it before then.</p>}
+      {paused ? (
+        <p className="mt-1 text-xs text-muted-foreground">
+          {PLAN_PAUSED_TEXT}{' '}
+          <Link to="/app/settings/billing" className="font-medium text-primary hover:underline">See plans</Link>
+        </p>
+      ) : (
+        c.lastError && <p className="mt-1 text-xs text-loss">Last error: {c.lastError}</p>
+      )}
+      {testResult && <p role="status" className="mt-1 text-xs text-muted-foreground">{testResult}</p>}
+      {pasting && <PullTokenForm connection={c} onDone={() => setPasting(false)} onCancel={() => setPasting(false)} />}
       {c.backfillFrom && <p className="mt-1 text-xs text-muted-foreground">A history import is waiting for the add-on ({new Date(c.backfillFrom).getUTCFullYear() <= 1970 ? 'all available history' : `from ${formatDateShort(c.backfillFrom, true)}`}).</p>}
       {asking && (
         <form
@@ -76,6 +96,25 @@ function BoundCard({ c }: { c: ConnectionView }) {
       )}
       {failure && <p role="alert" className="mt-2 text-xs text-error">{failure}</p>}
       <div className="mt-3 flex flex-wrap gap-2">
+        {c.needsToken && !pasting && <Button type="button" size="sm" onClick={() => setPasting(true)}>Paste a new token</Button>}
+        {pull && (
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            disabled={testState.isLoading}
+            onClick={() => {
+              setTestResult(null);
+              setFailure(null);
+              test(c.connectionRef).unwrap().then(
+                (r) => setTestResult(r.tokenExpiresAt ? `The token works. Valid until ${formatDateTime(r.tokenExpiresAt)}.` : 'The token works.'),
+                (err) => setFailure(syncErrorMessage(err)),
+              );
+            }}
+          >
+            Test connection
+          </Button>
+        )}
         {!asking && c.platform !== 'ninjatrader' && <Button type="button" size="sm" variant="outline" onClick={() => setAsking(true)}>Request backfill</Button>}
         <Button type="button" size="sm" variant="outline" onClick={() => setConfirming(true)}>Disconnect</Button>
       </div>
@@ -97,6 +136,7 @@ function BoundCard({ c }: { c: ConnectionView }) {
 
 function ConnectionCard({ c, accounts }: { c: ConnectionView; accounts: TradingAccount[] }) {
   const [reconnect, setReconnect] = useState(false);
+  const pull = isPullConnection(c);
 
   let body: React.ReactNode;
   if (c.status === 'bound') body = <BoundCard c={c} />;
@@ -118,7 +158,7 @@ function ConnectionCard({ c, accounts }: { c: ConnectionView; accounts: TradingA
       <>
         <p className="text-13 font-medium">{identity(c)}</p>
         <p className="mt-0.5 text-xs text-muted-foreground">
-          Sync paused: TradeQut Pro needed.{' '}
+          {PLAN_PAUSED_TEXT}{' '}
           <Link to="/app/settings/billing" className="font-medium text-primary hover:underline">See plans</Link>
         </p>
       </>
@@ -129,7 +169,14 @@ function ConnectionCard({ c, accounts }: { c: ConnectionView; accounts: TradingA
       <>
         <p className="text-13 font-medium">{identity(c)}</p>
         <p className="mt-0.5 text-xs text-muted-foreground">{ignored ? 'Ignored' : `Disconnected. Trades already imported stay in ${c.accountName ?? 'their account'}.`}</p>
-        {reconnect ? (
+        {pull ? (
+          <>
+            <Button type="button" size="sm" variant="outline" className="mt-3" onClick={() => setReconnect(true)}>
+              {ignored ? 'Connect' : 'Connect again'}
+            </Button>
+            <PullConnectDialog open={reconnect} onOpenChange={setReconnect} accounts={accounts} initialPlatform={c.platform as PullPlatform} />
+          </>
+        ) : reconnect ? (
           <BindForm connection={c} accounts={accounts} again={!ignored} />
         ) : (
           <Button type="button" size="sm" variant="outline" className="mt-3" onClick={() => setReconnect(true)}>
@@ -148,6 +195,7 @@ export function ConnectionsPanel() {
   const { data, isLoading, isError, error, refetch } = useGetSyncConnectionsQuery(undefined, { pollingInterval: POLL_MS, skipPollingIfUnfocused: true, refetchOnMountOrArgChange: true });
   const { data: accountData } = useGetAccountsQuery();
   const [picking, setPicking] = useState(false);
+  const [pulling, setPulling] = useState(false);
   const accounts = accountData?.accounts ?? [];
   const connections = data?.connections ?? [];
 
@@ -155,9 +203,14 @@ export function ConnectionsPanel() {
     <section aria-labelledby="conn-h">
       <div className="flex items-start justify-between gap-3">
         <SectionHeading id="conn-h" title="Connections" hint="Platform add-ons send your closed trades here, so you do not import files." />
-        <Button type="button" size="sm" variant="outline" onClick={() => setPicking(true)}>
-          Connect a platform
-        </Button>
+        <div className="flex shrink-0 gap-2">
+          <Button type="button" size="sm" variant="outline" onClick={() => setPulling(true)}>
+            Connect a broker account
+          </Button>
+          <Button type="button" size="sm" variant="outline" onClick={() => setPicking(true)}>
+            Connect a platform
+          </Button>
+        </div>
       </div>
       {isLoading ? (
         <Skeleton className="h-20" />
@@ -170,9 +223,10 @@ export function ConnectionsPanel() {
           ))}
         </ul>
       ) : (
-        <EmptyState title="No platforms connected yet" description="Install the add-on for your platform and paste an API key. Its broker account appears here within a minute, ready to connect." />
+        <EmptyState title="No platforms connected yet" description="Install the add-on for your platform and paste an API key, or connect Dhan, IBKR or OANDA with a token. A detected broker account appears here within a minute, ready to connect." />
       )}
       <PlatformPickerDialog open={picking} onOpenChange={setPicking} />
+      {pulling && <PullConnectDialog open onOpenChange={setPulling} accounts={accounts} />}
     </section>
   );
 }

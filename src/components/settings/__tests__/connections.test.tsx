@@ -11,7 +11,7 @@ import { ConnectionsPanel } from '../connections/ConnectionsPanel';
 import { NeedsReviewPanel } from '../connections/NeedsReviewPanel';
 import { ConnectionsSection } from '../ConnectionsSection';
 import { renderWithProviders } from '@/test/test-utils';
-import { account, connection, held, installFakeSync, key, type FakeSync } from '@/lib/sync/__tests__/fakeServer';
+import { account, connection, held, installFakeSync, key, pullConnection, type FakeSync } from '@/lib/sync/__tests__/fakeServer';
 
 // Radix's checkbox measures itself with ResizeObserver, which jsdom lacks.
 globalThis.ResizeObserver ??= class {
@@ -277,6 +277,201 @@ describe('ConnectionsPanel', () => {
     renderWithProviders(<ConnectionsPanel />);
     expect(await screen.findByText(/couldn.t load your connections/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /retry/i })).toBeInTheDocument();
+  });
+});
+
+describe('Server pulls', () => {
+  const openDialog = async (user: ReturnType<typeof userEvent.setup>) => {
+    await user.click(await screen.findByRole('button', { name: /connect a broker account/i }));
+    return screen.findByRole('dialog', { name: /connect a broker account/i });
+  };
+  const connectButton = (dialog: HTMLElement) => within(dialog).getByRole('button', { name: /^connect$/i });
+
+  it('connects Dhan: steps, masked token, the same account choice as bind, and no secret left in the store', async () => {
+    fake = installFakeSync({ accounts: [account()] });
+    const user = userEvent.setup();
+    const { store } = renderWithProviders(<ConnectionsPanel />);
+    const dialog = await openDialog(user);
+    expect(within(dialog).getByText(/web\.dhan\.co.*my profile.*dhanhq trading apis/i)).toBeInTheDocument();
+    expect(within(dialog).getByText(/every 15 minutes from 09:15 to 15:30 IST/i)).toBeInTheDocument();
+    const token = within(dialog).getByLabelText(/access token/i);
+    expect(token).toHaveAttribute('type', 'password');
+    expect(token).toHaveAttribute('autocomplete', 'off');
+    expect(within(dialog).getByLabelText(/import history from/i)).toHaveValue('all');
+    expect(connectButton(dialog)).toBeDisabled();
+    await user.type(within(dialog).getByLabelText(/dhan client id/i), '1100123456');
+    await user.type(token, 'SECRET-DHAN-TOKEN');
+    await user.click(connectButton(dialog));
+    await waitFor(() => expect(posted(/pulls\/connect$/)).toHaveLength(1));
+    expect(posted(/pulls\/connect$/)[0].body).toEqual({ platform: 'dhan', credentials: { clientId: '1100123456', accessToken: 'SECRET-DHAN-TOKEN' }, newAccountName: 'Dhan', history: 'all' });
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(await screen.findByText(/Dhan · client 1100123456/)).toBeInTheDocument();
+    expect(JSON.stringify(store.getState())).not.toContain('SECRET-DHAN-TOKEN');
+  });
+
+  it('connects IBKR with the Flex token, query ID and account ID into an existing account', async () => {
+    fake = installFakeSync({ accounts: [account({ id: 'a1', name: 'IBKR main', tradeCount: 12 })] });
+    const user = userEvent.setup();
+    renderWithProviders(<ConnectionsPanel />);
+    const dialog = await openDialog(user);
+    await user.selectOptions(within(dialog).getByLabelText(/^broker$/i), 'ibkr');
+    expect(within(dialog).getByText(/performance & reports.*flex queries.*trades.*execution/i)).toBeInTheDocument();
+    expect(within(dialog).getByLabelText(/flex web service token/i)).toHaveAttribute('type', 'password');
+    await user.type(within(dialog).getByLabelText(/flex web service token/i), 'flex-token');
+    await user.type(within(dialog).getByLabelText(/flex query id/i), '987654');
+    await user.type(within(dialog).getByLabelText(/ibkr account id/i), 'U1234567');
+    await user.selectOptions(within(dialog).getByLabelText(/import into/i), 'a1');
+    await user.click(within(dialog).getByLabelText(/trades already in this account came from this login/i));
+    await user.click(connectButton(dialog));
+    await waitFor(() => expect(posted(/pulls\/connect$/)).toHaveLength(1));
+    expect(posted(/pulls\/connect$/)[0].body).toEqual({ platform: 'ibkr', credentials: { token: 'flex-token', queryId: '987654', brokerAccountId: 'U1234567' }, accountId: 'a1', history: 'from_last_imported' });
+  });
+
+  it('OANDA: asks which account when the token covers several, then sends the choice', async () => {
+    fake = installFakeSync();
+    const user = userEvent.setup();
+    renderWithProviders(<ConnectionsPanel />);
+    const dialog = await openDialog(user);
+    await user.selectOptions(within(dialog).getByLabelText(/^broker$/i), 'oanda');
+    await user.type(within(dialog).getByLabelText(/api token/i), 'oanda-token');
+    await user.selectOptions(within(dialog).getByLabelText(/environment/i), 'live');
+    fake.failNext(/pulls\/connect$/, 400, 'ACCOUNT_REQUIRED', 'Pick an account.', { accounts: ['001-004-1-001', '001-004-1-002'] });
+    await user.click(connectButton(dialog));
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent(/covers several oanda accounts/i);
+    expect(connectButton(dialog)).toBeDisabled();
+    await user.selectOptions(within(dialog).getByLabelText(/oanda account/i), '001-004-1-002');
+    await user.click(connectButton(dialog));
+    await waitFor(() => expect(posted(/pulls\/connect$/)).toHaveLength(2));
+    expect(posted(/pulls\/connect$/)[1].body).toEqual({ platform: 'oanda', credentials: { token: 'oanda-token', environment: 'live', brokerAccountId: '001-004-1-002' }, newAccountName: 'OANDA', history: 'all' });
+    expect(await screen.findByText(/OANDA live · 001-004-1-002/)).toBeInTheDocument();
+  });
+
+  it.each([
+    [400, 'TOKEN_REJECTED', /broker rejected this token/i],
+    [502, 'BROKER_UNAVAILABLE', /broker did not answer/i],
+    [409, 'BROKER_ACCOUNT_CONFLICT', /already syncs a different broker account/i],
+    [402, 'TRIAL_EXPIRED', /free trial has ended/i],
+  ])('says in words what a %i %s means and keeps no token in the store', async (status, code, text) => {
+    fake = installFakeSync();
+    const user = userEvent.setup();
+    const { store } = renderWithProviders(<ConnectionsPanel />);
+    const dialog = await openDialog(user);
+    await user.type(within(dialog).getByLabelText(/dhan client id/i), '1100123456');
+    await user.type(within(dialog).getByLabelText(/access token/i), 'SECRET-DHAN-TOKEN');
+    fake.failNext(/pulls\/connect$/, status, code, 'server words');
+    await user.click(connectButton(dialog));
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent(text);
+    expect(JSON.stringify(store.getState())).not.toContain('SECRET-DHAN-TOKEN');
+  });
+
+  it('shows a field error under its field', async () => {
+    fake = installFakeSync();
+    const user = userEvent.setup();
+    renderWithProviders(<ConnectionsPanel />);
+    const dialog = await openDialog(user);
+    await user.type(within(dialog).getByLabelText(/dhan client id/i), '1100123456');
+    await user.type(within(dialog).getByLabelText(/access token/i), 'x');
+    fake.failNext(/pulls\/connect$/, 400, 'VALIDATION_ERROR', 'Check the credentials.', { fields: [{ field: 'credentials.accessToken', message: 'Paste the access token from web.dhan.co.' }] });
+    await user.click(connectButton(dialog));
+    expect(await within(dialog).findByText('Paste the access token from web.dhan.co.')).toBeInTheDocument();
+    expect(within(dialog).getByLabelText(/access token/i)).toHaveAccessibleDescription('Paste the access token from web.dhan.co.');
+  });
+
+  it('shows a pull connection with cadence and token expiry, and no Bind form', async () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-06T10:15:00Z') });
+    fake = installFakeSync({ connections: [pullConnection({ lastSyncAt: '2026-12-06T10:00:00Z', lastHeartbeatAt: '2026-12-06T10:00:00Z' })], accounts: [account()] });
+    renderWithProviders(<ConnectionsPanel />);
+    expect(await screen.findByText(/Dhan · client 1100123456 → “IC Live”/)).toBeInTheDocument();
+    expect(screen.getByText(/last sync 15 min ago/i)).toBeInTheDocument();
+    expect(screen.getByText(/checked every 15 minutes from 09:15 to 15:30 IST on weekdays/i)).toBeInTheDocument();
+    expect(screen.getByText(/token valid until/i)).toBeInTheDocument();
+    expect(screen.queryByLabelText(/import into/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /paste a new token/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /request backfill/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^disconnect$/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /test connection/i })).toBeInTheDocument();
+  });
+
+  it('says the first sync is coming for a pull connection that has not synced yet', async () => {
+    fake = installFakeSync({ connections: [pullConnection({ lastSyncAt: null })], accounts: [account()] });
+    renderWithProviders(<ConnectionsPanel />);
+    expect(await screen.findByText(/first sync within 15 minutes/i)).toBeInTheDocument();
+  });
+
+  it('offers a new token when the broker refused the saved one, and sends only the token', async () => {
+    fake = installFakeSync({ connections: [pullConnection({ needsToken: true, lastError: 'The broker rejected the saved token. Paste a new one.' })], accounts: [account()] });
+    const user = userEvent.setup();
+    const { store } = renderWithProviders(<ConnectionsPanel />);
+    expect(await screen.findByText(/broker rejected the saved token/i)).toBeInTheDocument();
+    expect(screen.queryByText(/token valid until/i)).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /paste a new token/i }));
+    const token = screen.getByLabelText(/access token/i);
+    expect(token).toHaveAttribute('type', 'password');
+    await user.type(token, 'NEW-SECRET-TOKEN');
+    await user.click(screen.getByRole('button', { name: /save token/i }));
+    await waitFor(() => expect(posted(/pulls\/c_pull\/token$/)).toHaveLength(1));
+    expect(posted(/pulls\/c_pull\/token$/)[0]).toMatchObject({ method: 'PUT', body: { credentials: { clientId: '1100123456', accessToken: 'NEW-SECRET-TOKEN' } } });
+    await waitFor(() => expect(screen.queryByText(/broker rejected the saved token/i)).not.toBeInTheDocument());
+    expect(screen.queryByRole('button', { name: /paste a new token/i })).not.toBeInTheDocument();
+    expect(JSON.stringify(store.getState())).not.toContain('NEW-SECRET-TOKEN');
+  });
+
+  it('IBKR token update asks for the query ID again; OANDA asks for the token only', async () => {
+    fake = installFakeSync({
+      connections: [
+        pullConnection({ connectionRef: 'c_ib', platform: 'ibkr', brokerServer: 'ibkr', brokerAccount: 'U1234567', needsToken: true, tokenExpiresAt: null }),
+        pullConnection({ connectionRef: 'c_oa', platform: 'oanda', brokerServer: 'oanda-live', brokerAccount: '001-004-1-001', needsToken: true, tokenExpiresAt: null }),
+      ],
+      accounts: [account()],
+    });
+    const user = userEvent.setup();
+    renderWithProviders(<ConnectionsPanel />);
+    const [ib, oa] = await screen.findAllByRole('button', { name: /paste a new token/i });
+    await user.click(ib);
+    await user.type(screen.getByLabelText(/flex web service token/i), 'new-flex');
+    await user.type(screen.getByLabelText(/flex query id/i), '555');
+    await user.click(screen.getByRole('button', { name: /save token/i }));
+    await waitFor(() => expect(posted(/pulls\/c_ib\/token$/)).toHaveLength(1));
+    expect(posted(/pulls\/c_ib\/token$/)[0].body).toEqual({ credentials: { brokerAccountId: 'U1234567', token: 'new-flex', queryId: '555' } });
+    await user.click(oa);
+    expect(screen.queryByLabelText(/environment/i)).not.toBeInTheDocument();
+    await user.type(screen.getByLabelText(/api token/i), 'new-oanda');
+    await user.click(screen.getByRole('button', { name: /save token/i }));
+    await waitFor(() => expect(posted(/pulls\/c_oa\/token$/)).toHaveLength(1));
+    expect(posted(/pulls\/c_oa\/token$/)[0].body).toEqual({ credentials: { token: 'new-oanda' } });
+  });
+
+  it('tests the connection and reports the result in words', async () => {
+    fake = installFakeSync({ connections: [pullConnection()], accounts: [account()] });
+    const user = userEvent.setup();
+    renderWithProviders(<ConnectionsPanel />);
+    await user.click(await screen.findByRole('button', { name: /test connection/i }));
+    expect(await screen.findByRole('status')).toHaveTextContent(/the token works/i);
+    expect(posted(/pulls\/c_pull\/test$/)).toHaveLength(1);
+    fake.failNext(/pulls\/c_pull\/test$/, 400, 'TOKEN_REJECTED', 'rejected');
+    await user.click(screen.getByRole('button', { name: /test connection/i }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(/broker rejected this token/i);
+  });
+
+  it('shows Sync paused with an upgrade link, not a raw error, when the plan has no auto-sync', async () => {
+    fake = installFakeSync({ connections: [pullConnection({ lastError: 'Sync paused: TradeQut Pro needed.' })], accounts: [account()] });
+    renderWithProviders(<ConnectionsPanel />);
+    expect(await screen.findByText(/sync paused: tradequt pro needed/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /see plans/i })).toHaveAttribute('href', '/app/settings/billing');
+    expect(screen.queryByText(/last error/i)).not.toBeInTheDocument();
+  });
+
+  it('disconnects a pull connection, then connecting again asks for a token with the broker preselected', async () => {
+    fake = installFakeSync({ connections: [pullConnection({ connectionRef: 'c_oa', platform: 'oanda', brokerServer: 'oanda-practice', brokerAccount: '101-001-1-001', tokenExpiresAt: null })], accounts: [account()] });
+    const user = userEvent.setup();
+    renderWithProviders(<ConnectionsPanel />);
+    await user.click(await screen.findByRole('button', { name: /^disconnect$/i }));
+    await user.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: /^disconnect$/i }));
+    await waitFor(() => expect(posted(/c_oa\/disconnect$/)).toHaveLength(1));
+    await user.click(await screen.findByRole('button', { name: /connect again/i }));
+    const dialog = await screen.findByRole('dialog', { name: /connect a broker account/i });
+    expect(within(dialog).getByLabelText(/^broker$/i)).toHaveValue('oanda');
+    expect(within(dialog).getByLabelText(/api token/i)).toHaveValue('');
   });
 });
 
