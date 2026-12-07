@@ -108,6 +108,27 @@ describe('syncApi', () => {
       expect(fake.calls.find((c) => c.path === '/sync/pulls/c_pull/test')?.body).toBeUndefined();
     });
 
+    it('reads the Rithmic connect points and the systems of one connect point', async () => {
+      fake.state.rithmic = { gateways: [{ id: 'test', label: 'Rithmic Test' }], systems: { test: ['Rithmic Test'] } };
+      const store = makeStore();
+      expect(await store.dispatch(syncApi.endpoints.getRithmicGateways.initiate()).unwrap()).toEqual([{ id: 'test', label: 'Rithmic Test' }]);
+      expect(await store.dispatch(syncApi.endpoints.getRithmicSystems.initiate('test')).unwrap()).toEqual(['Rithmic Test']);
+      expect(fake.calls.some((c) => c.method === 'GET' && c.path === '/sync/pulls/rithmic/systems')).toBe(true);
+      const bad = await store.dispatch(syncApi.endpoints.getRithmicSystems.initiate('nowhere'));
+      expect(bad.error).toMatchObject({ status: 400, data: { errorCode: 'VALIDATION_ERROR' } });
+    });
+
+    it('Sync now POSTs without a body and refreshes the list; errors keep their code', async () => {
+      fake.state.connections.push(pullConnection());
+      const store = makeStore();
+      const queued = await store.dispatch(syncApi.endpoints.syncPullNow.initiate('c_pull')).unwrap();
+      expect(queued.connectionRef).toBe('c_pull');
+      expect(fake.calls.find((c) => c.path === '/sync/pulls/c_pull/sync')).toMatchObject({ method: 'POST', body: undefined });
+      fake.failNext(/pulls\/c_pull\/sync$/, 429, 'RATE_LIMITED', 'Synced a moment ago.');
+      const limited = await store.dispatch(syncApi.endpoints.syncPullNow.initiate('c_pull'));
+      expect(limited.error).toMatchObject({ status: 429, data: { errorCode: 'RATE_LIMITED' } });
+    });
+
     it('keeps the OANDA account list of ACCOUNT_REQUIRED on the error', async () => {
       const store = makeStore();
       fake.failNext(/pulls\/connect$/, 400, 'ACCOUNT_REQUIRED', 'Pick an account.', { accounts: ['101-001-1-001', '101-001-1-002'] });

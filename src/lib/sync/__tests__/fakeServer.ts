@@ -1,6 +1,6 @@
-// In-memory stand-in for CONTRACT §2, §5, §6 and §11 behind `fetch`, for tests. Responses use the real envelope and error body.
+// In-memory stand-in for CONTRACT §2, §5, §6, §11 and §12 behind `fetch`, for tests. Responses use the real envelope and error body.
 import { vi } from 'vitest';
-import type { ApiKeyView, ConnectionView, HeldView } from '../types';
+import type { ApiKeyView, ConnectionView, HeldView, RithmicGateway } from '../types';
 
 export interface FakeAccount {
   id: string;
@@ -20,6 +20,8 @@ export interface FakeSyncState {
   connections: ConnectionView[];
   held: HeldView[];
   accounts: FakeAccount[];
+  /** §12.3: no gateways = Rithmic hidden. `systems` is keyed by gateway id. */
+  rithmic: { gateways: RithmicGateway[]; systems: Record<string, string[]> };
 }
 
 export interface FakeCall {
@@ -88,12 +90,12 @@ export interface FakeSync {
 }
 
 export function installFakeSync(initial: Partial<FakeSyncState> = {}): FakeSync {
-  const state: FakeSyncState = { keys: [], connections: [], held: [], accounts: [], ...initial };
+  const state: FakeSyncState = { keys: [], connections: [], held: [], accounts: [], rithmic: { gateways: [], systems: {} }, ...initial };
   const calls: FakeCall[] = [];
   const failures: { path: RegExp; status: number; code: string; message: string; extra?: Record<string, unknown> }[] = [];
   let seq = 0;
 
-  const route = (method: string, path: string, body: Record<string, unknown> | undefined): Response => {
+  const route = (method: string, path: string, body: Record<string, unknown> | undefined, query: URLSearchParams): Response => {
     const fail = failures.findIndex((f) => f.path.test(path));
     if (fail >= 0) {
       const [f] = failures.splice(fail, 1);
@@ -133,15 +135,27 @@ export function installFakeSync(initial: Partial<FakeSyncState> = {}): FakeSync 
       }
       return ok({ connection: c });
     }
+    if (method === 'GET' && path === '/sync/pulls/rithmic/gateways') return ok({ gateways: state.rithmic.gateways });
+    if (method === 'GET' && path === '/sync/pulls/rithmic/systems') {
+      const systems = state.rithmic.systems[query.get('gateway') ?? ''];
+      return systems ? ok({ systems }) : apiError(400, 'VALIDATION_ERROR', 'Unknown connect point.');
+    }
     if (method === 'POST' && path === '/sync/pulls/connect') {
-      const platform = String(body?.platform) as 'dhan' | 'ibkr' | 'oanda';
+      const platform = String(body?.platform) as 'dhan' | 'ibkr' | 'oanda' | 'rithmic';
       const creds = (body?.credentials ?? {}) as Record<string, string>;
       const target = typeof body?.accountId === 'string' ? state.accounts.find((a) => a.id === body.accountId) : undefined;
       seq += 1;
-      const identity = { dhan: ['dhan', creds.clientId], ibkr: ['ibkr', creds.brokerAccountId], oanda: [`oanda-${creds.environment}`, creds.brokerAccountId ?? '101-001-1234567-001'] }[platform];
+      const identity = {
+        dhan: ['dhan', creds.clientId],
+        ibkr: ['ibkr', creds.brokerAccountId],
+        oanda: [`oanda-${creds.environment}`, creds.brokerAccountId ?? '101-001-1234567-001'],
+        rithmic: ['rithmic', creds.brokerAccountId ?? 'ACC-1001'],
+      }[platform];
+      const other = state.connections.find((x) => x.status === 'bound' && x.brokerServer.toLowerCase() === identity[0] && x.brokerAccount === identity[1]);
+      if (platform === 'rithmic' && other) return apiError(409, 'SOURCE_ALREADY_SYNCING', 'Another connection already syncs this account.', { platform: other.platform });
       const created = pullConnection({
         connectionRef: `c_pull${seq}`, platform, brokerServer: identity[0], brokerAccount: identity[1], accountId: target?.id ?? 'a_new', accountName: target?.name ?? String(body?.newAccountName ?? ''),
-        tokenExpiresAt: platform === 'dhan' ? '2026-12-08T04:10:00.000Z' : null, lastSyncAt: null, lastHeartbeatAt: '2026-12-07T05:30:00Z',
+        ...(platform === 'rithmic' ? { brokerName: creds.systemName, gateway: creds.gateway } : {}), tokenExpiresAt: platform === 'dhan' ? '2026-12-08T04:10:00.000Z' : null, lastSyncAt: null, lastHeartbeatAt: '2026-12-07T05:30:00Z',
       });
       state.connections.push(created);
       return ok({ connection: created }, 201);
@@ -157,6 +171,13 @@ export function installFakeSync(initial: Partial<FakeSyncState> = {}): FakeSync 
       const c = state.connections.find((x) => x.connectionRef === m![1] && x.route === 'pull');
       if (!c) return apiError(404, 'NOT_FOUND', 'Connection not found.');
       return ok({ ok: true, tokenExpiresAt: c.tokenExpiresAt ?? null });
+    }
+    if (method === 'POST' && (m = /^\/sync\/pulls\/([^/]+)\/sync$/.exec(path))) {
+      const c = state.connections.find((x) => x.connectionRef === m![1] && x.route === 'pull');
+      if (!c) return apiError(404, 'NOT_FOUND', 'Connection not found.');
+      if (c.status !== 'bound') return apiError(409, 'CONNECTION_DISCONNECTED', 'Disconnected.');
+      if (c.needsToken) return apiError(400, 'VALIDATION_ERROR', 'Enter the password again first.');
+      return ok({ connection: c });
     }
     if (method === 'GET' && path === '/sync/held') return ok({ items: state.held });
     if (method === 'POST' && (m = /^\/sync\/held\/([^/]+)\/(keep|discard)$/.exec(path))) {
@@ -175,7 +196,7 @@ export function installFakeSync(initial: Partial<FakeSyncState> = {}): FakeSync 
       const url = new URL(input.url, 'http://api.test');
       const body = text ? (JSON.parse(text) as Record<string, unknown>) : undefined;
       calls.push({ method: input.method, path: url.pathname, body });
-      return route(input.method, url.pathname, body);
+      return route(input.method, url.pathname, body, url.searchParams);
     }),
   );
 

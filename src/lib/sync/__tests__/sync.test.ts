@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { defaultHistory, STALE_AFTER_MS, staleConnections, syncErrorMessage, PLATFORMS, platformLabel, relativeTime, historyLabel, PULL_PLATFORMS, pullErrorInfo, isPullConnection, PLAN_PAUSED_TEXT, pullIdentity } from '../api';
+import { defaultHistory, STALE_AFTER_MS, staleConnections, syncErrorMessage, PLATFORMS, platformLabel, relativeTime, historyLabel, PULL_PLATFORMS, pullErrorInfo, isPullConnection, PLAN_PAUSED_TEXT, pullIdentity, RITHMIC_SESSION_WARNING } from '../api';
 import type { ConnectionView } from '../types';
 
 const conn = (over: Partial<ConnectionView>): ConnectionView => ({
@@ -54,8 +54,9 @@ describe('syncErrorMessage', () => {
 });
 
 describe('pull connections', () => {
-  it('lists Dhan, IBKR and OANDA with a cadence line each (CONTRACT §11.5) and no invented steps', () => {
-    expect(PULL_PLATFORMS.map((p) => p.id)).toEqual(['dhan', 'ibkr', 'oanda']);
+  it('lists Dhan, IBKR, OANDA and Rithmic with a cadence line each (CONTRACT §11.5, §12.7) and no invented steps', () => {
+    expect(PULL_PLATFORMS.map((p) => p.id)).toEqual(['dhan', 'ibkr', 'oanda', 'rithmic']);
+    expect(PULL_PLATFORMS.find((p) => p.id === 'rithmic')?.cadence).toMatch(/after the 16:00 CT close/);
     expect(PULL_PLATFORMS.find((p) => p.id === 'dhan')?.cadence).toBe('Checked every 15 minutes from 09:15 to 15:30 IST on weekdays, and once after the close at 15:45 IST.');
     expect(PULL_PLATFORMS.find((p) => p.id === 'ibkr')?.cadence).toBe('Checked once a day at 09:30 UTC, after IBKR has built the statement.');
     expect(PULL_PLATFORMS.find((p) => p.id === 'oanda')?.cadence).toBe('Checked every 15 minutes, all week.');
@@ -74,6 +75,23 @@ describe('pull connections', () => {
     expect(pullIdentity(conn({ route: 'pull', platform: 'ibkr', brokerServer: 'ibkr', brokerAccount: 'U1234567' }))).toBe('IBKR · U1234567');
     expect(pullIdentity(conn({ route: 'pull', platform: 'oanda', brokerServer: 'oanda-practice', brokerAccount: '101-001-1-001' }))).toBe('OANDA practice · 101-001-1-001');
     expect(pullIdentity(conn({ route: 'pull', platform: 'oanda', brokerServer: 'oanda-live', brokerAccount: '001-001-1-001' }))).toBe('OANDA live · 001-001-1-001');
+    expect(pullIdentity(conn({ route: 'pull', platform: 'rithmic', brokerServer: 'rithmic', brokerName: 'LucidTrading', brokerAccount: 'ACC-1001' }))).toBe('Rithmic LucidTrading · ACC-1001');
+    expect(pullIdentity(conn({ route: 'pull', platform: 'rithmic', brokerServer: 'rithmic', brokerAccount: 'ACC-1001' }))).toBe('Rithmic · ACC-1001');
+  });
+  it('says the Rithmic session warning exactly as CONTRACT §12.8 words it', () => {
+    expect(RITHMIC_SESSION_WARNING).toBe(
+      'TradeQut logs in to Rithmic with this username. If your broker or prop firm allows only one session, your trading platform can be disconnected while TradeQut syncs. Scheduled syncs run after the 16:00 CT close; use Sync now only when you are not in a trade.',
+    );
+  });
+  it('shows the server message of a refused Rithmic login, and the stock wording for other brokers', () => {
+    const refused = { status: 400, data: { success: false, message: 'Rithmic rejected the username or password.', errorCode: 'TOKEN_REJECTED', error: { code: 'TOKEN_REJECTED' } } };
+    expect(pullErrorInfo(refused, 'rithmic').message).toBe('Rithmic rejected the username or password.');
+    expect(pullErrorInfo(refused, 'dhan').message).toBe('The broker rejected this token. Check it and paste it again.');
+  });
+  it('names the other platform when a Rithmic account already syncs elsewhere', () => {
+    const http = (platform?: string) => ({ status: 409, data: { success: false, message: 'x', errorCode: 'SOURCE_ALREADY_SYNCING', error: { code: 'SOURCE_ALREADY_SYNCING', ...(platform ? { platform } : {}) } } });
+    expect(syncErrorMessage(http('quantower'))).toBe('This account already syncs through Quantower. Disconnect that connection first, then connect again.');
+    expect(syncErrorMessage(http())).toBe('This account already syncs through another connection. Disconnect that connection first, then connect again.');
   });
   it('reads field errors and the OANDA account list from the error body', () => {
     const err = { status: 400, data: { success: false, message: 'Check the credentials.', errorCode: 'VALIDATION_ERROR', error: { code: 'VALIDATION_ERROR', fields: [{ field: 'credentials.accessToken', message: 'Paste the access token from web.dhan.co.' }] } } };

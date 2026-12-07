@@ -51,14 +51,36 @@ export const PULL_PLATFORMS: PullPlatformInfo[] = [
     steps: ['Paste your OANDA API token and choose practice or live.', 'If the token covers several accounts, you choose the account after you press Connect.'],
     cadence: 'Checked every 15 minutes, all week.',
   },
+  {
+    id: 'rithmic',
+    label: 'Rithmic',
+    steps: [
+      'Choose the connect point and the system your broker or prop firm gave you, for example LucidTrading.',
+      'Enter the username and password you use to log in to your trading platform.',
+      'Your broker or prop firm must have enabled API access (R|Protocol) for that login.',
+    ],
+    cadence: 'Checked once each weekday after the 16:00 CT close. Use Sync now for an earlier check.',
+  },
 ];
+
+/** CONTRACT §12.8, verbatim: shown on the Rithmic connect form and next to Sync now. */
+export const RITHMIC_SESSION_WARNING =
+  'TradeQut logs in to Rithmic with this username. If your broker or prop firm allows only one session, your trading platform can be disconnected while TradeQut syncs. Scheduled syncs run after the 16:00 CT close; use Sync now only when you are not in a trade.';
+
+/** What backend `crypto.ts` does with the password: AES-256-GCM under a key in SSM, bound to the connection; Disconnect deletes it (§11.4). */
+export const RITHMIC_PASSWORD_NOTE =
+  'TradeQut stores the password encrypted (AES-256-GCM, with a key held in AWS Systems Manager) so that it opens only for this connection, and never shows it again. TradeQut’s server opens it to log in to Rithmic for a sync or a test. Disconnect deletes it.';
+
+/** Shown after Sync now is accepted (CONTRACT §12.7: the next 15-minute tick). */
+export const SYNC_NOW_QUEUED = 'Queued — syncs within 15 minutes';
 
 export const platformLabel = (id: SyncPlatform | PullPlatform): string => PLATFORMS.find((p) => p.id === id)?.label ?? PULL_PLATFORMS.find((p) => p.id === id)?.label ?? id;
 
 export const isPullConnection = (c: Pick<ConnectionView, 'route'>): boolean => c.route === 'pull';
 
-/** `Dhan · client 1100123456`, `IBKR · U1234567`, `OANDA practice · 101-001-…`: brokerServer is set by the server and says nothing for Dhan and IBKR. */
-export function pullIdentity(c: Pick<ConnectionView, 'platform' | 'brokerServer' | 'brokerAccount'>): string {
+/** `Dhan · client 1100123456`, `IBKR · U1234567`, `OANDA practice · 101-001-…`, `Rithmic LucidTrading · <account>`: brokerServer is set by the server and says nothing for Dhan and IBKR. */
+export function pullIdentity(c: Pick<ConnectionView, 'platform' | 'brokerServer' | 'brokerAccount' | 'brokerName'>): string {
+  if (c.platform === 'rithmic') return c.brokerName ? `Rithmic ${c.brokerName} · ${c.brokerAccount}` : `Rithmic · ${c.brokerAccount}`;
   if (c.platform === 'dhan') return `Dhan · client ${c.brokerAccount}`;
   if (c.platform === 'oanda') return `OANDA ${c.brokerServer.replace('oanda-', '')} · ${c.brokerAccount}`;
   return `${platformLabel(c.platform)} · ${c.brokerAccount}`;
@@ -101,6 +123,13 @@ const CODE_MESSAGES: Record<string, string> = {
   TRIAL_EXPIRED: 'Your free trial has ended. Upgrade to Pro to connect a broker account.',
 };
 
+/** §12.2: the Rithmic account is already followed by another bound connection; `error.platform` says which. */
+function sourceSyncingMessage(err: unknown): string {
+  const other = ((err as { data?: { error?: { platform?: unknown } } } | undefined)?.data?.error ?? {}).platform;
+  const name = typeof other === 'string' ? platformLabel(other as SyncPlatform | PullPlatform) : 'another connection';
+  return `This account already syncs through ${name}. Disconnect that connection first, then connect again.`;
+}
+
 export interface PullErrorInfo {
   code?: string;
   message: string;
@@ -110,19 +139,21 @@ export interface PullErrorInfo {
   accounts?: string[];
 }
 
-/** Reads the §11.1 error body: field errors and the OANDA account list sit in `error`. */
-export function pullErrorInfo(err: unknown): PullErrorInfo {
+/** Reads the §11.1 error body: field errors and the OANDA account list sit in `error`. A refused Rithmic login carries its own explanation (§12.6), so its message is shown as sent. */
+export function pullErrorInfo(err: unknown, platform?: PullPlatform): PullErrorInfo {
   const info = readApiError(err);
   const data = ((err as { data?: { error?: unknown } } | undefined)?.data?.error ?? {}) as { fields?: { field?: string; message?: string }[]; accounts?: unknown };
   const fields: Record<string, string> = {};
   for (const f of data.fields ?? []) if (f.field && f.message) fields[f.field.replace(/^credentials\./, '')] = f.message;
   const accounts = Array.isArray(data.accounts) ? data.accounts.filter((a): a is string => typeof a === 'string') : undefined;
-  return { code: info.code, message: syncErrorMessage(err), fields, ...(accounts ? { accounts } : {}) };
+  const message = platform === 'rithmic' && info.code === 'TOKEN_REJECTED' ? info.message : syncErrorMessage(err);
+  return { code: info.code, message, fields, ...(accounts ? { accounts } : {}) };
 }
 
 /** Sentence for a failed Connections call: the contract's own codes first, then the API's message. */
 export function syncErrorMessage(err: unknown, fallback = 'Something went wrong. Please try again.'): string {
   const info = readApiError(err, fallback);
+  if (info.code === 'SOURCE_ALREADY_SYNCING') return sourceSyncingMessage(err);
   return (info.code && CODE_MESSAGES[info.code]) || info.message;
 }
 

@@ -7,13 +7,14 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { SectionHeading } from '@/components/settings/primitives';
+import { readApiError } from '@/lib/apiError';
 import { formatCount, formatDateShort, formatDateTime } from '@/lib/format';
-import { isPullConnection, PLAN_PAUSED_TEXT, platformLabel, PULL_PLATFORMS, pullIdentity, relativeTime, syncErrorMessage } from '@/lib/sync/api';
+import { isPullConnection, PLAN_PAUSED_TEXT, platformLabel, PULL_PLATFORMS, pullIdentity, relativeTime, RITHMIC_SESSION_WARNING, SYNC_NOW_QUEUED, syncErrorMessage } from '@/lib/sync/api';
 import type { ConnectionView, PullPlatform } from '@/lib/sync/types';
 import { cn } from '@/lib/utils';
 import type { TradingAccount } from '@/types/trade';
 import { useGetAccountsQuery } from '@/store/api/accountsApi';
-import { useBackfillSyncConnectionMutation, useDisconnectSyncConnectionMutation, useGetSyncConnectionsQuery, useTestPullConnectionMutation } from '@/store/api/syncApi';
+import { useBackfillSyncConnectionMutation, useDisconnectSyncConnectionMutation, useGetSyncConnectionsQuery, useSyncPullNowMutation, useTestPullConnectionMutation } from '@/store/api/syncApi';
 import { BindForm } from './BindForm';
 import { ConfirmDialog } from './ConfirmDialog';
 import { PlatformPickerDialog } from './PlatformPickerDialog';
@@ -38,7 +39,8 @@ function BoundCard({ c }: { c: ConnectionView }) {
   const [fromDate, setFromDate] = useState('');
   const [failure, setFailure] = useState<string | null>(null);
   const [test, testState] = useTestPullConnectionMutation();
-  const [testResult, setTestResult] = useState<string | null>(null);
+  const [syncNow, syncNowState] = useSyncPullNowMutation();
+  const [notice, setNotice] = useState<string | null>(null);
   const [pasting, setPasting] = useState(false);
   const pull = isPullConnection(c);
   const { counters } = c;
@@ -68,7 +70,8 @@ function BoundCard({ c }: { c: ConnectionView }) {
       ) : (
         c.lastError && <p className="mt-1 text-xs text-loss">Last error: {c.lastError}</p>
       )}
-      {testResult && <p role="status" className="mt-1 text-xs text-muted-foreground">{testResult}</p>}
+      {notice && <p role="status" className="mt-1 text-xs text-muted-foreground">{notice}</p>}
+      {c.platform === 'rithmic' && <p className="mt-1 text-xs text-muted-foreground">{RITHMIC_SESSION_WARNING}</p>}
       {pasting && <PullTokenForm connection={c} onDone={() => setPasting(false)} onCancel={() => setPasting(false)} />}
       {c.backfillFrom && <p className="mt-1 text-xs text-muted-foreground">A history import is waiting for the add-on ({new Date(c.backfillFrom).getUTCFullYear() <= 1970 ? 'all available history' : `from ${formatDateShort(c.backfillFrom, true)}`}).</p>}
       {asking && (
@@ -96,7 +99,7 @@ function BoundCard({ c }: { c: ConnectionView }) {
       )}
       {failure && <p role="alert" className="mt-2 text-xs text-error">{failure}</p>}
       <div className="mt-3 flex flex-wrap gap-2">
-        {c.needsToken && !pasting && <Button type="button" size="sm" onClick={() => { setFailure(null); setTestResult(null); setPasting(true); }}>Paste a new token</Button>}
+        {c.needsToken && !pasting && <Button type="button" size="sm" onClick={() => { setFailure(null); setNotice(null); setPasting(true); }}>{c.platform === 'rithmic' ? 'Enter the password again' : 'Paste a new token'}</Button>}
         {pull && (
           <Button
             type="button"
@@ -104,15 +107,33 @@ function BoundCard({ c }: { c: ConnectionView }) {
             variant="outline"
             disabled={testState.isLoading}
             onClick={() => {
-              setTestResult(null);
+              setNotice(null);
               setFailure(null);
               test(c.connectionRef).unwrap().then(
-                (r) => setTestResult(r.tokenExpiresAt ? `The token works. Valid until ${formatDateTime(r.tokenExpiresAt)}.` : 'The token works.'),
+                (r) => setNotice(c.platform === 'rithmic' ? 'The login works.' : r.tokenExpiresAt ? `The token works. Valid until ${formatDateTime(r.tokenExpiresAt)}.` : 'The token works.'),
                 (err) => setFailure(syncErrorMessage(err)),
               );
             }}
           >
             Test connection
+          </Button>
+        )}
+        {pull && (
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            disabled={syncNowState.isLoading}
+            onClick={() => {
+              setNotice(null);
+              setFailure(null);
+              syncNow(c.connectionRef).unwrap().then(
+                () => setNotice(SYNC_NOW_QUEUED),
+                (err) => setFailure(readApiError(err).code === 'TRIAL_EXPIRED' ? 'Your free trial has ended. Upgrade to Pro to sync.' : syncErrorMessage(err)),
+              );
+            }}
+          >
+            Sync now
           </Button>
         )}
         {!asking && c.platform !== 'ninjatrader' && <Button type="button" size="sm" variant="outline" onClick={() => setAsking(true)}>Request backfill</Button>}

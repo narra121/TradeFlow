@@ -576,3 +576,68 @@ export function getPullPlatform(id: PullPlatform['id']): PullPlatform {
   if (!p) throw new Error(`Unknown pull platform: ${id}`);
   return p;
 }
+
+/**
+ * Rithmic (CONTRACT section 12): TradeQut logs in to the user's Rithmic account, so it has its own guide instead of the token page.
+ * `comingSoon` stays true until Rithmic conformance has passed and the owner has released it (CONTRACT 12.1); then the guide and the /sync row lose the notice.
+ */
+export const RITHMIC_GUIDE = {
+  comingSoon: true,
+  name: 'Rithmic',
+  path: '/sync/rithmic',
+  h1: 'Rithmic sync: bring your Rithmic trades into TradeQut',
+  shortAnswer:
+    'Coming soon. With Rithmic sync you enter the username and password of your Rithmic login in Settings → Connections, choose your system (a broker or a prop firm, for example Apex, Bulenox or LucidTrading) and a TradeQut account, and TradeQut fetches your fills from Rithmic itself, once each weekday after the 16:00 CT close. It covers any platform that trades through a Rithmic account, such as MotiveWave, Quantower, NinjaTrader and R|Trader Pro. Nothing is installed. Your broker or prop firm must allow API access, and TradeQut logging in can disconnect your trading platform, so read the session warning below. Until it is live, import a file.',
+  covers:
+    'TradeQut logs in to Rithmic from its server, the same system your trading platform connects to, and reads the fills of one account. Because it asks Rithmic and not your platform, it works for MotiveWave, Quantower, NinjaTrader, R|Trader Pro and any other platform routed through Rithmic, including the accounts of prop firms. Each Rithmic account is its own connection, so a login that holds several accounts is connected once for each. TradeQut pairs the fills into trades.',
+  needs: [
+    'The username and password you use to log in to your trading platform.',
+    'Your Rithmic system. Each broker and prop firm has its own, for example LucidTrading; TradeQut lists the systems and you search for yours.',
+    'The connect point your broker or prop firm gives for Rithmic, for example Chicago. Ask them if you are not sure.',
+    'API access enabled for that login. TradeQut connects the way other API tools do (Rithmic’s R|Protocol), and a broker or prop firm that has not allowed it refuses the login. Ask them to enable R|Protocol API access.',
+  ],
+  cadence:
+    'Once each weekday, shortly after the 16:00 CT close, at a time spread across accounts so that several accounts of one login do not log in together. Sync now in Connections asks for a check at the next 15-minute step, and is refused when the connection was checked less than 5 minutes ago.',
+  limits: [
+    'Only futures fills are read. A fill for a contract whose point value TradeQut does not know is rejected and named in the connection’s Last error, never saved with a wrong profit.',
+    'One source for each Rithmic account. If a Quantower or NinjaTrader add-on already syncs the same Rithmic account, connecting Rithmic sync is refused until you disconnect the add-on’s connection, and the add-on is refused the other way round. Both would report the same fills and fill Needs review with possible duplicates.',
+    'The fee of a fill is the commission rate Rithmic reports for that product times the quantity. Where Rithmic gives no rate, the fee stays 0.',
+    'Some prop-firm systems return no fill history. For those days TradeQut reads Rithmic’s order history instead.',
+  ],
+  troubleshooting: [
+    ['Connect says Rithmic rejected the username or password', 'Check them in your trading platform and check that you chose the system your broker or prop firm gave you.'],
+    ['Connect says Rithmic refused API access', 'Ask your broker or prop firm to enable R|Protocol API access for the login.'],
+    ['My trading platform was disconnected after a sync', 'Your broker or prop firm allows one session for the login and TradeQut’s login took it. Press Disconnect in Connections to stop TradeQut logging in, and use Sync now only when you are not in a trade.'],
+    ['Connect says the account already syncs through another connection', 'Disconnect the connection or add-on that holds it, then connect again.'],
+  ] as [string, string][],
+  faq: [
+    {
+      question: 'Which platforms does Rithmic sync cover?',
+      answer:
+        'Any platform whose trades go through a Rithmic account: MotiveWave, Quantower, NinjaTrader, R|Trader Pro and others. TradeQut asks Rithmic, so it does not matter which platform placed the order. Accounts at Tradovate, ProjectX or CQG are not Rithmic accounts and are not covered.',
+    },
+    {
+      question: 'Does it work for prop-firm accounts?',
+      answer:
+        'Where the firm trades on Rithmic, yes: choose the firm by its system name, for example LucidTrading. Check your firm’s rules on third-party tools and API access first, because the firm decides what its rules allow, and the firm must enable API access for your login.',
+    },
+    {
+      question: 'Does TradeQut place or change orders?',
+      answer: 'No. It logs in to read your account list and fill history, and sends no order.',
+    },
+    {
+      question: 'Is it safe to give TradeQut my Rithmic password?',
+      answer:
+        'It is the login you trade with, so decide for yourself. TradeQut stores it encrypted, never shows it again and deletes it when you press Disconnect. If you would rather not share it, import a file instead.',
+    },
+    {
+      question: 'Will it log out my trading platform?',
+      answer:
+        'It can. If your broker or prop firm allows only one session for the login, TradeQut’s login can take it and your platform is disconnected until it logs in again. Scheduled syncs run after the 16:00 CT close. Use Sync now only when you are not in a trade.',
+    },
+    {
+      question: 'How do I get trades from before I connected?',
+      answer: 'Choose how much history to bring in when you connect. For anything Rithmic no longer returns, export a file from your platform and import it.',
+    },
+  ] as FaqItem[],
+};

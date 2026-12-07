@@ -487,6 +487,263 @@ describe('Server pulls', () => {
   });
 });
 
+const RITHMIC = {
+  gateways: [
+    { id: 'test', label: 'Rithmic Test' },
+    { id: 'chicago', label: 'Chicago' },
+  ],
+  systems: { test: ['Rithmic Test'], chicago: ['Apex', 'Bulenox', 'LucidTrading', 'Rithmic 01'] },
+};
+const WARNING = /TradeQut logs in to Rithmic with this username\. If your broker or prop firm allows only one session, your trading platform can be disconnected while TradeQut syncs\. Scheduled syncs run after the 16:00 CT close; use Sync now only when you are not in a trade\./;
+const rithmicConnection = (over = {}) => pullConnection({ connectionRef: 'c_rt', platform: 'rithmic', brokerServer: 'rithmic', brokerAccount: 'ACC-1001', brokerName: 'LucidTrading', accountCurrency: 'USD', tokenExpiresAt: null, ...over });
+
+describe('Rithmic pull', () => {
+  const openDialog = async (user: ReturnType<typeof userEvent.setup>) => {
+    await user.click(await screen.findByRole('button', { name: /connect a broker account/i }));
+    return screen.findByRole('dialog', { name: /connect a broker account/i });
+  };
+  const connectButton = (dialog: HTMLElement) => within(dialog).getByRole('button', { name: /^connect$/i });
+  const openRithmic = async (user: ReturnType<typeof userEvent.setup>) => {
+    const dialog = await openDialog(user);
+    await user.selectOptions(await within(dialog).findByRole('option', { name: 'Rithmic' }).then(() => within(dialog).getByLabelText(/^broker$/i)), 'rithmic');
+    return dialog;
+  };
+  const systems = async (scope: HTMLElement = document.body) => within(await within(scope).findByRole('listbox', { name: 'Systems' }));
+  const pickSystem = async (user: ReturnType<typeof userEvent.setup>, dialog: HTMLElement, name: string) => {
+    await user.click(await (await systems(dialog)).findByRole('option', { name }));
+  };
+
+  it('offers Rithmic only when the server lists a connect point', async () => {
+    fake = installFakeSync();
+    const user = userEvent.setup();
+    const { unmount } = renderWithProviders(<ConnectionsPanel />);
+    const dialog = await openDialog(user);
+    await waitFor(() => expect(fake.calls.some((c) => c.path === '/sync/pulls/rithmic/gateways')).toBe(true));
+    expect(within(dialog).queryByRole('option', { name: 'Rithmic' })).not.toBeInTheDocument();
+    expect(within(dialog).queryByText(/rithmic login/i)).not.toBeInTheDocument();
+    unmount();
+    fake.uninstall();
+
+    fake = installFakeSync({ rithmic: RITHMIC });
+    renderWithProviders(<ConnectionsPanel />);
+    const withRithmic = await openDialog(user);
+    expect(await within(withRithmic).findByRole('option', { name: 'Rithmic' })).toBeInTheDocument();
+  });
+
+  it('connects: connect point, searchable systems, masked password with Show, the warning, and no password left in the store', async () => {
+    fake = installFakeSync({ accounts: [account()], rithmic: RITHMIC });
+    const user = userEvent.setup();
+    const { store } = renderWithProviders(<ConnectionsPanel />);
+    const dialog = await openRithmic(user);
+    expect(within(dialog).getByText(WARNING)).toBeInTheDocument();
+    expect(within(dialog).getByText(/AES-256-GCM.*Disconnect deletes it/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/enabled API access/i)).toBeInTheDocument();
+    expect(within(dialog).getByLabelText(/connect point/i)).toHaveValue('test');
+    expect(await (await systems(dialog)).findByRole('option', { name: 'Rithmic Test' })).toBeInTheDocument();
+    expect(connectButton(dialog)).toBeDisabled();
+
+    await user.selectOptions(within(dialog).getByLabelText(/connect point/i), 'chicago');
+    expect(await (await systems(dialog)).findByRole('option', { name: 'Bulenox' })).toBeInTheDocument();
+    expect((await systems(dialog)).queryByRole('option', { name: 'Rithmic Test' })).not.toBeInTheDocument();
+    expect(fake.calls.filter((c) => c.path === '/sync/pulls/rithmic/systems')).toHaveLength(2);
+
+    await user.type(within(dialog).getByLabelText(/^system$/i), 'luc');
+    expect((await systems(dialog)).getAllByRole('option')).toHaveLength(1);
+    await pickSystem(user, dialog, 'LucidTrading');
+    expect((await systems(dialog)).getByRole('option', { name: 'LucidTrading' })).toHaveAttribute('aria-selected', 'true');
+
+    await user.type(within(dialog).getByLabelText(/^username$/i), 'trader1');
+    const password = within(dialog).getByLabelText(/^password$/i);
+    expect(password).toHaveAttribute('type', 'password');
+    await user.type(password, 'S3cret PW ');
+    await user.click(within(dialog).getByRole('button', { name: /^show$/i }));
+    expect(password).toHaveAttribute('type', 'text');
+    await user.click(within(dialog).getByRole('button', { name: /^hide$/i }));
+    expect(password).toHaveAttribute('type', 'password');
+
+    await user.click(connectButton(dialog));
+    await waitFor(() => expect(posted(/pulls\/connect$/)).toHaveLength(1));
+    expect(posted(/pulls\/connect$/)[0].body).toEqual({
+      platform: 'rithmic',
+      credentials: { username: 'trader1', password: 'S3cret PW ', systemName: 'LucidTrading', gateway: 'chicago' },
+      newAccountName: 'Rithmic',
+      history: 'all',
+    });
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(await screen.findByText(/Rithmic LucidTrading · ACC-1001/)).toBeInTheDocument();
+    expect(JSON.stringify(store.getState())).not.toContain('S3cret');
+  });
+
+  it('forgets the chosen system when the connect point changes', async () => {
+    fake = installFakeSync({ rithmic: RITHMIC });
+    const user = userEvent.setup();
+    renderWithProviders(<ConnectionsPanel />);
+    const dialog = await openRithmic(user);
+    await pickSystem(user, dialog, 'Rithmic Test');
+    expect((await systems(dialog)).getByRole('option', { name: 'Rithmic Test' })).toHaveAttribute('aria-selected', 'true');
+    await user.type(within(dialog).getByLabelText(/^username$/i), 'u');
+    await user.type(within(dialog).getByLabelText(/^password$/i), 'p');
+    expect(connectButton(dialog)).toBeEnabled();
+    await user.selectOptions(within(dialog).getByLabelText(/connect point/i), 'chicago');
+    expect(await (await systems(dialog)).findByRole('option', { name: 'Apex' })).toHaveAttribute('aria-selected', 'false');
+    expect(connectButton(dialog)).toBeDisabled();
+  });
+
+  it('shows a loading state and a retry when the systems do not load', async () => {
+    fake = installFakeSync({ rithmic: RITHMIC });
+    fake.failNext(/rithmic\/systems$/, 502, 'BROKER_UNAVAILABLE', 'x');
+    const user = userEvent.setup();
+    renderWithProviders(<ConnectionsPanel />);
+    const dialog = await openRithmic(user);
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent(/list of systems did not load/i);
+    await user.click(within(dialog).getByRole('button', { name: /try again/i }));
+    expect(await (await systems(dialog)).findByRole('option', { name: 'Rithmic Test' })).toBeInTheDocument();
+  });
+
+  it('asks which account when the login holds several, then sends the choice', async () => {
+    fake = installFakeSync({ rithmic: RITHMIC });
+    const user = userEvent.setup();
+    renderWithProviders(<ConnectionsPanel />);
+    const dialog = await openRithmic(user);
+    await pickSystem(user, dialog, 'Rithmic Test');
+    await user.type(within(dialog).getByLabelText(/^username$/i), 'u');
+    await user.type(within(dialog).getByLabelText(/^password$/i), 'p');
+    fake.failNext(/pulls\/connect$/, 400, 'ACCOUNT_REQUIRED', 'Pick an account.', { accounts: ['ACC-1', 'ACC-2'] });
+    await user.click(connectButton(dialog));
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent(/several rithmic accounts/i);
+    expect(connectButton(dialog)).toBeDisabled();
+    await user.selectOptions(within(dialog).getByLabelText(/rithmic account/i), 'ACC-2');
+    await user.click(connectButton(dialog));
+    await waitFor(() => expect(posted(/pulls\/connect$/)).toHaveLength(2));
+    expect(posted(/pulls\/connect$/)[1].body).toMatchObject({ platform: 'rithmic', credentials: { username: 'u', password: 'p', systemName: 'Rithmic Test', gateway: 'test', brokerAccountId: 'ACC-2' } });
+    expect(await screen.findByText(/Rithmic Rithmic Test · ACC-2/)).toBeInTheDocument();
+  });
+
+  it.each([
+    [400, 'TOKEN_REJECTED', 'Rithmic refused API access for this login. Ask your broker or prop firm to enable R|Protocol API access.', /refused API access for this login/],
+    [502, 'BROKER_UNAVAILABLE', 'server words', /broker did not answer.*try again in a moment/i],
+  ])('words a %i %s', async (status, code, serverMessage, text) => {
+    fake = installFakeSync({ rithmic: RITHMIC });
+    const user = userEvent.setup();
+    renderWithProviders(<ConnectionsPanel />);
+    const dialog = await openRithmic(user);
+    await pickSystem(user, dialog, 'Rithmic Test');
+    await user.type(within(dialog).getByLabelText(/^username$/i), 'u');
+    await user.type(within(dialog).getByLabelText(/^password$/i), 'p');
+    fake.failNext(/pulls\/connect$/, status, code, serverMessage);
+    await user.click(connectButton(dialog));
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent(text);
+  });
+
+  it('names the other platform when the account already syncs through an add-on, and says to disconnect it first', async () => {
+    fake = installFakeSync({
+      rithmic: RITHMIC,
+      connections: [connection({ connectionRef: 'c_qt', platform: 'quantower', brokerServer: 'rithmic', brokerAccount: 'ACC-1001', status: 'bound', accountId: 'a1', accountName: 'IC Live' })],
+    });
+    const user = userEvent.setup();
+    renderWithProviders(<ConnectionsPanel />);
+    const dialog = await openRithmic(user);
+    await pickSystem(user, dialog, 'Rithmic Test');
+    await user.type(within(dialog).getByLabelText(/^username$/i), 'u');
+    await user.type(within(dialog).getByLabelText(/^password$/i), 'p');
+    await user.click(connectButton(dialog));
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent(/already syncs through Quantower.*disconnect that connection first/i);
+    expect(posted(/pulls\/connect$/)).toHaveLength(1);
+  });
+
+  it('shows field errors under the system and the username', async () => {
+    fake = installFakeSync({ rithmic: RITHMIC });
+    const user = userEvent.setup();
+    renderWithProviders(<ConnectionsPanel />);
+    const dialog = await openRithmic(user);
+    await pickSystem(user, dialog, 'Rithmic Test');
+    await user.type(within(dialog).getByLabelText(/^username$/i), 'u');
+    await user.type(within(dialog).getByLabelText(/^password$/i), 'p');
+    fake.failNext(/pulls\/connect$/, 400, 'VALIDATION_ERROR', 'Check the credentials.', {
+      fields: [
+        { field: 'credentials.systemName', message: 'That system is not on this connect point.' },
+        { field: 'credentials.username', message: 'Enter your username.' },
+      ],
+    });
+    await user.click(connectButton(dialog));
+    expect(await within(dialog).findByText('That system is not on this connect point.')).toBeInTheDocument();
+    expect(within(dialog).getByLabelText(/^username$/i)).toHaveAccessibleDescription('Enter your username.');
+  });
+
+  it('shows the session warning on a Rithmic row, and re-enters the login with connect point and system prefilled from the connection', async () => {
+    fake = installFakeSync({ rithmic: RITHMIC, accounts: [account()], connections: [rithmicConnection({ gateway: 'chicago', needsToken: true, lastError: 'Rithmic rejected the username or password.' })] });
+    const user = userEvent.setup();
+    renderWithProviders(<ConnectionsPanel />);
+    expect(await screen.findByText(/Rithmic LucidTrading · ACC-1001/)).toBeInTheDocument();
+    expect(screen.getByText(WARNING)).toBeInTheDocument();
+    expect(screen.getByText('Checked once each weekday after the 16:00 CT close. Use Sync now for an earlier check.')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /enter the password again/i }));
+    await waitFor(() => expect(screen.getByLabelText(/connect point/i)).toHaveValue('chicago'));
+    expect((await systems()).getByRole('option', { name: 'LucidTrading' })).toHaveAttribute('aria-selected', 'true');
+    const save = screen.getByRole('button', { name: /save login/i });
+    expect(save).toBeDisabled();
+    await user.type(screen.getByLabelText(/^password$/i), 'NEW-PW');
+    await user.type(screen.getByLabelText(/^username$/i), 'trader1');
+    await user.click(save);
+    await waitFor(() => expect(posted(/pulls\/c_rt\/token$/)).toHaveLength(1));
+    expect(posted(/pulls\/c_rt\/token$/)[0]).toMatchObject({ method: 'PUT', body: { credentials: { username: 'trader1', password: 'NEW-PW', systemName: 'LucidTrading', gateway: 'chicago' } } });
+    await waitFor(() => expect(screen.queryByRole('button', { name: /save login/i })).not.toBeInTheDocument());
+  });
+
+  it('lets the user change the prefilled connect point; the system is then chosen again', async () => {
+    fake = installFakeSync({ rithmic: RITHMIC, accounts: [account()], connections: [rithmicConnection({ gateway: 'chicago', needsToken: true })] });
+    const user = userEvent.setup();
+    renderWithProviders(<ConnectionsPanel />);
+    await user.click(await screen.findByRole('button', { name: /enter the password again/i }));
+    await screen.findByRole('option', { name: 'Chicago' });
+    await user.selectOptions(screen.getByLabelText(/connect point/i), 'test');
+    expect((await systems()).getByRole('option', { name: 'Rithmic Test' })).toHaveAttribute('aria-selected', 'false');
+    await user.type(screen.getByLabelText(/^username$/i), 'u');
+    await user.type(screen.getByLabelText(/^password$/i), 'p');
+    expect(screen.getByRole('button', { name: /save login/i })).toBeDisabled();
+  });
+
+  it('connecting again after a disconnect preselects Rithmic', async () => {
+    fake = installFakeSync({ rithmic: RITHMIC, connections: [rithmicConnection({ status: 'disconnected' })], accounts: [account()] });
+    const user = userEvent.setup();
+    renderWithProviders(<ConnectionsPanel />);
+    await user.click(await screen.findByRole('button', { name: /connect again/i }));
+    const dialog = await screen.findByRole('dialog', { name: /connect a broker account/i });
+    await waitFor(() => expect(within(dialog).getByLabelText(/^broker$/i)).toHaveValue('rithmic'));
+    expect(within(dialog).getByLabelText(/^username$/i)).toHaveValue('');
+  });
+});
+
+describe('Sync now', () => {
+  it('is on every pull row and not on an add-on row; it queues the sync and says when it runs', async () => {
+    fake = installFakeSync({ connections: [pullConnection(), connection({ connectionRef: 'c_mt', status: 'bound', accountId: 'a1', accountName: 'IC Live' })], accounts: [account()] });
+    const user = userEvent.setup();
+    renderWithProviders(<ConnectionsPanel />);
+    const buttons = await screen.findAllByRole('button', { name: /^sync now$/i });
+    expect(buttons).toHaveLength(1);
+    expect(screen.queryByText(/logs in to Rithmic/)).not.toBeInTheDocument();
+    await user.click(buttons[0]);
+    expect(await screen.findByRole('status')).toHaveTextContent('Queued — syncs within 15 minutes');
+    expect(posted(/pulls\/c_pull\/sync$/)).toHaveLength(1);
+    expect(posted(/pulls\/c_pull\/sync$/)[0].body).toBeUndefined();
+  });
+
+  it.each([
+    [429, 'RATE_LIMITED', 'Synced less than 5 minutes ago. Try again shortly.', /synced less than 5 minutes ago\. try again shortly\./i],
+    [409, 'CONNECTION_DISCONNECTED', 'x', /disconnected\. connect it first/i],
+    [400, 'VALIDATION_ERROR', 'Enter the password again first.', /enter the password again first/i],
+    [402, 'TRIAL_EXPIRED', 'x', /free trial has ended\. upgrade to pro to sync/i],
+  ])('words a %i %s', async (status, code, message, text) => {
+    fake = installFakeSync({ connections: [pullConnection()], accounts: [account()] });
+    const user = userEvent.setup();
+    renderWithProviders(<ConnectionsPanel />);
+    fake.failNext(/pulls\/c_pull\/sync$/, status, code, message);
+    await user.click(await screen.findByRole('button', { name: /^sync now$/i }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(text);
+    expect(screen.queryByText(/queued/i)).not.toBeInTheDocument();
+  });
+});
+
 describe('NeedsReviewPanel', () => {
   it('says nothing needs review when the list is empty', async () => {
     fake = installFakeSync();

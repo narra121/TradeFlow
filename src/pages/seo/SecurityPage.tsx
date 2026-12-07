@@ -72,7 +72,7 @@ export default function SecurityPage() {
       <UL>
         <li>It does not sell your trade data or share it with brokers.</li>
         <li>It shows no ads inside the app.</li>
-        <li>It never asks for your broker password; trades come in through files you upload, an add-on with a TradeQut key, or for Dhan, Interactive Brokers and OANDA a token you paste, which is stored encrypted and deleted on Disconnect.</li>
+        <li>It never asks for your broker password; trades come in through files you upload, an add-on with a TradeQut key, or for Dhan, Interactive Brokers and OANDA a token you paste, which is stored encrypted and deleted on Disconnect. Rithmic sync, coming soon, is the one exception: it needs your Rithmic username and password, stored encrypted the same way.</li>
       </UL>
 
       <H2>Your data, your control</H2>

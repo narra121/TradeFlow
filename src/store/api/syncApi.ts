@@ -1,4 +1,4 @@
-import type { ApiKeyView, BindRequest, ConnectionsResponse, ConnectionView, CreatedKey, HeldView, PullConnectRequest } from '@/lib/sync/types';
+import type { ApiKeyView, BindRequest, ConnectionsResponse, ConnectionView, CreatedKey, HeldView, PullConnectRequest, RithmicGateway } from '@/lib/sync/types';
 import { api } from './baseApi';
 
 const apiWithTags = api.enhanceEndpoints({ addTagTypes: ['SyncKeys', 'SyncConnections', 'SyncHeld'] });
@@ -66,6 +66,22 @@ export const syncApi = apiWithTags.injectEndpoints({
       ...connectionAction,
     }),
 
+    /** §12.7: polls at the next 15-minute tick instead of the usual schedule. */
+    syncPullNow: builder.mutation<ConnectionView, string>({
+      query: (ref) => ({ url: `/sync/pulls/${encodeURIComponent(ref)}/sync`, method: 'POST' }),
+      transformResponse: (r: { connection: ConnectionView }) => r.connection,
+      ...connectionAction,
+    }),
+    /** §12.3: `[]` means Rithmic is not offered. */
+    getRithmicGateways: builder.query<RithmicGateway[], void>({
+      query: () => '/sync/pulls/rithmic/gateways',
+      transformResponse: (r: { gateways: RithmicGateway[] }) => r.gateways,
+    }),
+    getRithmicSystems: builder.query<string[], string>({
+      query: (gateway) => `/sync/pulls/rithmic/systems?gateway=${encodeURIComponent(gateway)}`,
+      transformResponse: (r: { systems: string[] }) => r.systems,
+    }),
+
     getSyncHeld: builder.query<HeldView[], void>({
       query: () => '/sync/held',
       transformResponse: (r: { items: HeldView[] }) => r.items,
@@ -94,6 +110,9 @@ export const {
   useConnectPullMutation,
   useUpdatePullTokenMutation,
   useTestPullConnectionMutation,
+  useSyncPullNowMutation,
+  useGetRithmicGatewaysQuery,
+  useGetRithmicSystemsQuery,
   useGetSyncHeldQuery,
   useKeepSyncHeldMutation,
   useDiscardSyncHeldMutation,

@@ -241,6 +241,16 @@ export const SEO_PAGES: SeoPageMeta[] = [
     updatedAt: '2026-12-07',
   },
   {
+    path: '/sync/rithmic',
+    title: 'Rithmic Trade Sync (Coming Soon) | TradeQut',
+    description:
+      'Coming soon: log in to your Rithmic account once and TradeQut fetches your futures fills, for any platform or prop firm trading through Rithmic. Pro or trial.',
+    label: 'Rithmic sync',
+    parent: SYNC,
+    publishedAt: '2026-12-07',
+    updatedAt: '2026-12-07',
+  },
+  {
     path: '/import-trades-from-screenshot',
     title: 'Import Trades From a Screenshot Into a Journal | TradeQut',
     description:

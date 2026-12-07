@@ -3,7 +3,7 @@ import { A, Callout, Disclaimer, Faq, H2, OL, P, ShortAnswer, SignupCta, Sources
 import { RBI_SOURCES, RbiAlertNote } from '@/content/components/RbiAlertNote';
 import { TRIAL_DAYS, type FaqItem } from '@/content/product-facts';
 import { getSeoPage } from '@/content/seo-pages';
-import { FILE_IMPORT_CARDS, PULL_PLATFORMS, SYNC_PLATFORMS, SYNC_VERSION } from '@/content/sync-platforms';
+import { FILE_IMPORT_CARDS, PULL_PLATFORMS, RITHMIC_GUIDE, SYNC_PLATFORMS, SYNC_VERSION } from '@/content/sync-platforms';
 import { seoPageSchema } from '@/config/seo';
 import { ConnectionsLink } from './SyncParts';
 
@@ -27,7 +27,7 @@ const FAQ: FaqItem[] = [
   {
     question: 'Does TradeQut get my broker password?',
     answer:
-      'No. The add-ons never ask for a broker login or an investor password and never send one. You give them a TradeQut API key instead, which can only send trades. You can revoke it any time in Settings → Connections. Dhan, IBKR and OANDA connect with a token from the broker instead of a password. It is stored encrypted, never shown again, and deleted when you press Disconnect.',
+      'No. The add-ons never ask for a broker login or an investor password and never send one. You give them a TradeQut API key instead, which can only send trades. You can revoke it any time in Settings → Connections. Dhan, IBKR and OANDA connect with a token from the broker instead of a password. It is stored encrypted, never shown again, and deleted when you press Disconnect. Rithmic, coming soon, is the exception: it needs your Rithmic username and password, which are stored the same way.',
   },
   {
     question: 'What if my platform is not on the list?',
@@ -97,6 +97,18 @@ export default function SyncIndexPage() {
         caption="Brokers you connect with a token"
         head={['Broker', 'How often', 'Guide']}
         rows={PULL_PLATFORMS.map((p) => [p.name, PULL_BLURB[p.id], <A key={p.id} to={p.path}>{`${p.short} sync guide`}</A>])}
+      />
+
+      <H2>Connect with a Rithmic login{RITHMIC_GUIDE.comingSoon ? ' (coming soon)' : ''}</H2>
+      <P>
+        Rithmic is the connection behind MotiveWave, Quantower, NinjaTrader, R|Trader Pro and many prop firms. You enter the
+        username and password of your Rithmic login in {RITHMIC_GUIDE.comingSoon ? 'Settings → Connections' : <ConnectionsLink />}, choose your system, and TradeQut fetches your fills after each weekday’s close. Your
+        broker or prop firm must allow API access. Until it is live, import a file.
+      </P>
+      <Table
+        caption="Platforms you connect with a Rithmic login"
+        head={['Platform', 'How often', 'Guide']}
+        rows={[['Rithmic', `${RITHMIC_GUIDE.comingSoon ? 'Coming soon. ' : ''}Once each weekday after the 16:00 CT close. Any platform trading through a Rithmic account.`, <A key="rithmic" to={RITHMIC_GUIDE.path}>Rithmic sync guide</A>]]}
       />
 
       <H2>What it sends and what it does not</H2>

@@ -3,8 +3,8 @@ import type { NormalizedTrade } from '@/types/import';
 
 export type SyncPlatform = 'mt5' | 'mt4' | 'ctrader' | 'quantower' | 'ninjatrader';
 
-/** Brokers TradeQut fetches from with a token the user pastes (CONTRACT §11). */
-export type PullPlatform = 'dhan' | 'ibkr' | 'oanda';
+/** Brokers TradeQut fetches from with a token the user pastes (CONTRACT §11), or a Rithmic login (§12). */
+export type PullPlatform = 'dhan' | 'ibkr' | 'oanda' | 'rithmic';
 
 export interface ApiKeyView {
   keyId: string;
@@ -48,6 +48,8 @@ export interface ConnectionView {
   /** Dhan only, else null. */
   tokenExpiresAt?: string | null;
   lastSyncAt?: string | null;
+  /** Rithmic only: the connect-point id (§12.3); `brokerName` is the system. */
+  gateway?: string;
 }
 
 export type SyncHistory = 'all' | 'last_30_days' | 'from_last_imported' | 'from_date';
@@ -78,6 +80,12 @@ export type PullConnectRequest = { platform: PullPlatform; credentials: Record<s
   | { accountId: string; newAccountName?: never; history: SyncHistory; fromDate?: string }
   | { newAccountName: string; accountId?: never; history: SyncHistory; fromDate?: string }
 );
+
+/** §12.3: a Rithmic connect point the server has enabled. */
+export interface RithmicGateway {
+  id: string;
+  label: string;
+}
 
 export interface CreatedKey {
   key: ApiKeyView;

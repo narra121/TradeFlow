@@ -2,12 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { renderWithProviders } from '@/test/test-utils';
 import { getPublicRoutes } from '@/content/route-registry';
 import { SEO_PAGE_LOADERS } from '@/content/routes';
-import { FILE_IMPORT_CARDS, PULL_PLATFORMS, SYNC_PLATFORMS } from '@/content/sync-platforms';
+import { FILE_IMPORT_CARDS, PULL_PLATFORMS, RITHMIC_GUIDE, SYNC_PLATFORMS } from '@/content/sync-platforms';
+import { RITHMIC_SESSION_WARNING } from '@/lib/sync/api';
 
 const PATHS = new Set(getPublicRoutes().map((r) => r.path));
 const PULL_PATHS = PULL_PLATFORMS.map((p) => p.path);
 const ADDON_PATHS = ['/sync', ...SYNC_PLATFORMS.map((p) => p.path)];
-const SYNC_PATHS = [...ADDON_PATHS, ...PULL_PATHS];
+const SYNC_PATHS = [...ADDON_PATHS, ...PULL_PATHS, RITHMIC_GUIDE.path];
 const ADVICE = [/guaranteed/i, /risk[- ]free/i, /you will (make|earn|profit)/i, /we recommend (buying|selling)/i, /\b(#1|number one|best)\b/i];
 // The names the contract gives the downloads (CONTRACT section 8).
 const DOWNLOADS = [
@@ -126,6 +127,27 @@ describe('sync pages', () => {
       expect(container.querySelector('[data-shared-note="rbi-alert-list"]') !== null, path).toBe(path === '/sync/oanda');
       unmount();
     }
+  });
+
+  it('describe Rithmic sync as coming soon, with the warning, the prop-firm systems, API access and the file fallback, and no live connect link', async () => {
+    expect(RITHMIC_GUIDE.comingSoon).toBe(true);
+    const { container, unmount } = await render('/sync/rithmic');
+    const text = container.querySelector('article')?.textContent ?? '';
+    expect(text).toMatch(/Coming soon/);
+    expect(text).toContain(RITHMIC_SESSION_WARNING);
+    for (const re of [/MotiveWave/, /Quantower/, /NinjaTrader/, /R\|Trader Pro/, /Apex/, /Bulenox/, /LucidTrading/, /enable[ds]? (R\|Protocol )?API access/i, /AES-256-GCM/, /Disconnect/, /import a file/i, /one source for each Rithmic account/i]) expect(text, `${re}`).toMatch(re);
+    expect(container.querySelector('article a[href="/app/settings/connections"]')).toBeNull();
+    expect(container.querySelector('article a[href="/guide#import"]')).not.toBeNull();
+    unmount();
+  });
+
+  it('list Rithmic as coming soon on the index and in the platform data', async () => {
+    const index = await render('/sync');
+    const text = index.container.querySelector('article')?.textContent ?? '';
+    expect(text).toMatch(/Connect with a Rithmic login \(coming soon\)/);
+    expect(index.container.querySelector('article a[href="/sync/rithmic"]')).not.toBeNull();
+    expect(text).toMatch(/Rithmic, coming soon, is the exception/);
+    index.unmount();
   });
 
   it('list the token brokers on the index and link the Dhan sync guide from the Dhan broker page', async () => {
