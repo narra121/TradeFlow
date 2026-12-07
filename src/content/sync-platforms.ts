@@ -464,7 +464,7 @@ export const PULL_PLATFORMS: PullPlatform[] = [
     cadence:
       'Every 15 minutes from 09:15 to 15:30 IST on weekdays, and once more after the close at 15:45 IST. So a trade you close at 11:00 shows up within about 15 minutes, and the last trades of the day arrive at 15:45.',
     limits: [
-      'Dhan access tokens expire. Connections shows the date the token is valid until, and TradeQut renews it by itself about 12 hours before it ends. If the renewal fails or Dhan refuses the token, Connections shows Paste a new token and polling stops until you do.',
+      'Dhan access tokens expire. Connections shows the date the token is valid until, and TradeQut asks Dhan to renew it about 12 hours before it ends. If Dhan does not renew it or refuses the token, Connections shows Paste a new token and polling stops until you do.',
       'If you also import the Global Transaction Report, import it only for days before the first pull. That report is one row of day totals per contract, dated midnight, so a day that was both imported from it and pulled can be counted twice.',
       'Zerodha, Upstox, Angel One and Groww have no sync. Those still import by file.',
     ],
