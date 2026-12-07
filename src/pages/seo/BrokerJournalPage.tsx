@@ -30,6 +30,11 @@ export function BrokerJournalPage({ id }: { id: BrokerPage['id'] }) {
       {b.exportNotes.map((n) => (
         <P key={n}>{n}</P>
       ))}
+      {b.syncPath && (
+        <P>
+          The steps to get the token are in the <A to={b.syncPath}>{b.name} sync guide</A>.
+        </P>
+      )}
       {b.freeTool && (
         <P>
           To look at the CSV before you sign up, the free <A to={b.freeTool.path}>{b.freeTool.label}</A> works out realised

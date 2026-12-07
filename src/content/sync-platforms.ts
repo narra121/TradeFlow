@@ -422,3 +422,157 @@ export const FILE_IMPORT_CARDS: FileImportCard[] = [
     basis: 'No TradeLocker export format is built into TradeQut yet.',
   },
 ];
+
+/**
+ * Platforms TradeQut pulls from with a token the user pastes in Settings → Connections (CONTRACT section 11): no add-on, no API key.
+ * Cadence and plan rules are the contract's section 11.5; change both together.
+ */
+export interface PullPlatform {
+  id: 'dhan' | 'ibkr' | 'oanda';
+  name: string;
+  short: string;
+  path: string;
+  h1: string;
+  shortAnswer: string;
+  /** What TradeQut fetches, as a paragraph. */
+  fetches: string;
+  /** Steps at the broker, before anything is pasted. */
+  tokenSteps: string[];
+  /** What goes in the connect form, as the end of "Paste ...". */
+  paste: string;
+  /** When TradeQut polls. */
+  cadence: string;
+  limits: string[];
+  /** Problems specific to this broker, after the shared rows. */
+  troubleshooting: [string, string][];
+  faq: FaqItem[];
+}
+
+export const PULL_PLATFORMS: PullPlatform[] = [
+  {
+    id: 'dhan',
+    name: 'Dhan',
+    short: 'Dhan',
+    path: '/sync/dhan',
+    h1: 'Dhan sync: bring your Dhan trades into TradeQut with a token',
+    shortAnswer:
+      'Paste your Dhan client ID and access token in Settings → Connections, choose a TradeQut account and how much history to bring in, and TradeQut fetches your Dhan trades itself, every 15 minutes while the market is open. Nothing is installed and there is no TradeQut API key. Connecting works on any plan; the fetching needs Pro or the free trial.',
+    fetches:
+      'TradeQut fetches your Dhan fills, each buy or sell execution, and pairs them into trades. It asks Dhan with the token you pasted and never needs your Dhan password. Each connection is one Dhan account, identified by its client ID.',
+    tokenSteps: ['Sign in at web.dhan.co and open My Profile.', 'Open DhanHQ Trading APIs. Your client ID and your access token come from there.', 'Copy both. You paste them into TradeQut in the next section.'],
+    paste: 'your Dhan client ID and the access token',
+    cadence:
+      'Every 15 minutes from 09:15 to 15:30 IST on weekdays, and once more after the close at 15:45 IST. So a trade you close at 11:00 shows up within about 15 minutes, and the last trades of the day arrive at 15:45.',
+    limits: [
+      'Dhan access tokens expire. Connections shows the date the token is valid until, and TradeQut renews it by itself about 12 hours before it ends. If the renewal fails or Dhan refuses the token, Connections shows Paste a new token and polling stops until you do.',
+      'If you also import the Global Transaction Report, import it only for days before the first pull. That report is one row of day totals per contract, dated midnight, so a day that was both imported from it and pulled can be counted twice.',
+      'Zerodha, Upstox, Angel One and Groww have no sync. Those still import by file.',
+    ],
+    troubleshooting: [
+      ['Connect says the broker rejected the token', 'Copy the client ID and the access token again from DhanHQ Trading APIs and paste both.'],
+    ],
+    faq: [
+      {
+        question: 'Do I still need to import the Dhan report?',
+        answer:
+          'Not for days a pull covers. For older days, import the Global Transaction Report from Dhan, and only for days before the first pull, so no day is counted twice.',
+      },
+      {
+        question: 'Does TradeQut place orders with the token?',
+        answer:
+          'No. TradeQut only fetches your trades with it. The token comes from Dhan, so keep it private and revoke it at Dhan if it leaks. In TradeQut it is stored encrypted, never shown again after you paste it, and deleted when you press Disconnect.',
+      },
+      {
+        question: 'Is Dhan the only Indian broker that syncs?',
+        answer: 'Yes, today. Zerodha, Upstox, Angel One and Groww still import by file.',
+      },
+    ],
+  },
+  {
+    id: 'ibkr',
+    name: 'Interactive Brokers',
+    short: 'IBKR',
+    path: '/sync/ibkr',
+    h1: 'Interactive Brokers sync: bring your IBKR trades into TradeQut',
+    shortAnswer:
+      'Make a Flex Query in Interactive Brokers with the Trades section at Execution level of detail, turn on the Flex Web Service, and paste its token, the query ID and your account ID in Settings → Connections. TradeQut then fetches your executions once a day. Nothing is installed and there is no TradeQut API key. Connecting works on any plan; the fetching needs Pro or the free trial.',
+    fetches:
+      'TradeQut fetches your executions, each fill with its commission, through IBKR’s Flex Web Service and pairs them into trades. A Flex statement is built after the US trading day, so trades arrive once a day, not as they happen.',
+    tokenSteps: [
+      'Sign in to IBKR Client Portal and open Performance & Reports, then Flex Queries.',
+      'Create a Flex Query. Include the Trades section and choose Execution as the level of detail. Save it and note its query ID, a number.',
+      'Enable the Flex Web Service and copy its token. You choose in IBKR how long the token lasts.',
+      'Have your IBKR account ID ready, for example U1234567.',
+    ],
+    paste: 'the Flex token, the query ID and your IBKR account ID',
+    cadence: 'Once a day at 09:30 UTC (3:00 pm IST), after IBKR has built the statement for the US day.',
+    limits: [
+      'You type the account ID yourself, because a Flex token and query ID do not say which account they belong to. TradeQut upper-cases it.',
+      'The query needs the Trades section at Execution level of detail.',
+      'IBKR’s commission on each fill is used as the trade’s fee when it is above zero.',
+      'A US stock short that stays open across midnight IST arrives in Needs review instead of being saved as a trade: the pairing treats a stock sell from flat as unmatched, as the Indian cash-market rule does.',
+      'The token lasts as long as you set it to in IBKR. When it ends, Connections shows Paste a new token.',
+    ],
+    troubleshooting: [
+      ['Connect says the broker rejected the token', 'Check the Flex Web Service token and the query ID, and that the query is saved. Then paste both again.'],
+      ['Today’s trades are not there yet', 'IBKR builds the statement after the US day and TradeQut fetches it once a day at 09:30 UTC. Check again after that.'],
+    ],
+    faq: [
+      {
+        question: 'Why does TradeQut ask for my IBKR account ID?',
+        answer: 'A Flex token and query ID do not name an account, so you type it. It is how TradeQut tells your IBKR accounts apart, one connection for each.',
+      },
+      {
+        question: 'Can I see trades as they happen?',
+        answer: 'No. IBKR builds the statement after the US day, so TradeQut fetches once a day, at 09:30 UTC.',
+      },
+      {
+        question: 'Does TradeQut place orders or see my IBKR password?',
+        answer: 'No. It only fetches your executions with the Flex token. The token is stored encrypted, never shown again after you paste it, and deleted when you press Disconnect.',
+      },
+    ],
+  },
+  {
+    id: 'oanda',
+    name: 'OANDA',
+    short: 'OANDA',
+    path: '/sync/oanda',
+    h1: 'OANDA sync: bring your OANDA trades into TradeQut with a token',
+    shortAnswer:
+      'Paste an OANDA API token and say whether the account is practice or live in Settings → Connections, choose a TradeQut account and how much history to bring in, and TradeQut fetches your closed positions every 15 minutes, all week. Nothing is installed and there is no TradeQut API key. Connecting works on any plan; the fetching needs Pro or the free trial.',
+    fetches:
+      'TradeQut fetches your closed positions from OANDA, one for each closing fill, with OANDA’s own realised profit and the financing recorded as swap. Forex sizes are in lots (one lot is 100,000 units) and other instruments in units.',
+    tokenSteps: ['Sign in to your OANDA account for the environment you trade in, practice or live, open My Services → Manage API Access, accept the API terms and generate a personal access token. OANDA shows it once, so copy it then; it does not expire.', 'Note your account ID, for example 101-001-1234567-001, if your token can reach more than one account.'],
+    paste: 'the token and choose practice or live',
+    cadence: 'Every 15 minutes, all week.',
+    limits: [
+      'Practice and live accounts are separate connections, one for each OANDA account.',
+      'If the token can reach more than one account and you do not enter an account ID, TradeQut shows the list and you pick one.',
+      'OANDA tokens do not expire, so Connections asks for a new one only if OANDA refuses the saved token, for example after you revoke it.',
+    ],
+    troubleshooting: [
+      ['Connect says the broker rejected the token', 'Check that you chose the environment the token belongs to, practice or live, and paste the token again.'],
+      ['Connect asks which account', 'The token can reach several OANDA accounts. Pick one from the list; connect again for the others.'],
+    ],
+    faq: [
+      {
+        question: 'Does it work with practice accounts?',
+        answer: 'Yes. Choose practice when you connect. A practice account and a live account are separate connections.',
+      },
+      {
+        question: 'Does TradeQut place orders or see my OANDA password?',
+        answer: 'No. It only fetches your trades with the token you paste. The token is stored encrypted, never shown again after you paste it, and deleted when you press Disconnect.',
+      },
+      {
+        question: 'How are sizes recorded?',
+        answer: 'Forex in lots, where one lot is 100,000 units, and other instruments in units. Each closing fill is its own position, with OANDA’s realised profit and the financing as swap.',
+      },
+    ],
+  },
+];
+
+export function getPullPlatform(id: PullPlatform['id']): PullPlatform {
+  const p = PULL_PLATFORMS.find((x) => x.id === id);
+  if (!p) throw new Error(`Unknown pull platform: ${id}`);
+  return p;
+}

@@ -92,7 +92,7 @@ export function buildLlmsFullTxt(): string {
   lines.push(...priceLines().map((l) => `- ${l}`));
   lines.push('- Without Pro the journal is read-only: view and export, no adding, editing or deleting.', '');
   lines.push('## Free trial vs Pro', ...PLAN_LIMITS.map((r) => `- ${r.feature}: Free trial = ${r.trial}; Pro = ${r.pro}`), '');
-  lines.push('## Broker and file import', ...FILE_IMPORT_SOURCES.map((s) => `- ${s.name}: ${s.file}`), `- Automatic sync: free read-only add-ons for MetaTrader 5, MetaTrader 4, cTrader, Quantower and NinjaTrader 8 send closed trades with an API key (Pro and the free trial); guides at ${SITE_URL}/sync. Indian brokers and other platforms import by file.`, '');
+  lines.push('## Broker and file import', ...FILE_IMPORT_SOURCES.map((s) => `- ${s.name}: ${s.file}`), `- Automatic sync: free read-only add-ons for MetaTrader 5, MetaTrader 4, cTrader, Quantower and NinjaTrader 8 send closed trades with an API key (Pro and the free trial); Dhan, Interactive Brokers (Flex Web Service) and OANDA sync with a token pasted in Settings → Connections; guides at ${SITE_URL}/sync. Zerodha, Upstox, Angel One, Groww and other platforms import by file.`, '');
   lines.push('## Data and privacy', ...DATA_FACTS.map((f) => `- ${f}`), '');
   lines.push('## Frequently asked questions');
   for (const f of PRODUCT_FAQ) lines.push(`### ${f.question}`, f.answer, '');

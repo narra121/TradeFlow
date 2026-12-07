@@ -245,7 +245,7 @@ function Content() {
             'Futures and cTrader files are read too: NinjaTrader 8 (the Executions or Trades export), cTrader (the account statement), Quantower (the Trades export) and TradingView (the paper trading Order history). NinjaTrader, Quantower and TradingView files import futures only.',
             'Broker not listed? Download the CSV template on the page, fill in your trades and import it as Other CSV.',
             'The bar under the title shows how many broker imports your plan has left this month.',
-            'MetaTrader 4 and 5, cTrader, Quantower and NinjaTrader 8 can also sync on their own: a free read-only add-on sends closed trades with an API key from Settings → Connections (Pro and the free trial). Indian brokers and other platforms import by file.',
+            'MetaTrader 4 and 5, cTrader, Quantower and NinjaTrader 8 can also sync on their own: a free read-only add-on sends closed trades with an API key from Settings → Connections. Dhan, Interactive Brokers and OANDA sync with a token you paste there instead. Sync needs Pro or the free trial. Zerodha, Upstox, Angel One, Groww and other platforms import by file.',
           ]}
         />
         <Note>

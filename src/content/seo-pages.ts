@@ -31,7 +31,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
       `A 14-day free trial with every Pro feature and no card, then Pro at ${usdMonth}/month or ${usdYear}/year (${inrMonth}/month or ${inrYear}/year in India). Currency and cancel FAQ.`,
     label: 'Pricing',
     publishedAt: '2026-11-11',
-    updatedAt: '2026-12-06',
+    updatedAt: '2026-12-07',
   },
   {
     path: FOREX.path,
@@ -89,7 +89,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'F&O trading journal',
     parent: INDIA,
     publishedAt: '2026-11-14',
-    updatedAt: '2026-12-06',
+    updatedAt: '2026-12-07',
   },
   {
     path: '/sebi-fo-study',
@@ -149,16 +149,16 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Dhan trading journal',
     parent: INDIA,
     publishedAt: '2026-11-14',
-    updatedAt: '2026-12-06',
+    updatedAt: '2026-12-07',
   },
   {
     path: SYNC.path,
     title: 'TradeQut Sync: Auto-Import Trades From Your Platform',
     description:
-      'Free add-ons for MT5, MT4, cTrader, Quantower and NinjaTrader 8 send closed trades to your journal. Read-only, no broker password, in the Pro trial.',
+      'Free add-ons for MT5, MT4, cTrader, Quantower and NinjaTrader 8, or a token for Dhan, IBKR and OANDA, bring trades to your journal. No broker password.',
     label: SYNC.label,
     publishedAt: '2026-12-06',
-    updatedAt: '2026-12-06',
+    updatedAt: '2026-12-07',
   },
   {
     path: '/sync/mt5',
@@ -209,6 +209,36 @@ export const SEO_PAGES: SeoPageMeta[] = [
     parent: SYNC,
     publishedAt: '2026-12-06',
     updatedAt: '2026-12-06',
+  },
+  {
+    path: '/sync/dhan',
+    title: 'Dhan Trade Sync: Auto-Import Your Trades | TradeQut',
+    description:
+      'Paste your Dhan client ID and access token in TradeQut and your Dhan trades are fetched every 15 minutes in market hours. No add-on, no password. Pro or trial.',
+    label: 'Dhan sync',
+    parent: SYNC,
+    publishedAt: '2026-12-07',
+    updatedAt: '2026-12-07',
+  },
+  {
+    path: '/sync/ibkr',
+    title: 'Interactive Brokers Trade Sync via Flex Query | TradeQut',
+    description:
+      'Make a Flex Query with Execution detail, paste the Flex Web Service token in TradeQut, and your IBKR trades are fetched once a day. No add-on. Pro or trial.',
+    label: 'IBKR sync',
+    parent: SYNC,
+    publishedAt: '2026-12-07',
+    updatedAt: '2026-12-07',
+  },
+  {
+    path: '/sync/oanda',
+    title: 'OANDA Trade Sync: Auto-Import Closed Trades | TradeQut',
+    description:
+      'Paste an OANDA API token in TradeQut, practice or live, and closed positions are fetched every 15 minutes, all week. No add-on, no password. Pro or trial.',
+    label: 'OANDA sync',
+    parent: SYNC,
+    publishedAt: '2026-12-07',
+    updatedAt: '2026-12-07',
   },
   {
     path: '/import-trades-from-screenshot',

@@ -23,7 +23,7 @@ const FAQ = [
   },
   {
     question: 'Does TradeQut connect to my broker account automatically?',
-    answer: 'No. You upload the trade file your broker gives you. TradeQut Sync add-ons exist only for MetaTrader, cTrader, Quantower and NinjaTrader, so Indian brokers still import by file.',
+    answer: 'Only for Dhan. Paste a Dhan client ID and access token in Settings → Connections and TradeQut fetches your trades (Pro and the free trial). For Zerodha, Upstox, Angel One and Groww you upload the trade file your broker gives you; the TradeQut Sync add-ons are for MetaTrader, cTrader, Quantower and NinjaTrader.',
   },
   {
     question: 'Does TradeQut include brokerage, STT and other charges?',
@@ -135,7 +135,7 @@ export default function TradingJournalIndiaPage() {
 
       <H2>What TradeQut does not do</H2>
       <UL>
-        <li>It does not connect to your broker. You upload files; the <A to="/sync">sync add-ons</A> cover MetaTrader, cTrader, Quantower and NinjaTrader, not Indian brokers.</li>
+        <li>It does not connect to your broker with a password. You upload files, or for Dhan paste a token and <A to="/sync/dhan">sync it</A>; Zerodha, Upstox, Angel One and Groww are file-only, and the <A to="/sync">sync add-ons</A> cover MetaTrader, cTrader, Quantower and NinjaTrader.</li>
         <li>It gives no tips, signals or strike recommendations, and it is not a SEBI-registered investment adviser.</li>
         <li>It has no native mobile app. It is a web app that works in desktop and mobile browsers.</li>
         <li>Except from a Dhan report, which lists them, its charges are estimates from published rates, not a copy of your contract note.</li>

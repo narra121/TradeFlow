@@ -103,7 +103,7 @@ export default function ImportingTradesFromBroker() {
 
       <Callout title="Automatic sync">
         MetaTrader 4 and 5, cTrader, Quantower and NinjaTrader 8 can send closed trades on their own with a free read-only add-on and an API key, on Pro and
-        the free trial; start at <A to="/sync">TradeQut Sync</A>. Indian brokers and other platforms still import by file.
+        the free trial; Dhan, Interactive Brokers and OANDA sync with a token you paste in Settings → Connections. Start at <A to="/sync">TradeQut Sync</A>. Zerodha, Upstox, Angel One, Groww and other platforms still import by file.
       </Callout>
 
       <H2>After the import</H2>

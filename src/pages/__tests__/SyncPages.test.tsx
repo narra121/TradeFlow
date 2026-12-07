@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { renderWithProviders } from '@/test/test-utils';
 import { getPublicRoutes } from '@/content/route-registry';
 import { SEO_PAGE_LOADERS } from '@/content/routes';
-import { FILE_IMPORT_CARDS, SYNC_PLATFORMS } from '@/content/sync-platforms';
+import { FILE_IMPORT_CARDS, PULL_PLATFORMS, SYNC_PLATFORMS } from '@/content/sync-platforms';
 
 const PATHS = new Set(getPublicRoutes().map((r) => r.path));
-const SYNC_PATHS = ['/sync', ...SYNC_PLATFORMS.map((p) => p.path)];
+const PULL_PATHS = PULL_PLATFORMS.map((p) => p.path);
+const ADDON_PATHS = ['/sync', ...SYNC_PLATFORMS.map((p) => p.path)];
+const SYNC_PATHS = [...ADDON_PATHS, ...PULL_PATHS];
 const ADVICE = [/guaranteed/i, /risk[- ]free/i, /you will (make|earn|profit)/i, /we recommend (buying|selling)/i, /\b(#1|number one|best)\b/i];
 // The names the contract gives the downloads (CONTRACT section 8).
 const DOWNLOADS = [
@@ -81,10 +83,10 @@ describe('sync pages', () => {
     for (const path of SYNC_PATHS) {
       const { container, unmount } = await render(path);
       const text = container.querySelector('article')?.textContent ?? '';
-      expect(text, path).toMatch(/check your firm’s rules on EAs/i);
+      if (ADDON_PATHS.includes(path)) expect(text, path).toMatch(/check your firm’s rules on EAs/i);
       expect(text, path).not.toMatch(/FTMO|FundedNext|FundingPips|The5ers|Alpha Capital/);
-      // Indian brokers appear only where Quantower's history limit names them.
-      if (path !== '/sync/quantower') expect(text, path).not.toMatch(/Zerodha|Dhan\b/);
+      // Indian brokers appear only where Quantower's history limit names them, and where Dhan syncs by token.
+      if (!['/sync/quantower', '/sync', '/sync/dhan'].includes(path)) expect(text, path).not.toMatch(/Zerodha|Dhan\b/);
       unmount();
     }
   });
@@ -107,5 +109,31 @@ describe('sync pages', () => {
       expect(container.querySelector('article')?.textContent ?? '', path).toMatch(re);
       unmount();
     }
+  });
+
+  it('describe each token connection with its cadence, the token handling and Needs review', async () => {
+    const want: Record<string, RegExp[]> = {
+      '/sync/dhan': [/15:45 IST/, /client ID/, /Global Transaction Report/, /Zerodha, Upstox, Angel One and Groww/],
+      '/sync/ibkr': [/Flex Query/, /Execution/, /09:30 UTC/, /midnight IST/],
+      '/sync/oanda': [/practice/, /every 15 minutes/i, /100,000/],
+    };
+    for (const path of PULL_PATHS) {
+      const { container, unmount } = await render(path);
+      const text = container.querySelector('article')?.textContent ?? '';
+      for (const re of want[path]) expect(text, `${path} ${re}`).toMatch(re);
+      for (const re of [/stored encrypted/, /never shown again/, /Disconnect/, /Needs review/, /Possible duplicate/, /Pro or the free trial/]) expect(text, `${path} ${re}`).toMatch(re);
+      expect(container.querySelector('article a[href="/app/settings/connections"]'), path).not.toBeNull();
+      expect(container.querySelector('[data-shared-note="rbi-alert-list"]') !== null, path).toBe(path === '/sync/oanda');
+      unmount();
+    }
+  });
+
+  it('list the token brokers on the index and link the Dhan sync guide from the Dhan broker page', async () => {
+    const index = await render('/sync');
+    for (const p of PULL_PLATFORMS) expect(index.container.querySelector(`article a[href="${p.path}"]`), p.path).not.toBeNull();
+    index.unmount();
+    const dhan = await render('/dhan-trading-journal');
+    expect(dhan.container.querySelector('article a[href="/sync/dhan"]')).not.toBeNull();
+    dhan.unmount();
   });
 });

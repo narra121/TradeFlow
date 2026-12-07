@@ -33,6 +33,9 @@ export const SEO_PAGE_LOADERS: Record<string, Loader> = {
   '/sync/ctrader': () => import('@/pages/seo/SyncCtraderPage'),
   '/sync/quantower': () => import('@/pages/seo/SyncQuantowerPage'),
   '/sync/ninjatrader': () => import('@/pages/seo/SyncNinjatraderPage'),
+  '/sync/dhan': () => import('@/pages/seo/SyncDhanPage'),
+  '/sync/ibkr': () => import('@/pages/seo/SyncIbkrPage'),
+  '/sync/oanda': () => import('@/pages/seo/SyncOandaPage'),
   '/trading-journal-pricing': () => import('@/pages/seo/JournalPricingPage'),
 };
 
