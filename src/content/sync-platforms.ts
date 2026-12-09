@@ -599,7 +599,7 @@ export const RITHMIC_GUIDE = {
   cadence:
     'Once each weekday, shortly after the 16:00 CT close, at a time spread across accounts so that several accounts of one login do not log in together. Sync now in Connections asks for a check at the next 15-minute step, and is refused when the connection was checked less than 5 minutes ago.',
   limits: [
-    'Only futures fills are read. A fill for a contract whose point value TradeQut does not know is rejected and named in the connection’s Last error, never saved with a wrong profit.',
+    'Only futures fills are read; option, spread and stock fills are rejected. Each fill is priced with the point value Rithmic reports for its contract. A fill whose point value neither Rithmic nor TradeQut knows is rejected and named in the connection’s Last error, never saved with a wrong profit.',
     'One source for each Rithmic account. If a Quantower or NinjaTrader add-on already syncs the same Rithmic account, connecting Rithmic sync is refused until you disconnect the add-on’s connection, and the add-on is refused the other way round. Both would report the same fills and fill Needs review with possible duplicates.',
     'The fee of a fill is the commission rate Rithmic reports for that product times the quantity. Where Rithmic gives no rate, the fee stays 0.',
     'Some prop-firm systems return no fill history. For those days TradeQut reads Rithmic’s order history instead.',
