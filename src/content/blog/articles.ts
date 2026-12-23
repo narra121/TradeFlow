@@ -584,7 +584,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'best-free-trading-journal',
     title: 'Free trading journal: 7 that stay free, and the catch',
     description:
-      "Looking for a free trading journal? Seven stay free in December 2026. The catch with each (trade limits, stocks only, no imports), from 12 vendors' own pricing pages.",
+      "Looking for a free trading journal? Seven stay free in December 2026, plus a spreadsheet. The catch with each (trade limits, stocks only, no imports), from vendors' own pricing pages.",
     tags: ['comparison', 'journaling', 'free'],
     publishedAt: '2026-11-11',
     updatedAt: '2026-12-06',
@@ -699,12 +699,12 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: 'mt5-trading-journal',
-    title: 'MT5 trading journal: how to export your trade history',
+    title: 'MT5 trading journal: 4 ways to log trades and export history',
     description:
-      'Export the MetaTrader 5 history report, check server time, commission and swap, and journal forex and prop-firm trades with the right fields.',
+      'Four ways to keep an MT5 trading journal (spreadsheet, report upload, an EA, a read-only login), then how to export the history report and check server time, commission and swap.',
     tags: ['forex', 'mt5', 'prop-trading', 'import'],
     publishedAt: '2026-11-11',
-    updatedAt: '2026-12-06',
+    updatedAt: '2026-12-23',
     readingTime: 7,
     summary:
       "In MetaTrader 5 open the Toolbox History tab, choose a period, right-click and pick Report. Report times are in broker server time, and commission and swap are separate columns. Journal pair, stop, risk in money, session and your firm's loss limits.",

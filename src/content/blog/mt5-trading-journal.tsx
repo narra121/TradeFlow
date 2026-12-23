@@ -13,6 +13,49 @@ export default function Mt5TradingJournal() {
         commission and swap. The <A to={mt5.path}>MT5 trading journal</A> page lists each column it reads, and{' '}
         <A to={VIDEO_LINKS.mt5Import}>a 28-second video</A> shows it.
       </Callout>
+      <H2>Four ways to keep an MT5 trading journal</H2>
+      <P>
+        MetaTrader 5 keeps your history but has no place for a plan, a stop you meant to use or a note on why you took the
+        trade. A journal adds that. What differs between journals is how the trades get in, and that decides how much work
+        each week takes.
+      </P>
+      <Table
+        caption="How MT5 trades reach a journal, by method. Vendor pages read 23 Dec 2026."
+        head={['Method', 'How trades arrive', 'Your weekly work', 'Examples']}
+        rows={[
+          ['History report and a spreadsheet', 'You copy rows from the report', 'Copy every trade, add notes', 'Excel, Google Sheets'],
+          ['Report file upload', 'You save the Report and upload it', 'One export and upload', 'Tradervue (HTML report), TradeQut (HTML or Excel report)'],
+          ['Expert Advisor on a chart', 'An EA sends closed trades while desktop MT5 runs', 'None once attached', 'TradesViz MT5 Sync v3, TradeQut Sync'],
+          ['Read-only broker login', 'The journal reads the account with your MetaTrader login', 'None once connected', 'TradeZella'],
+        ]}
+      />
+      <UL>
+        <li>
+          <strong>Spreadsheet</strong>: free and fully yours, but every trade is typed or pasted, and commission and swap
+          are easy to drop. The <A to="/blog/trading-journal-excel-template">Excel template</A> has the columns.
+        </li>
+        <li>
+          <strong>File upload</strong>: one report per week or month brings in every closed position with its costs.
+          Tradervue&apos;s MT5 guide asks you to pick your terminal&apos;s time zone before the upload; TradeQut reads the
+          report times as UTC and warns you, as the worked example below shows.
+        </li>
+        <li>
+          <strong>Expert Advisor</strong>: an EA only runs while desktop MT5 is open. TradesViz says its v3 EA cannot load in
+          MT4, the MT5 mobile app or the web terminal. MetaTrader also blocks web requests until you add the journal&apos;s
+          address under Tools, Options, Expert Advisors. <A to="/sync/mt5">TradeQut Sync for MT5</A> lists the exact address
+          and what the EA reads.
+        </li>
+        <li>
+          <strong>Read-only login</strong>: no export and no EA, but you hand the journal a MetaTrader login. TradeZella
+          describes it as read-only access that cannot place trades, and offers file upload when your broker is not
+          supported.
+        </li>
+      </UL>
+      <P>
+        The MQL5 Market also sells and gives away journal EAs that keep notes on the chart itself. Read each listing&apos;s
+        reviews and its description of where your data goes before you attach one.
+      </P>
+
       <H2>Get your history out of MetaTrader</H2>
       <OL>
         <li>Open the terminal&apos;s Toolbox (View &rarr; Toolbox, or Ctrl+T) and go to the History tab.</li>
@@ -142,6 +185,21 @@ export default function Mt5TradingJournal() {
             label: 'MetaTrader 5 Help: Trading Report',
             url: 'https://www.metatrader5.com/en/terminal/help/trading_advanced/history_report',
             checked: '2026-11-11',
+          },
+          {
+            label: 'Tradervue: MetaTrader 5 (MT5) import',
+            url: 'https://tradervue.com/site/platforms/metatrader-5-(mt5)',
+            checked: '2026-12-23',
+          },
+          {
+            label: 'TradesViz: auto-import MetaTrader with MT5 Sync v3',
+            url: 'https://tradesviz.com/blog/auto-import-metatrader/',
+            checked: '2026-12-23',
+          },
+          {
+            label: 'TradeZella: Forex trading journal, MT4/MT5 integration and setup',
+            url: 'https://www.tradezella.com/blog/forex-trading-journal',
+            checked: '2026-12-23',
           },
           ...RBI_SOURCES,
         ]}

@@ -263,7 +263,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     path: ALTERNATIVES.path,
     title: 'Trading Journal Alternatives Compared | TradeQut',
     description:
-      'Seven trading journals compared with TradeQut, one page each: list prices, free plans and trials read from vendor pages, and where each is stronger.',
+      'Seven trading journals and stats sites compared with TradeQut, one page each: list prices, free plans and trials from vendor pages, and where each is stronger.',
     label: ALTERNATIVES.label,
     publishedAt: '2026-11-11',
     updatedAt: '2026-11-15',
