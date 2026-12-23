@@ -582,9 +582,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: 'best-free-trading-journal',
-    title: 'Best free trading journal: what free plans really include',
+    title: 'Free trading journal: 7 that stay free in 2026, and the catch',
     description:
-      "Which trading journals are really free in December 2026, and the catch with each: limits, asset classes, imports and analytics for 12 options, read on each vendor's own pricing page.",
+      "Looking for a free trading journal? Seven stay free in December 2026. The catch with each (trade limits, stocks only, no imports), from 12 vendors' own pricing pages.",
     tags: ['comparison', 'journaling', 'free'],
     publishedAt: '2026-11-11',
     updatedAt: '2026-12-06',
