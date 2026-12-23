@@ -37,7 +37,7 @@ export function RithmicBranding({ className }: { className?: string }) {
           <Logo key={l.src} {...l} />
         ))}
       </div>
-      <ul className="space-y-0.5 text-2xs leading-snug text-muted-foreground">
+      <ul className="space-y-0.5 text-xs leading-snug text-muted-foreground">
         {rithmicNotices().map((n) => (
           <li key={n}>{n}</li>
         ))}
