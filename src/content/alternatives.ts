@@ -64,7 +64,7 @@ export const COMPETITORS: Competitor[] = [
       {
         question: 'Is TradeQut cheaper than TradeZella?',
         answer:
-          `On list prices checked on 12 November 2026, yes: TradeQut Pro is ${usdMonth}/month or ${usdYear}/year, after a 14-day free trial. TradeZella lists Essential at $35/month ($26/month billed yearly) and no free plan. TradeZella offers automatic broker sync that TradeQut does not have yet.`,
+          `On list prices checked on 12 November 2026, yes: TradeQut Pro is ${usdMonth}/month or ${usdYear}/year, after a 14-day free trial. TradeZella lists Essential at $35/month ($26/month billed yearly) and no free plan. TradeZella syncs with more brokers; TradeQut syncs MetaTrader, cTrader, Quantower and NinjaTrader through free read-only add-ons and imports files from the rest.`,
       },
       {
         question: 'Does TradeQut sync automatically with my broker like TradeZella?',
@@ -200,7 +200,7 @@ export const COMPETITORS: Competitor[] = [
       {
         question: 'Is TradeQut cheaper than Tradervue?',
         answer:
-          `On list prices checked on 21 November 2026, TradeQut Pro is ${usdMonth}/month or ${usdYear}/year after a 14-day free trial. Tradervue lists Silver at $29.95/month and Gold at $49.95/month, and a free Basic plan with up to 30 trades a month. Tradervue has broker sync, which TradeQut does not have yet.`,
+          `On list prices checked on 21 November 2026, TradeQut Pro is ${usdMonth}/month or ${usdYear}/year after a 14-day free trial. Tradervue lists Silver at $29.95/month and Gold at $49.95/month, and a free Basic plan with up to 30 trades a month. Tradervue syncs with more brokers; TradeQut syncs MetaTrader, cTrader, Quantower and NinjaTrader through free read-only add-ons and imports files from the rest.`,
       },
       {
         question: 'Can I move my trades from Tradervue to TradeQut?',
