@@ -677,7 +677,9 @@ describe('Rithmic pull', () => {
     expect(await screen.findByText(/Rithmic LucidTrading · ACC-1001/)).toBeInTheDocument();
     expect(screen.getByText(WARNING)).toBeInTheDocument();
     expect(screen.getByText('Checked once each weekday after the 16:00 CT close. Use Sync now for an earlier check.')).toBeInTheDocument();
+    expect(screen.getAllByTestId('rithmic-branding')).toHaveLength(1);
     await user.click(screen.getByRole('button', { name: /enter the password again/i }));
+    expect(screen.getAllByTestId('rithmic-branding')).toHaveLength(1);
     await waitFor(() => expect(screen.getByLabelText(/connect point/i)).toHaveValue('chicago'));
     expect((await systems()).getByRole('option', { name: 'LucidTrading' })).toHaveAttribute('aria-selected', 'true');
     const save = screen.getByRole('button', { name: /save login/i });

@@ -138,6 +138,9 @@ describe('sync pages', () => {
     for (const re of [/MotiveWave/, /Quantower/, /NinjaTrader/, /R\|Trader Pro/, /Apex/, /Bulenox/, /LucidTrading/, /enable[ds]? (R\|Protocol )?API access/i, /AES-256-GCM/, /Disconnect/, /import a file/i, /one source for each Rithmic account/i]) expect(text, `${re}`).toMatch(re);
     expect(container.querySelector('article a[href="/app/settings/connections"]')).toBeNull();
     expect(container.querySelector('article a[href="/guide#import"]')).not.toBeNull();
+    expect(text).toMatch(/The R \| Protocol API™ software is Copyright © \d{4} by Rithmic, LLC/);
+    expect(text).toContain('Trading Platform by Rithmic™ is a trademark of Rithmic, LLC.');
+    expect(text).toMatch(/The OMNE™ software is Copyright © \d{4} by Omnesys, LLC and Omnesys Technologies, Inc\./);
     unmount();
   });
 

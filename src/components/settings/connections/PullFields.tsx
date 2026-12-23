@@ -4,6 +4,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { RITHMIC_PASSWORD_NOTE, RITHMIC_SESSION_WARNING } from '@/lib/sync/api';
+import { RithmicBranding } from './RithmicBranding';
 import type { PullPlatform } from '@/lib/sync/types';
 import { cn } from '@/lib/utils';
 import { useGetRithmicGatewaysQuery, useGetRithmicSystemsQuery } from '@/store/api/syncApi';
@@ -201,12 +202,13 @@ export function PullFields({ id, platform, state, mode = 'connect', errors = {},
   );
 }
 
-/** The Rithmic session warning (§12.8) and what happens to the password. */
+/** The Rithmic session warning (§12.8), what happens to the password, and Rithmic's logos and notices. */
 export function RithmicNotes() {
   return (
     <div className="space-y-1.5 text-xs text-muted-foreground">
       <p>{RITHMIC_SESSION_WARNING}</p>
       <p>{RITHMIC_PASSWORD_NOTE}</p>
+      <RithmicBranding />
     </div>
   );
 }

@@ -20,6 +20,7 @@ import { ConfirmDialog } from './ConfirmDialog';
 import { PlatformPickerDialog } from './PlatformPickerDialog';
 import { PullConnectDialog } from './PullConnectDialog';
 import { PullTokenForm } from './PullTokenForm';
+import { RithmicBranding } from './RithmicBranding';
 
 /** A new add-on shows up as a pending card without a page reload. */
 const POLL_MS = 15_000;
@@ -72,6 +73,7 @@ function BoundCard({ c }: { c: ConnectionView }) {
       )}
       {notice && <p role="status" className="mt-1 text-xs text-muted-foreground">{notice}</p>}
       {c.platform === 'rithmic' && <p className="mt-1 text-xs text-muted-foreground">{RITHMIC_SESSION_WARNING}</p>}
+      {c.platform === 'rithmic' && !pasting && <RithmicBranding className="mt-3" />}
       {pasting && <PullTokenForm connection={c} onDone={() => setPasting(false)} onCancel={() => setPasting(false)} />}
       {c.backfillFrom && <p className="mt-1 text-xs text-muted-foreground">A history import is waiting for the add-on ({new Date(c.backfillFrom).getUTCFullYear() <= 1970 ? 'all available history' : `from ${formatDateShort(c.backfillFrom, true)}`}).</p>}
       {asking && (
