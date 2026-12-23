@@ -87,7 +87,7 @@ export interface PlanLimitRow {
 /** Free trial vs Pro, in plain words: the trial has every Pro feature. Mirrors the monetization contract. */
 export const PLAN_LIMITS: PlanLimitRow[] = [
   { feature: 'How long', trial: `${TRIAL_DAYS} days from sign-up, no card`, pro: 'Monthly or yearly, cancel any time' },
-  { feature: 'When it ends', trial: 'Read-only: you can view and export, not add, edit or delete', pro: 'Read-only, the same as after the trial' },
+  { feature: 'When it ends', trial: 'Read-only: you can view and export, not add, edit or delete', pro: 'If you cancel: read-only, the same as after the trial' },
   { feature: 'Manual trades, trade log, calendar, dashboard', trial: 'Unlimited', pro: 'Unlimited' },
   { feature: 'Goals and trading rules', trial: 'Included', pro: 'Included' },
   { feature: 'Data export and account deletion', trial: 'Included', pro: 'Included' },

@@ -115,6 +115,29 @@ describe('UpgradeDialog', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Checkout is not available right now.');
   });
 
+  it('offers yearly billing: the price shows the monthly equivalent and checkout and Plan & billing use the choice', async () => {
+    checkout.mockResolvedValue({ url: 'https://checkout.stripe.com/x' });
+    const assign = vi.fn();
+    vi.stubGlobal('location', { ...window.location, assign });
+    setup();
+    act(() => emitPlanSignal({ code: 'TRIAL_EXPIRED', message: 'x', kind: 'mutation' }));
+    await screen.findByRole('dialog');
+    await userEvent.click(screen.getByRole('radio', { name: 'Yearly, save 17 percent' }));
+    expect(screen.getByText('Pro is $49.99 a year ($4.17 a month).')).toBeInTheDocument();
+    expect(localStorage.getItem('tq.billing.interval')).toBe('year');
+    await userEvent.click(screen.getByRole('button', { name: 'Upgrade to Pro' }));
+    expect(checkout).toHaveBeenCalledWith({ interval: 'year' });
+    vi.unstubAllGlobals();
+  });
+
+  it('opens on the interval saved on Plan & billing', async () => {
+    setup();
+    localStorage.setItem('tq.billing.interval', 'year');
+    act(() => emitPlanSignal({ code: 'TRIAL_EXPIRED', message: 'x', kind: 'mutation' }));
+    await screen.findByRole('dialog');
+    expect(screen.getByRole('radio', { name: 'Yearly, save 17 percent' })).toHaveAttribute('aria-checked', 'true');
+  });
+
   it('Not now closes it', async () => {
     setup();
     act(() => emitPlanSignal({ code: 'PLAN_REQUIRED', feature: 'tax_report', message: 'x', kind: 'mutation' }));
