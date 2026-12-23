@@ -65,7 +65,7 @@ export default function TradingJournalExcelTemplate() {
         stamp duty on the buy value, the exchange charge (with NSE&apos;s IPFT contribution) and SEBI fee on turnover, and GST on
         brokerage plus the exchange transaction charge and SEBI fee. The Rates sheet lists every rate with its effective date and source note. The rate set applies
         from 1 April 2026, when STT on derivatives changed (see{' '}
-        <A to="/blog/fo-trading-charges-india">F&amp;O charges in India</A>), and was last checked on 16 November 2026.
+        <A to="/blog/fo-trading-charges-india">F&amp;O charges in India</A>), and was last checked on 15 November 2026.
       </P>
       <Callout title="Estimates: check your contract note">
         Your broker&apos;s contract note is the authority. Amounts can differ because of rounding, a position built from
@@ -75,7 +75,7 @@ export default function TradingJournalExcelTemplate() {
       </Callout>
       <P>
         Typing every trade gets slow. TradeQut can import the trade file from Zerodha, Upstox, Dhan, Angel One or Groww and
-        estimate the charges for each trade: see the <A to="/fo-trading-journal">F&amp;O trading journal</A> or the{' '}
+        record the charges on each trade, read from the Dhan report and estimated for the others: see the <A to="/fo-trading-journal">F&amp;O trading journal</A> or the{' '}
         <A to="/zerodha-trading-journal">Zerodha import</A>. To build a sheet for any market yourself, the columns and
         formulas follow.
       </P>

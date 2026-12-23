@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll, vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, screen, within } from '@/test/test-utils';
 import { LandingPage } from '../LandingPage';
-import { IMPORT_SOURCES, PRODUCT_FAQ, TRIAL_END_FAQ } from '@/content/product-facts';
+import { FILE_IMPORT_SOURCES, PRODUCT_FAQ, TRIAL_END_FAQ } from '@/content/product-facts';
 import { daysSortedAt } from '@/components/landing/ParticleAssembly';
 import { SAMPLE_DAYS } from '@/components/public/tourFixture';
 
@@ -49,13 +49,13 @@ describe('LandingPage', () => {
     expect(screen.getAllByText('14-day free trial. No card.')).toHaveLength(2); // hero and closing band
   });
 
-  it('lists every import source and says sync is planned', () => {
+  it('lists every import source and points to the sync add-ons', () => {
     renderWithProviders(<LandingPage />);
     const section = screen.getByRole('region', { name: 'Import from your broker' });
-    for (const s of IMPORT_SOURCES) {
+    for (const s of FILE_IMPORT_SOURCES) {
       expect(within(section).getByText(s.id === 'generic_csv' ? 'Any CSV' : s.name)).toBeInTheDocument();
     }
-    expect(within(section).getByText('File import today. Automatic sync is planned.')).toBeInTheDocument();
+    expect(within(section).getByRole('link', { name: 'read-only add-on' })).toHaveAttribute('href', '/sync');
   });
 
   it('compares a spreadsheet with TradeQut without competitor claims', () => {

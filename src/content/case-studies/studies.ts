@@ -28,7 +28,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     duration: '100+ trades',
     method: 'Group trades by entry window',
     publishedAt: '2026-04-25',
-    updatedAt: '2026-11-11',
+    updatedAt: '2026-12-06',
     content: () => import('./day-trader-win-rate'),
   },
   {
@@ -41,7 +41,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     duration: 'One evaluation',
     method: 'Rules and room-to-limit log',
     publishedAt: '2026-04-26',
-    updatedAt: '2026-11-11',
+    updatedAt: '2026-12-06',
     content: () => import('./ftmo-challenge-journal'),
   },
   {
@@ -54,7 +54,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     duration: '100+ trades',
     method: 'Emotion tag + after-loss flag',
     publishedAt: '2026-04-27',
-    updatedAt: '2026-11-11',
+    updatedAt: '2026-12-06',
     content: () => import('./revenge-trading-to-discipline'),
   },
   {
@@ -67,7 +67,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     duration: 'Ongoing',
     method: 'One journal account per real account',
     publishedAt: '2026-04-28',
-    updatedAt: '2026-11-11',
+    updatedAt: '2026-12-06',
     content: () => import('./multi-account-management'),
   },
   {
@@ -80,7 +80,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     duration: '100+ trades',
     method: 'Session tag + sample-size check',
     publishedAt: '2026-04-29',
-    updatedAt: '2026-11-11',
+    updatedAt: '2026-12-06',
     content: () => import('./forex-session-edge'),
   },
 ];

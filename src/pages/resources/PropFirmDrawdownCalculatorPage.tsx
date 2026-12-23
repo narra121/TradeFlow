@@ -8,6 +8,7 @@ import { calculatorSchema } from '@/config/seo';
 import { formatMoney, formatPercent } from '@/lib/format';
 import { drawdownRoom, lotsWithinRoom, type DailyBasis, type DrawdownError, type MaxType } from '@/lib/forex/propDrawdown';
 import { cn } from '@/lib/utils';
+import { RBI_SOURCES, RbiAlertNote } from '@/content/components/RbiAlertNote';
 
 const PATH = '/resources/prop-firm-drawdown-calculator';
 const NAME = 'Prop firm drawdown calculator';
@@ -153,7 +154,8 @@ export function PropFirmDrawdownCalculatorPage() {
       <Crumbs parent={{ path: '/resources', label: 'Resources' }} current={NAME} />
       <h1 className="mb-2 text-[32px] font-semibold leading-tight text-foreground sm:text-[40px]">Prop firm drawdown calculator</h1>
       <p className="mb-6 text-base text-foreground-soft">
-        How much you can still lose today before a daily loss or maximum loss limit, static or trailing, and what lot size that leaves at your stop.
+        Two figures come out for a prop firm challenge or funded account: how much you can still lose today before a daily loss or maximum loss limit,
+        static or trailing, and the lot size that room allows at your stop.
       </p>
 
       <div className="max-w-[72ch]">
@@ -322,6 +324,7 @@ export function PropFirmDrawdownCalculatorPage() {
             ['Overall limit', 'Static, trailing at the end of the day, or trailing intraday; with or without a stop at the starting balance', 'A trailing floor rises with every new high, so gains do not widen your room'],
           ]}
         />
+        <P>FTMO appears on this page, in the presets, the table above and the FAQ, only to show how such rules are written.</P>
 
         <H2>Worked example: static and trailing</H2>
         <P>
@@ -350,8 +353,8 @@ export function PropFirmDrawdownCalculatorPage() {
 
         <H2>Keep the challenge in a journal</H2>
         <P>
-          The calculator answers one question for today. A <A to="/prop-firm-trading-journal">prop firm trading journal</A> answers the one that ends most
-          challenges: which habits take you close to the limits. In TradeQut an account can be a prop challenge or a funded account with a status
+          The calculator gives you today&apos;s room. A <A to="/prop-firm-trading-journal">prop firm trading journal</A> shows which habits keep
+          taking you close to the limits. In TradeQut an account can be a prop challenge or a funded account with a status
           (active, breached, passed); you write the firm&apos;s rules as your own, mark the trades that broke them, and Analytics shows what the breaks
           cost and your current and deepest drawdown. TradeQut does not read your live equity or warn you before a limit; this calculator and your
           firm&apos;s dashboard do that part. Import the <A to="/mt5-trading-journal">MT5</A> or <A to="/mt4-trading-journal">MT4</A> report from the
@@ -362,8 +365,15 @@ export function PropFirmDrawdownCalculatorPage() {
           reset is a clock time), and <A to="/blog/prop-trading-challenges">how to pass a prop challenge with a journal</A>.
         </P>
 
+        <RbiAlertNote listed={['FTMO', 'MetaTrader']} callout />
+
         <Faq items={FAQ} />
-        <Sources items={[FTMO_SOURCE]} />
+        <Sources
+          items={[
+            FTMO_SOURCE,
+            ...RBI_SOURCES,
+          ]}
+        />
         <Disclaimer>
           Educational calculator. It does arithmetic on the numbers you enter; your firm&apos;s rules and dashboard are the authority. TradeQut is not
           affiliated with any prop firm, is a journaling and analytics tool, not an investment adviser, and nothing here is a recommendation to trade.

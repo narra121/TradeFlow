@@ -11,7 +11,9 @@ export default function RiskRewardRatioGuide() {
       <H2>What is the risk-reward ratio?</H2>
       <P>
         The risk-reward ratio compares what a trade loses if its stop loss is hit with what it makes if its take profit is hit. It is written risk :
-        reward with the risk counted as 1, so a trade that risks 5 to make 15 has a risk-reward ratio of 1 : 3.
+        reward with the risk counted as 1, so a trade that risks 5 to make 15 has a risk-reward ratio of 1 : 3. Both
+        distances are set before entry, from the prices where the stop and the target will sit, so the ratio describes the
+        plan for a trade and says nothing yet about its result.
       </P>
       <div className="mb-6 space-y-1 rounded-lg border border-border bg-card p-4 text-center font-mono text-sm text-foreground">
         <p>

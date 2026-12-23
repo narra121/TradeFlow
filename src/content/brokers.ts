@@ -22,7 +22,13 @@ export interface BrokerPage {
   columns: string[];
   /** What the broker's own tools already show, read from the broker's page in `ownToolsSource`. Absent = nothing verified. */
   ownTools?: string;
+  /** A free page on this site that reads the same file without an account. Absent = none. */
+  freeTool?: { path: string; label: string };
   extraSections?: { heading: string; paragraphs: string[] }[];
+  /** The broker's file lists the charges on each row, so the importer reads them (parsers/dhan.ts). Absent = charges are estimated from the rate table. */
+  chargesFromReport?: true;
+  /** The broker also syncs by token (CONTRACT section 11); the page links this guide. Absent = file import only. */
+  syncPath?: string;
   faq: FaqItem[];
   sources: Source[];
 }
@@ -35,8 +41,14 @@ const NSE_STT: Source = {
 
 const noPassword = (name: string, app: string): FaqItem => ({
   question: `Does TradeQut need my ${name} login or connect to ${app}?`,
-  answer: `No. You download the file from ${name} yourself and upload it to TradeQut. TradeQut never asks for a broker password, and automatic broker sync is planned, not available.`,
+  answer: `No. You download the file from ${name} yourself and upload it to TradeQut. TradeQut never asks for a broker password. TradeQut Sync add-ons exist for MetaTrader, cTrader, Quantower and NinjaTrader but not for ${name}, so it imports by file; the list is at /sync.`,
 });
+
+const noPasswordDhan: FaqItem = {
+  question: 'Does TradeQut need my Dhan login or connect to your Dhan account?',
+  answer:
+    'Not your password. You can download the Global Transaction Report and upload it, or paste a Dhan client ID and access token in Settings → Connections so that TradeQut fetches your trades itself (Pro and the free trial; guide at /sync/dhan). The token is stored encrypted, never shown again, and deleted when you press Disconnect.',
+};
 
 export const BROKER_PAGES: BrokerPage[] = [
   {
@@ -59,8 +71,9 @@ export const BROKER_PAGES: BrokerPage[] = [
       'Each segment is a separate download, so F&O and equity are two files.',
     ],
     columns: ['symbol', 'isin', 'trade_date', 'exchange', 'segment', 'series', 'trade_type', 'quantity', 'price', 'trade_id', 'order_id', 'order_execution_time'],
+    freeTool: { path: '/resources/zerodha-tradebook-analyzer', label: 'Zerodha tradebook analyzer' },
     ownTools:
-      'Console already gives you the tradebook, a P&L report and tags. Zerodha introduced tags in 2021 as a way to keep an investment journal on holdings and follow investing goals. What Console does not record is why you took a trade, which rule it broke, or how your results split by setup and time of day; that is the part a separate journal adds.',
+      'Console already gives you the tradebook, a P&L report and tags. Zerodha introduced tags in 2021 as a way to keep an investment journal on holdings and follow investing goals. Console does not record why you took a trade or which rule it broke, and it does not split your results by setup and time of day. A separate journal adds those.',
     extraSections: [
       {
         heading: 'Tradebook or P&L statement: which file to import',
@@ -216,6 +229,8 @@ export const BROKER_PAGES: BrokerPage[] = [
   {
     id: 'dhan',
     importId: 'dhan',
+    chargesFromReport: true,
+    syncPath: '/sync/dhan',
     name: 'Dhan',
     path: '/dhan-trading-journal',
     fileName: 'global transaction report',
@@ -225,6 +240,7 @@ export const BROKER_PAGES: BrokerPage[] = [
     exportSteps: ['Sign in to Dhan and open Journal.', 'Open Global Transactions.', 'Choose the period.', 'Download the report as CSV.'],
     exportNotes: [
       'Dhan does not offer a download of individual trades: Past Trades can only be viewed. The Global Transaction Report has one row per contract per day with that day’s buy and sell totals, so TradeQut records trades by day, at average prices and without times of day.',
+      'Dhan can also sync without a file: paste your client ID and access token in Settings → Connections and TradeQut fetches your Dhan trades every 15 minutes while the market is open. Connecting works on any plan; the fetching needs Pro or the free trial. If you also import this report, import it only for days before the first pull, because a day that was both imported and pulled can be counted twice.',
     ],
     columns: ['Date', 'Scrip Name', 'Exchange', 'Bill No.', 'Buy Qty.', 'Buy Value', 'Sell Qty.', 'Sell Value', 'Brokerage', 'GST', 'STT', 'SEBI Fees', 'Stamp Duty', 'Txn. Charges', 'Oth. Charges', 'Gross Amount'],
     ownTools:
@@ -233,14 +249,14 @@ export const BROKER_PAGES: BrokerPage[] = [
       {
         question: 'Dhan already has a Trader’s Diary. Why use a separate journal?',
         answer:
-          'The Trader’s Diary reports P&L and charges for trades placed with Dhan, for ranges of up to three months. TradeQut keeps trades from several brokers in one place and adds your own notes: the setup, the mistake, the rule a trade broke, and analytics by strategy, weekday and hour built on those notes.',
+          'The Trader’s Diary reports P&L and charges for trades placed with Dhan, for ranges of up to three months. TradeQut keeps trades from several brokers in one place and adds your own notes: the setup, the mistake, the rule a trade broke, and analytics by strategy and weekday built on those notes (the report has no trade times, so Dhan trades have no hour-of-day view).',
       },
       {
         question: 'Which Dhan file does TradeQut read?',
         answer:
           'The Global Transaction Report from Journal → Global Transactions, as CSV. TradeQut recognises it by its Scrip Name, Bill No., Buy Qty., Buy Value, Sell Qty. and Sell Value columns, and takes the brokerage, STT, GST and other charges from the report itself.',
       },
-      noPassword('Dhan', 'your Dhan account'),
+      noPasswordDhan,
     ],
     sources: [
       {

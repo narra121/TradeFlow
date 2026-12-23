@@ -34,7 +34,10 @@ export function GlossaryPage() {
     >
       <header className="mb-8">
         <h1 className="mb-3 text-[32px] font-semibold leading-tight text-foreground sm:text-[40px]">Trading glossary</h1>
-        <p className="text-base text-foreground-soft">Trading terms explained, with formulas and examples.</p>
+        <p className="text-base text-foreground-soft">
+          Trading terms explained, with formulas and examples. Profit factor, expectancy, R-multiple, win rate and maximum drawdown each link to
+          their own page with a worked example and a calculator.
+        </p>
       </header>
 
       <div className="relative mb-2">

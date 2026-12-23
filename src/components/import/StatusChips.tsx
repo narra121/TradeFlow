@@ -11,7 +11,7 @@ interface StatusChipsProps {
   summary: RowSummary;
 }
 
-const ORDER: ChipFilter[] = ['all', 'ready', 'fix', 'duplicate', 'excluded', 'saved'];
+const ORDER: ChipFilter[] = ['all', 'ready', 'fix', 'duplicate', 'deletedEarlier', 'possibleDuplicate', 'excluded', 'saved'];
 
 /** The status filters are a radio group with counts in the names; empty ones are not drawn (except All). */
 export function StatusChips({ value, onChange, summary }: StatusChipsProps) {

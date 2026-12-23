@@ -89,6 +89,7 @@ export function CommandPalette({ open, onOpenChange, trades = [], onShowShortcut
       ['preferences', 'Preferences'],
       ['options', 'Trade options'],
       ['notifications', 'Notifications'],
+      ['connections', 'Connections'],
       ['data', 'Data & privacy'],
       ['billing', 'Plan & billing'],
     ].map(([path, label]) => ({ id: `settings-${path}`, label: `Settings: ${label}`, icon: Settings, keywords: ['preferences', 'account', path], run: () => navigate(`/app/settings/${path}`) }));

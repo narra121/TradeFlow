@@ -38,7 +38,8 @@ export default function ZerodhaTradebookPnl() {
       </OL>
       <P>
         TradeQut reads the Zerodha tradebook CSV or XLSX and skips trades you already imported, so overlapping date ranges
-        are safe. See <A to="/trading-journal-india">the journal for Indian traders</A>.
+        are safe. The <A to="/zerodha-trading-journal">Zerodha import page</A> has the steps, and{' '}
+        <A to="/trading-journal-india">the journal for Indian traders</A> covers charges and the tax report.
       </P>
       <P>
         A futures position held over several days appears in the tradebook only as its entry and exit fills. The daily

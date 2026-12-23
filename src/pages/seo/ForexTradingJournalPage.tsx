@@ -4,6 +4,7 @@ import { METATRADER_PAGES } from '@/content/forex-platforms';
 import { PLAN_LIMITS, PRODUCT_DEFINITION, TRIAL_DAYS, proPrice, type FaqItem } from '@/content/product-facts';
 import { getSeoPage } from '@/content/seo-pages';
 import { seoPageSchema } from '@/config/seo';
+import { RBI_SOURCES, RbiAlertNote } from '@/content/components/RbiAlertNote';
 
 const usdMonth = proPrice('USD', 'month').display;
 const usdYear = proPrice('USD', 'year').display;
@@ -14,7 +15,7 @@ const FAQ: FaqItem[] = [
   {
     question: 'What is the best way to keep a forex trading journal?',
     answer:
-      'Record every trade with the pair, direction, lots, entry, exit, stop and target, the commission and swap, the session and the setup, plus any mistake and one line on why you took it. Importing the platform\'s report saves the typing and the errors; the why is the part you add. Review once a week by pair, session and setup.',
+      'Record every trade with the pair, direction, lots, entry, exit, stop and target, the commission and swap, the session and the setup, plus any mistake and one line on why you took it. Importing the platform\'s report saves the typing and the errors, and leaves you to add the reason for each trade. Review once a week by pair, session and setup.',
   },
   {
     question: 'Can TradeQut import my MT4 or MT5 history?',
@@ -23,7 +24,7 @@ const FAQ: FaqItem[] = [
   },
   {
     question: 'Does TradeQut connect to my broker or need my investor password?',
-    answer: 'No. You upload the report yourself; there is no Expert Advisor, investor password or broker login. Automatic sync is planned, not available.',
+    answer: 'No investor password or broker login. You can upload the report yourself with nothing installed, or install the free read-only TradeQut Sync Expert Advisor (MT4, MT5) or cBot (cTrader), which sends closed trades with an API key on Pro and the free trial.',
   },
   {
     question: 'Does it show my results by session?',
@@ -58,9 +59,10 @@ export default function ForexTradingJournalPage() {
         Forex trading journal: MT4 and MT5 import, sessions and prop accounts
       </h1>
       <ShortAnswer>
-        Upload your MetaTrader 4 or 5 report and TradeQut records every closed trade with its lots, stop and target, and commission and swap in the fees.
-        Tag the session and setup, mark the rules you broke, and see which pairs, sessions, hours and habits make or lose money. No investor password or
-        EA. {TRIAL_DAYS}-day free trial, then {usdMonth} a month.
+        TradeQut builds a forex trading journal from your MetaTrader history. Upload the MetaTrader 4 or 5 report and it records every closed trade with
+        its lots, stop and target, with commission and swap counted in the fees. You tag the session and setup and mark the rules you broke, and Analytics
+        shows which pairs, sessions, hours and habits make or lose money. There is no investor password to give, and sync with a free read-only add-on is optional. The {TRIAL_DAYS}-day free trial
+        needs no card, and after it Pro is {usdMonth} a month.
       </ShortAnswer>
       <P>{PRODUCT_DEFINITION}</P>
 
@@ -81,7 +83,7 @@ export default function ForexTradingJournalPage() {
         in the file.
       </P>
       <P>
-        Other platforms, such as cTrader, have no dedicated importer: export the trade history as CSV or Excel and match the columns, including the profit
+        cTrader has its own importer: export the account statement as CSV and import it (the Deals table is read, in lots). For other platforms, export the trade history as CSV or Excel and match the columns, including the profit
         column (see <A to="/blog/importing-trades-from-broker">importing trades from your broker</A>). When a broker or prop firm offers no export at all,{' '}
         <A to="/import-trades-from-screenshot">import trades from a screenshot</A> of the trade list and check each row before saving.
       </P>
@@ -149,6 +151,7 @@ export default function ForexTradingJournalPage() {
         the trades that broke them; Analytics shows what the breaks cost. TradeQut does not read live equity or warn you before a limit; the{' '}
         <A to="/prop-firm-trading-journal">prop firm trading journal</A> page explains what it does and does not track.
       </P>
+      <RbiAlertNote listed={['MetaTrader']} />
 
       <H2>How it compares</H2>
       <P>
@@ -156,13 +159,16 @@ export default function ForexTradingJournalPage() {
         Edgewonk sync MetaTrader accounts and cost more; TraderSync lists forex on every plan from $29.95 a month. Each comparison gives the date the vendor
         pages were read and where that product is stronger: <A to="/alternatives/myfxbook">Myfxbook</A>, <A to="/alternatives/fxblue">FX Blue</A>,{' '}
         <A to="/alternatives/tradersync">TraderSync</A>, <A to="/alternatives/tradezella">TradeZella</A>, <A to="/alternatives/tradesviz">TradesViz</A>{' '}
-        and <A to="/alternatives/edgewonk">Edgewonk</A>.
+        and <A to="/alternatives/edgewonk">Edgewonk</A>. The list prices are side by side in{' '}
+        <A to="/trading-journal-pricing">trading journal pricing compared</A>.
       </P>
 
       <H2>What TradeQut does not do</H2>
       <UL>
-        <li>It does not connect to your broker: there is no EA and no investor password. You upload reports; automatic sync is planned, not available.</li>
-        <li>It has no importer for cTrader, TradingView or other forex platforms besides MT4 and MT5; use a CSV or screenshots.</li>
+        <li>
+          It never asks for your broker login or investor password. It reads reports you upload, or closed trades sent by the free read-only <A to="/sync/mt5">MT5</A>, <A to="/sync/mt4">MT4</A> or <A to="/sync/ctrader">cTrader</A> add-on.
+        </li>
+        <li>Its file importers for forex platforms are MT4, MT5 and the cTrader account statement. cTrader also has a sync add-on; other forex platforms use a CSV or screenshots.</li>
         <li>It does not show P&amp;L in pips, and it does not fill in the session from the trade time.</li>
         <li>It does not track a prop firm&apos;s live equity or limits.</li>
         <li>It gives no signals and has no native mobile app; it is a web app that works in desktop and mobile browsers.</li>
@@ -181,6 +187,7 @@ export default function ForexTradingJournalPage() {
         items={[
           { label: 'MetaTrader 4 Help: Account History', url: 'https://www.metatrader4.com/en/trading-platform/help/overview/terminal/terminal_account_history', checked: '2026-11-15' },
           { label: 'MetaTrader 5 Help: Trading Report', url: 'https://www.metatrader5.com/en/terminal/help/trading_advanced/history_report', checked: '2026-11-15' },
+          ...RBI_SOURCES,
         ]}
       />
       <Disclaimer>

@@ -41,19 +41,19 @@ export const COMPETITORS: Competitor[] = [
     summary: 'A US-focused trading journal with broker auto-sync, in three paid tiers.',
     table: { free: 'None advertised', price: `From ${listPrice('tradezella', 'Essential', 'month')}/month`, connection: 'Automatic sync' },
     facts: [
-      'Paid plans only: Essential $35/month ($26/month billed $315 a year), Pro $59/month ($44/month billed $531 a year), Ultra $99/month ($74/month billed $891 a year).',
+      'Paid plans only: Essential $35/month ($26/month billed $315 a year), Pro $59/month ($44.25/month billed $531 a year), Ultra $99/month ($74/month billed $891 a year).',
       'The pricing page advertises no free plan and no free trial.',
       'Every plan lists "500+ broker and prop firm integrations", with trade import by auto-sync, upload or manual entry.',
       'Connected accounts: 1 active account on Essential, up to 50 on Pro, unlimited on Ultra.',
       'Its help pages (read 15 Nov 2026) describe MT4 and MT5 auto-sync with an investor password and an MT4 HTML report upload; its MT4/MT5 guide gives automatic sync every 3 hours and manual sync every 30 minutes.',
     ],
     strongerAt: [
-      'Automatic broker sync across a very large list of brokers, MetaTrader included; TradeQut imports files today and automatic sync is planned.',
+      'Automatic broker sync across a very large list of brokers, MetaTrader included; TradeQut syncs MetaTrader, cTrader, Quantower and NinjaTrader with free read-only add-ons and imports files for other brokers.',
       'A broader product with higher tiers for heavy users.',
     ],
     tradequtFits: [
       `A 14-day free trial with every Pro feature and no card, then Pro at ${usdMonth}/month or ${inrMonth}/month rather than $35 and up.`,
-      'MT4 and MT5 report import with commission, taxes and swap in the fees and no investor password, plus Zerodha, Dhan, Upstox, Angel One and Groww files with estimated Indian charges per trade.',
+      'MT4 and MT5 report import with commission, taxes and swap in the fees and no investor password, plus Zerodha, Dhan, Upstox, Angel One and Groww files with Indian charges per trade (read from the Dhan report, estimated for the others).',
       'Rule tracking that records when you broke each rule and what the breaks cost.',
     ],
     extraSources: [
@@ -69,7 +69,7 @@ export const COMPETITORS: Competitor[] = [
       {
         question: 'Does TradeQut sync automatically with my broker like TradeZella?',
         answer:
-          'No. TradeQut imports trade files from MetaTrader 4/5, Zerodha, Dhan, Upstox, Angel One, Groww and generic CSV. Automatic sync is planned, not available.',
+          'No. TradeQut imports trade files from MetaTrader 4/5, cTrader, NinjaTrader 8, Quantower, TradingView (paper trading), Zerodha, Dhan, Upstox, Angel One, Groww and generic CSV. For MetaTrader, cTrader, Quantower and NinjaTrader it also syncs automatically with a free read-only add-on (Pro and the free trial); Indian brokers import by file.',
       },
     ],
   },
@@ -92,14 +92,14 @@ export const COMPETITORS: Competitor[] = [
       'The pricing page lists auto-sync with "over 700 brokers and trading platforms", file import, notes on each trade, trade replay and a mobile app.',
     ],
     strongerAt: [
-      'Automatic broker import across a long broker list; TradeQut imports files today and automatic sync is planned.',
-      'Trade replay, a market-replay simulator with forex, an AI assistant and a mobile app, which TradeQut does not have.',
+      'Automatic broker import across a long broker list; TradeQut syncs MetaTrader, cTrader, Quantower and NinjaTrader with free read-only add-ons and imports files for other brokers.',
+      'Trade replay, a market-replay simulator with forex and a mobile app, which TradeQut does not have.',
       'A larger user base and a longer track record than TradeQut.',
     ],
     tradequtFits: [
       `A 14-day free trial with every Pro feature and no card, then ${usdMonth}/month or ${usdYear}/year, against $29.95/month for TraderSync Pro.`,
       'MT4 and MT5 report import with commission, taxes and swap in the fees, and screenshot import when there is no export.',
-      'Rule tracking that records when you broke each rule and what the breaks cost; INR pricing and Indian broker files with estimated charges.',
+      'Rule tracking that records when you broke each rule and what the breaks cost; INR pricing and Indian broker files with charges per trade (read from the Dhan report, estimated for the others).',
     ],
     extraSources: [
       { label: 'TraderSync billing, cancellation and refund policy', url: 'https://tradersync.com/billing-cancellation-and-refund-policy/', checked: '2026-11-15' },
@@ -129,13 +129,13 @@ export const COMPETITORS: Competitor[] = [
     summary: 'A feature-rich trading journal with a free plan and India listed as a supported market.',
     table: {
       free: 'Free plan (stocks only, 1 account)',
-      price: `From ${listPrice('tradesviz', 'Pro', 'month')}/month (₹980 in the promotion to 30 Nov 2026)`,
+      price: `From ${listPrice('tradesviz', 'Pro', 'month')}/month (₹980 with code TVBF26 to 7 Dec 2026)`,
       connection: 'See vendor page',
     },
     facts: [
       'A free plan ("Basic", free forever, no card): 3,000 executions per month, 1 trading account, stocks only, P&L-only calendar data.',
       'Paid plans on the INR price list: Pro ₹1,400/month (₹1,050/month billed yearly) and Platinum ₹2,300/month (₹1,708.33/month billed yearly), each with a 7-day free trial.',
-      'On 12 Nov 2026 the page showed a 30% promotion (code TVBF26, 12 to 30 Nov 2026): Pro ₹980/month or ₹735/month billed yearly, Platinum ₹1,610/month or ₹1,195.83/month billed yearly.',
+      'On 5 Dec 2026 the page showed a 30% promotion (code TVBF26, 12 Nov to 7 Dec 2026, marked as extended): Pro ₹980/month or ₹735/month billed yearly, Platinum ₹1,610/month or ₹1,195.83/month billed yearly.',
       'India is listed among supported markets, and a TradesViz help page describes importing the Zerodha tradebook CSV for stocks and F&O, with re-imports not duplicating data.',
       'For MetaTrader its pages (read 15 Nov 2026) describe MT4 and MT5 HTML import, MT4 sync by FTP and MT5 sync by investor password; forex needs a paid plan, as the free plan is stocks only.',
     ],
@@ -147,7 +147,7 @@ export const COMPETITORS: Competitor[] = [
     tradequtFits: [
       'A smaller, simpler journal built around rules and review habits.',
       'A 14-day free trial with every Pro feature: unlimited accounts and manual trades, every asset class, forex and MT4/MT5 import included.',
-      'Estimated Indian charges on imported trades, and the cost of each broken rule.',
+      'Indian charges per trade (read from the Dhan report, estimated for the others), and the cost of each broken rule.',
       `Pro at ${inrMonth}/month or ${inrYear}/year.`,
     ],
     extraSources: [
@@ -177,18 +177,18 @@ export const COMPETITORS: Competitor[] = [
       'Paid plans on the pricing page: Silver $29.95/month and Gold $49.95/month; Gold is labelled "Most popular".',
       'A free Basic plan with up to 30 trades a month (basic journaling, reporting and sharing) is listed on the pricing page as served to phones; the desktop layout lists only Silver and Gold.',
       'Both paid plans list unlimited trade imports and broker sync.',
-      'New users can start a trial of Silver or Gold; the page says the card is charged when the trial ends unless you switch to a free plan first.',
+      'New users can start a 7-day trial of Silver or Gold; the page says the card is charged when the trial ends unless you switch to a free plan first.',
     ],
     strongerAt: [
-      'Broker sync and imports from many brokers; TradeQut imports files today and automatic sync is planned.',
+      'Broker sync and imports from many brokers; TradeQut syncs MetaTrader, cTrader, Quantower and NinjaTrader with free read-only add-ons and imports files for other brokers.',
       'A longer track record and a larger user base than TradeQut.',
     ],
     tradequtFits: [
       `A 14-day free trial with every Pro feature and no card, then Pro at ${usdMonth}/month or ${inrMonth}/month.`,
-      'MetaTrader 4/5 report import with commission and swap in the fees, plus Zerodha, Dhan, Upstox, Angel One and Groww files with estimated Indian charges per trade; pricing in USD or INR.',
+      'MetaTrader 4/5 report import with commission and swap in the fees, plus Zerodha, Dhan, Upstox, Angel One and Groww files with Indian charges per trade (read from the Dhan report, estimated for the others); pricing in USD or INR.',
       'Rule tracking that records when you broke each rule and what the breaks cost.',
     ],
-    unverified: ['The pricing page read on 21 Nov 2026 states no yearly price and not how long the Silver and Gold trial lasts.'],
+    unverified: ['The pricing page read on 5 Dec 2026 states no yearly price.'],
     extraSources: [
       {
         label: 'Tradervue pricing page as served to phones (lists the free Basic plan)',
@@ -229,12 +229,12 @@ export const COMPETITORS: Competitor[] = [
     ],
     strongerAt: [
       'A longer track record and a larger user base than TradeQut.',
-      'Automated trade imports are listed on its pricing page; TradeQut imports files you upload, and automatic sync is planned.',
+      'Automated trade imports are listed on its pricing page; TradeQut syncs MetaTrader, cTrader, Quantower and NinjaTrader with free read-only add-ons and imports files for other brokers.',
     ],
     tradequtFits: [
       `A 14-day free trial with every Pro feature and no card, then Pro at ${usdMonth}/month or ${usdYear}/year.`,
       'No FTP setup: upload the MT4 or MT5 report, with commission, taxes and swap in the fees.',
-      `Pricing in INR (${inrMonth}/month or ${inrYear}/year), and import of Zerodha, Dhan, Upstox, Angel One and Groww files with estimated Indian charges per trade.`,
+      `Pricing in INR (${inrMonth}/month or ${inrYear}/year), and import of Zerodha, Dhan, Upstox, Angel One and Groww files with Indian charges per trade (read from the Dhan report, estimated for the others).`,
       'Rule tracking that records when you broke each rule and what the breaks cost.',
     ],
     extraSources: [{ label: 'Edgewonk blog: MetaTrader sync', url: 'https://edgewonk.com/blog/metatrader-sync-edgewonk', checked: '2026-11-15' }],
@@ -272,16 +272,16 @@ export const COMPETITORS: Competitor[] = [
       'The help centre also lists cTrader, TradeLocker, Match-Trader, Oanda and DXtrade connections.',
     ],
     strongerAt: [
-      'Free, with automatic updates from MT4 and MT5; TradeQut reads report files you upload, and automatic sync is planned.',
+      'Free, with automatic updates from MT4 and MT5; TradeQut reads report files you upload, or syncs MT4, MT5 and cTrader with a free read-only add-on on Pro and the trial.',
       'Verified, public track records that others can view; TradeQut has no public record.',
       'Automatic prop-challenge rule tracking; TradeQut records a challenge account and its status but does not track the limits.',
       'More platforms: cTrader, TradeLocker, Match-Trader, Oanda and DXtrade.',
     ],
     tradequtFits: [
       "A journal around each trade: setup, session tag, mistakes, notes and screenshots, the rules you broke and what the breaks cost. We found no journal or notes feature in Myfxbook's help centre (searched 15 Nov 2026; not checked inside an account).",
-      'No investor password, EA or broker login: upload the MT4 Detailed Report or the MT5 history report, which also works when a broker or prop firm does not allow third-party connections.',
+      'No investor password or broker login: upload the MT4 Detailed Report or the MT5 history report with nothing installed, which also works when a broker or prop firm does not allow third-party connections. A read-only sync add-on is optional.',
       'Private by default: nothing is published.',
-      `Indian F&O and stock accounts in the same journal, with estimated charges; ${usdMonth}/month or ${usdYear}/year after a 14-day free trial.`,
+      `Indian F&O and stock accounts in the same journal, with charges per trade (read from the Dhan report, estimated for the others); ${usdMonth}/month or ${usdYear}/year after a 14-day free trial.`,
     ],
     unverified: [
       'Not verified: whether Myfxbook has per-trade notes inside a logged-in account, and which broker servers its free Auto Update supports. Myfxbook returns HTTP 403 to automated requests, so its pages were read in a web browser.',
@@ -334,7 +334,7 @@ export const COMPETITORS: Competitor[] = [
     ],
     tradequtFits: [
       "Per-trade setups, session tags, mistakes, notes and screenshots that you can edit at any time, and the cost of each broken rule. We found no free-text journal in FX Blue's FAQ or public pages.",
-      'Private by default, with no EA, publishing step or investor password: upload the MT4 Detailed Report or the MT5 history report.',
+      'Private by default, with no publishing step or investor password: upload the MT4 Detailed Report or the MT5 history report, or install the read-only sync add-on.',
       'Commission, taxes and swap in the fees of each trade; screenshot import when there is no export.',
       `${usdMonth}/month or ${usdYear}/year after a 14-day free trial, for a review habit rather than a results page.`,
     ],

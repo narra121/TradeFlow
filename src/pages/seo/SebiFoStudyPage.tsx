@@ -50,7 +50,7 @@ const FAQ = [
   {
     question: 'Does SEBI say a trading journal helps?',
     answer:
-      'No. None of the SEBI documents cited on this page analyses trading journals, courses or other tools, so they do not show whether keeping a journal changes results. A journal records your own trades; TradeQut estimates charges on each imported trade and shows your net P&L, so you can see your own numbers next to SEBI\'s.',
+      'No. None of the SEBI documents cited on this page analyses trading journals, courses or other tools, so they do not show whether keeping a journal changes results. A journal records your own trades; TradeQut records the charges on each imported trade (read from the Dhan report, estimated for the others) and shows your net P&L, so you can see your own numbers next to SEBI\'s.',
   },
   {
     question: 'Is this page from SEBI?',
@@ -208,7 +208,7 @@ export default function SebiFoStudyPage() {
             comparable with its sample section (<PageLink id="sep2024" page={11} />).
           </li>
           <li>
-            Press releases round: the headline of PR No. 22/2024 says 93%, while the study gives 92.8% for FY22&ndash;FY24 (
+            Press releases round: the headline of PR No. 22/2024 says 93%, while the study gives 92.8% for FY22 to FY24 (
             <PageLink id="sep2024pr" page={1} /> and <PageLink id="sep2024" page={19} />).
           </li>
           <li>
@@ -286,16 +286,17 @@ export default function SebiFoStudyPage() {
         gross losses. A journal can show the same split for your own trades: gross P&amp;L, charges and net P&amp;L.
       </P>
       <P>
-        TradeQut imports the trade file from Zerodha, Dhan, Upstox, Angel One or Groww, estimates brokerage, STT, exchange
-        charges, SEBI fee, stamp duty and GST for each trade from a dated table of rates (exact to the trade date for NSE
-        trades from 1 October 2024, an approximation of the transaction charge before that, and without STT on options
-        exercised at expiry), and shows net P&amp;L by calls and puts, expiry day, weekday and hour. The charges are estimates from published rates; your contract note
-        is the authoritative figure. Goals &amp; rules records the rules you set and what each broken rule cost.
+        TradeQut imports the trade file from Zerodha, Dhan, Upstox, Angel One or Groww and shows net P&amp;L by calls and puts,
+        expiry day, weekday and hour. The Dhan report carries the charges on each row and TradeQut reads them; for the other four it
+        estimates brokerage, STT, exchange charges, SEBI fee, stamp duty and GST for each trade from a dated table of rates (exact
+        to the trade date for NSE trades from 1 October 2024, an approximation of the transaction charge before that, and without
+        STT on options exercised at expiry). Those estimates come from published rates; your contract note is the authoritative figure. Goals &amp; rules records the rules you set and what each broken rule cost.
       </P>
       <P>
         The <A to="/fo-trading-journal">F&amp;O trading journal</A> page shows what is recorded on each trade,{' '}
         <A to="/blog/fo-trading-charges-india">F&amp;O charges in India</A> has a worked example of the charges on one options
-        trade, and <A to="/blog/options-trading-journal-india">the options journal fields</A> list what to write down.
+        trade, and <A to="/blog/options-trading-journal-india">the options journal fields</A> list what to write down. STT by the date it applied, with the
+        other statutory charges, is in <A to="/resources/fo-charges-rates">STT and F&amp;O charge rates</A>.
       </P>
       <Callout title="What TradeQut does not claim">
         The SEBI studies do not test journals, and TradeQut does not claim that using one changes the figures above. It

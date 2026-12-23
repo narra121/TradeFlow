@@ -4,6 +4,7 @@ import { BROKER_PAGES } from '@/content/brokers';
 import { PLAN_LIMITS, PRODUCT_DEFINITION, TRIAL_DAYS, proPrice } from '@/content/product-facts';
 import { getSeoPage } from '@/content/seo-pages';
 import { seoPageSchema } from '@/config/seo';
+import { RbiAlertNote } from '@/content/components/RbiAlertNote';
 
 const inrMonth = proPrice('INR', 'month').display;
 const inrYear = proPrice('INR', 'year').display;
@@ -13,7 +14,7 @@ const FAQ = [
   {
     question: 'Is there a trading journal made for Indian markets?',
     answer:
-      'Yes. TradeQut reads the trade files of Zerodha, Dhan, Upstox, Angel One and Groww, tells shares, futures and options apart from the symbol, estimates Indian charges on each trade and bills in rupees. Other journals also support Indian brokers; the comparison pages list what we verified about them.',
+      'Yes. TradeQut reads the trade files of Zerodha, Dhan, Upstox, Angel One and Groww, tells shares, futures and options apart from the symbol, records Indian charges on each trade (read from the Dhan report, estimated for the others) and bills in rupees. Other journals also support Indian brokers; the comparison pages list what we verified about them.',
   },
   {
     question: 'Which Indian brokers can I import into TradeQut?',
@@ -22,12 +23,12 @@ const FAQ = [
   },
   {
     question: 'Does TradeQut connect to my broker account automatically?',
-    answer: 'No. You upload the trade file your broker gives you. Automatic sync is planned, not available.',
+    answer: 'Only for Dhan. Paste a Dhan client ID and access token in Settings → Connections and TradeQut fetches your trades (Pro and the free trial). For Zerodha, Upstox, Angel One and Groww you upload the trade file your broker gives you; the TradeQut Sync add-ons are for MetaTrader, cTrader, Quantower and NinjaTrader.',
   },
   {
     question: 'Does TradeQut include brokerage, STT and other charges?',
     answer:
-      "For files from Zerodha, Dhan, Upstox, Angel One and Groww, TradeQut estimates brokerage from the broker's standard plan, and STT, the NSE transaction charge and IPFT contribution, SEBI fee, stamp duty and GST from a dated table of rates. For NSE trades from 1 October 2024 those statutory charges use the rates in force on the trade date; for older trades the transaction charge is an approximation, because NSE then charged it by each broker's monthly volume, and small differences in the SEBI fee and GST are possible. STT on an option exercised at expiry is not included. The total is recorded as the fees of that trade. Your contract note is the authoritative figure.",
+      "Dhan's Global Transaction Report lists the charges, so for Dhan files TradeQut takes them from the report. For files from Zerodha, Upstox, Angel One and Groww, TradeQut estimates brokerage from the broker's standard plan, and STT, the NSE transaction charge and IPFT contribution, SEBI fee, stamp duty and GST from a dated table of rates. For NSE trades from 1 October 2024 those statutory charges use the rates in force on the trade date; for older trades the transaction charge is an approximation, because NSE then charged it by each broker's monthly volume, and small differences in the SEBI fee and GST are possible. STT on an option exercised at expiry is not included. The total is recorded as the fees of that trade. Your contract note is the authoritative figure.",
   },
   {
     question: 'Can I journal intraday equity trades as well as F&O?',
@@ -85,14 +86,20 @@ export default function TradingJournalIndiaPage() {
         <A to="/import-trades-from-screenshot">import trades from a screenshot</A>. Trading forex as well? See the{' '}
         <A to="/forex-trading-journal">forex trading journal</A> (MT4 and MT5 report import).
       </P>
+        <RbiAlertNote listed={['MetaTrader']} />
+      <P>
+        To look at a Zerodha tradebook before you sign up, the free{' '}
+        <A to="/resources/zerodha-tradebook-analyzer">Zerodha tradebook analyzer</A> works out realised P&amp;L per trade, win
+        rate and drawdown from the CSV in your browser. The file is not uploaded.
+      </P>
 
       <H2>See what trading really cost</H2>
       <OL>
         <li>
-          Tradebooks list fills, not charges, so TradeQut estimates brokerage, STT, exchange charges, SEBI fee, stamp duty and
+          Most tradebooks list fills, not charges, so TradeQut estimates brokerage, STT, exchange charges, SEBI fee, stamp duty and
           GST for each trade from a dated table of rates: exact to the trade date for NSE trades from 1 October 2024, an
-          approximation of the transaction charge before that, and without STT on options exercised at expiry. P&amp;L is
-          shown net of them; your contract note stays the final word.
+          approximation of the transaction charge before that, and without STT on options exercised at expiry. A Dhan report
+          lists the charges, and TradeQut reads them. P&amp;L is shown net of them; your contract note stays the final word.
         </li>
         <li>
           Analytics shows results by strategy, session, weekday and hour, and what each mistake and broken rule cost. For
@@ -107,7 +114,9 @@ export default function TradingJournalIndiaPage() {
       </OL>
       <P>
         What the charges are, and how STT on futures and options rose on 1 April 2026, is explained in{' '}
-        <A to="/blog/fo-trading-charges-india">F&amp;O charges in India</A>. Pro includes a tax report for each financial year: the charges split into STT, exchange charges, SEBI fee and stamp duty, with brokerage, GST and other charges as the remainder, and P&amp;L by tax category (intraday equity, F&amp;O, commodity, short- and long-term delivery) to take to your CA. TradeQut does not file taxes and
+        <A to="/blog/fo-trading-charges-india">F&amp;O charges in India</A>. STT by the date it applied and the other statutory charges, each with its circular, are in{' '}
+        <A to="/resources/fo-charges-rates">STT and F&amp;O charge rates</A>, and SEBI&apos;s figures on how many individual F&amp;O traders lose money
+        after costs are in <A to="/sebi-fo-study">the SEBI F&amp;O study, with sources</A>. Pro includes a tax report for each financial year: the charges split into STT, exchange charges, SEBI fee and stamp duty, with brokerage, GST and other charges as the remainder, and P&amp;L by tax category (intraday equity, F&amp;O, commodity, short- and long-term delivery) to take to your CA. TradeQut does not file taxes and
         this is not tax advice.
       </P>
 
@@ -117,7 +126,7 @@ export default function TradingJournalIndiaPage() {
         head={['If you trade', 'What you get']}
         rows={[
           ['Nifty and Bank Nifty options', 'Strike, expiry and call or put read from the symbol; results by calls and puts and by expiry day'],
-          ['Futures', 'Each contract as a trade with its estimated charges, including the higher STT from 1 April 2026'],
+          ['Futures', 'Each contract as a trade with its charges (read from the Dhan report, estimated for the others), including the higher STT from 1 April 2026'],
           ['Intraday equity', 'Results by hour, by trade number in the day and by holding time of winners against losers'],
           ['Delivery and swing trades', 'One journal across accounts, with strategy, notes, tags and chart screenshots on each trade'],
           ['More than one broker', 'A separate account per broker, viewed together or apart'],
@@ -126,10 +135,10 @@ export default function TradingJournalIndiaPage() {
 
       <H2>What TradeQut does not do</H2>
       <UL>
-        <li>It does not connect to your broker. You upload files; automatic sync is planned, not available.</li>
+        <li>It does not connect to your broker with a password. You upload files, or for Dhan paste a token and <A to="/sync/dhan">sync it</A>; Zerodha, Upstox, Angel One and Groww are file-only, and the <A to="/sync">sync add-ons</A> cover MetaTrader, cTrader, Quantower and NinjaTrader.</li>
         <li>It gives no tips, signals or strike recommendations, and it is not a SEBI-registered investment adviser.</li>
         <li>It has no native mobile app. It is a web app that works in desktop and mobile browsers.</li>
-        <li>Its charges are estimates from published rates, not a copy of your contract note.</li>
+        <li>Except from a Dhan report, which lists them, its charges are estimates from published rates, not a copy of your contract note.</li>
       </UL>
 
       <H2>How it compares</H2>

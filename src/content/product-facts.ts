@@ -35,6 +35,17 @@ export const IMPORT_SOURCES = [
   { id: 'generic_csv', name: 'Any broker', file: 'Generic CSV with column mapping' },
 ] as const;
 
+/** Platform exports with their own importer. Kept apart from IMPORT_SOURCES, whose other entries are MetaTrader or an Indian broker (brokers.ts, best-free-trading-journal). */
+export const PLATFORM_FILE_SOURCES = [
+  { id: 'ninjatrader', name: 'NinjaTrader 8', file: 'Executions or Trades export (CSV), futures' },
+  { id: 'ctrader', name: 'cTrader', file: 'Account statement, Deals table (CSV)' },
+  { id: 'quantower', name: 'Quantower', file: 'Trades export (CSV), futures' },
+  { id: 'tradingview', name: 'TradingView', file: 'Paper trading Order history (CSV), futures' },
+] as const;
+
+/** Every named file source, then the generic CSV last. */
+export const FILE_IMPORT_SOURCES = [...IMPORT_SOURCES.filter((s) => s.id !== 'generic_csv'), ...PLATFORM_FILE_SOURCES, IMPORT_SOURCES[IMPORT_SOURCES.length - 1]] as const;
+
 export const PLATFORM = 'Web app (works in desktop and mobile browsers); no native mobile app';
 
 export const TRIAL_DAYS = 14;
@@ -162,7 +173,7 @@ export const PRODUCT_FAQ: FaqItem[] = [
   },
   {
     question: 'Which brokers can I import from?',
-    answer: `TradeQut imports trade files from ${IMPORT_SOURCES.filter((s) => s.id !== 'generic_csv')
+    answer: `TradeQut imports trade files from ${FILE_IMPORT_SOURCES.filter((s) => s.id !== 'generic_csv')
       .map((s) => s.name)
       .join(', ')}, plus any broker through a generic CSV. Screenshots of broker or prop-firm dashboards can be read with AI extraction.`,
   },

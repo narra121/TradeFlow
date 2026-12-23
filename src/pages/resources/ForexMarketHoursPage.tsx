@@ -20,6 +20,7 @@ import {
   type SessionId,
 } from '@/lib/forex/sessions';
 import { cn } from '@/lib/utils';
+import { RBI_SOURCES, RbiAlertNote } from '@/content/components/RbiAlertNote';
 
 const PATH = '/resources/forex-market-hours';
 const NAME = 'Forex market hours and sessions clock';
@@ -172,7 +173,7 @@ export function ForexMarketHoursPage() {
       <Crumbs parent={{ path: '/resources', label: 'Resources' }} current="Forex market hours" />
       <h1 className="mb-2 text-[32px] font-semibold leading-tight text-foreground sm:text-[40px]">Forex market hours and sessions clock</h1>
       <p className="mb-6 text-base text-foreground-soft">
-        Which sessions are open now, when London and New York overlap in your time zone, and how daylight saving moves them.
+        This clock shows forex traders which sessions are open now, when London and New York overlap in your time zone, and how daylight saving moves them.
       </p>
 
       <div className="max-w-[72ch]">
@@ -184,7 +185,7 @@ export function ForexMarketHoursPage() {
         <P>
           Each session also has its own page with its open and close in the time zones people search for, in winter, in summer and in the weeks the
           US and UK clocks disagree: the <A to={`${PATH}/new-york-session`}>New York session</A>, the <A to={`${PATH}/london-session`}>London session</A>,
-          the <A to={`${PATH}/asian-session`}>Asian (Tokyo) session</A> and the <A to={`${PATH}/london-new-york-overlap`}>London–New York overlap</A>.
+          the <A to={`${PATH}/asian-session`}>Asian (Tokyo) session</A> and the <A to={`${PATH}/london-new-york-overlap`}>London and New York overlap</A>.
         </P>
       </div>
 
@@ -321,8 +322,8 @@ export function ForexMarketHoursPage() {
 
         <H2>The London and New York overlap through {year}</H2>
         <P>
-          The overlap is the busiest stretch of the forex day for most pairs. Because the US changes its clocks a few weeks before the UK in spring and a
-          week after it in autumn, the overlap is an hour longer in those weeks:
+          BabyPips writes that the highest trading volume of the day occurs while London and New York are both open. Because the US changes its clocks
+          a few weeks before the UK in spring and a week after it in autumn, the overlap is an hour longer in those weeks:
         </P>
         <Table
           caption={`London-New York overlap on weekdays in ${year}, UTC`}
@@ -362,11 +363,14 @@ export function ForexMarketHoursPage() {
           <A to="/resources/prop-firm-drawdown-calculator">prop-firm drawdown</A>.
         </P>
 
+        <RbiAlertNote listed={['MetaTrader']} />
+
         <Faq items={FAQ} />
         <Sources
           items={[
             { label: 'BabyPips: Forex Market Hours (session convention, weekly open and close)', url: 'https://www.babypips.com/tools/forex-market-hours', checked: '2026-11-15' },
             { label: 'IANA Time Zone Database (the data behind every browser\'s time zones)', url: 'https://www.iana.org/time-zones', checked: '2026-11-15' },
+            ...RBI_SOURCES,
           ]}
         />
         <Disclaimer>

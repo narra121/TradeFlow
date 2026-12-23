@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useLocation } from 'react-router-dom';
@@ -334,8 +334,18 @@ describe('weekTitle', () => {
 });
 
 describe('week deep link', () => {
+  afterEach(() => vi.useRealTimers());
+
   it('a week link without a month opens that week, not the first week of the current month', () => {
     setup('/app/calendar?view=week&week=2026-10-23');
     expect(screen.getAllByText('19 – 25 Oct 2026').length).toBeGreaterThan(0);
+  });
+
+  it('keeps the linked week when the current month has no trades', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2027, 1, 10, 12));
+    setup('/app/calendar?view=week&week=2026-10-23');
+    expect(screen.getAllByText('19 – 25 Oct 2026').length).toBeGreaterThan(0);
+    expect(screen.getByTestId('search')).not.toHaveTextContent('month=');
   });
 });

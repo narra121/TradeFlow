@@ -607,6 +607,7 @@ export const AuthPage = ({ onLogin, initialView = 'login' }: AuthPageProps) => {
       <FadeIn key={view}>
         <h1 className="auth-h1">{TITLES[view]}</h1>
         {view === 'signup' && <p className="auth-lead">{TRIAL_DAYS}-day free trial. No card.</p>}
+        {view === 'signup' && <p className="auth-lead">Then drop in your broker file: the first trading account is filled in for you.</p>}
         {view === 'forgot' && <p className="auth-lead">Enter your account email and we&apos;ll send a 6-digit code.</p>}
         {view === 'otp' && (
           <p className="auth-lead">

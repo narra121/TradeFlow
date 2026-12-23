@@ -2,6 +2,7 @@ import { ContentPageShell } from '@/components/content/ContentPageShell';
 import { A, Crumbs, Disclaimer, Faq, H2, P, ShortAnswer, SignupCta, Sources, Table, UL } from '@/content/components/ArticleParts';
 import { COMPETITORS, checkedOn, getCompetitor, type Competitor } from '@/content/alternatives';
 import { BROKER_PAGES } from '@/content/brokers';
+import { RBI_SOURCES, RbiAlertNote } from '@/content/components/RbiAlertNote';
 import { METATRADER_PAGES } from '@/content/forex-platforms';
 import { getSeoPage } from '@/content/seo-pages';
 import { seoPageSchema } from '@/config/seo';
@@ -12,6 +13,8 @@ export function AlternativePage({ id }: { id: Competitor['id'] }) {
   const page = getSeoPage(`/alternatives/${id}`);
   const usd = proPrice('USD', 'month').display;
   const inr = proPrice('INR', 'month').display;
+  // Forex-subject competitors get the India note (SEO-RUNBOOK section 7); the others mention MetaTrader only in passing.
+  const rbiNote = id === 'myfxbook' || id === 'fxblue';
 
   return (
     <ContentPageShell
@@ -64,7 +67,7 @@ export function AlternativePage({ id }: { id: Competitor['id'] }) {
         rows={[
           ['Free plan or trial', c.table.free, `${TRIAL_DAYS}-day free trial with every Pro feature, then read-only`],
           ['Pro / paid price', c.table.price, `${usd}/month or ${inr}/month`],
-          ['Broker connection', c.table.connection, 'File import (auto sync planned)'],
+          ['Broker connection', c.table.connection, 'File import, plus read-only sync add-ons for MetaTrader, cTrader, Quantower and NinjaTrader'],
         ]}
       />
       <H2>If you trade forex</H2>
@@ -76,10 +79,18 @@ export function AlternativePage({ id }: { id: Competitor['id'] }) {
             {i === 0 ? ' and the ' : ''}
           </span>
         ))}{' '}
-        that you upload, with commission, taxes and swap in each trade&apos;s fees and no investor password. See the{' '}
+        that you upload, with commission, taxes and swap in each trade&apos;s fees and no investor password. The free read-only{' '}
+        <A to="/sync/mt5">MT5</A> and <A to="/sync/mt4">MT4</A> sync add-ons do the same without a file. See the{' '}
         <A to="/forex-trading-journal">forex trading journal</A>, the <A to="/prop-firm-trading-journal">prop firm journal</A> and the free{' '}
         <A to="/resources/forex-market-hours">forex market hours</A> clock. Check {c.name}&apos;s own pages for its MetaTrader support.
       </P>
+      {id === 'myfxbook' && (
+        <P>
+          For statistics without connecting an account, the free <A to="/resources/mt5-report-analyzer">MT4 and MT5 trade history analyzer</A> works out
+          win rate, profit factor, expectancy and drawdown from a saved report in your browser, with nothing uploaded.
+        </P>
+      )}
+      {rbiNote && <RbiAlertNote listed={['MetaTrader']} />}
 
       <H2>If you trade Indian markets</H2>
       <P>
@@ -90,7 +101,7 @@ export function AlternativePage({ id }: { id: Competitor['id'] }) {
             {i < BROKER_PAGES.length - 2 ? ', ' : i === BROKER_PAGES.length - 2 ? ' and ' : ''}
           </span>
         ))}
-        , estimating brokerage, STT and the other charges on each trade. See the{' '}
+        , with brokerage, STT and the other charges on each trade (read from the Dhan report, estimated for the others). See the{' '}
         <A to="/trading-journal-india">journal for Indian traders</A> and the{' '}
         <A to="/fo-trading-journal">F&amp;O journal</A>. Check {c.name}&apos;s own pages for its Indian broker support.
       </P>
@@ -109,7 +120,7 @@ export function AlternativePage({ id }: { id: Competitor['id'] }) {
       </P>
 
       <Faq items={c.faq} />
-      <Sources items={[{ label: c.pricingLabel ?? `${c.name} pricing page`, url: c.pricingUrl, checked: c.checked }, ...(c.extraSources ?? [])]} />
+      <Sources items={[{ label: c.pricingLabel ?? `${c.name} pricing page`, url: c.pricingUrl, checked: c.checked }, ...(c.extraSources ?? []), ...(rbiNote ? RBI_SOURCES : [])]} />
       <Disclaimer>
         TradeQut is not affiliated with {c.name}. Prices and features change; the vendor pages above are the authority.
         TradeQut is a journaling tool, not investment advice.

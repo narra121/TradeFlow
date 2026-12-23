@@ -21,6 +21,7 @@ export interface SeoPageMeta {
 const FOREX = { path: '/forex-trading-journal', label: 'Forex trading journal' };
 const INDIA = { path: '/trading-journal-india', label: 'Trading journal for India' };
 const ALTERNATIVES = { path: '/alternatives', label: 'Alternatives' };
+const SYNC = { path: '/sync', label: 'TradeQut Sync' };
 
 export const SEO_PAGES: SeoPageMeta[] = [
   {
@@ -30,7 +31,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
       `A 14-day free trial with every Pro feature and no card, then Pro at ${usdMonth}/month or ${usdYear}/year (${inrMonth}/month or ${inrYear}/year in India). Currency and cancel FAQ.`,
     label: 'Pricing',
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-07',
   },
   {
     path: FOREX.path,
@@ -39,7 +40,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
       `A forex trading journal: import MT4 and MT5 reports with commission and swap, tag sessions and setups, track prop accounts. ${usdMonth} a month after a free trial.`,
     label: FOREX.label,
     publishedAt: '2026-11-15',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-05',
   },
   {
     path: '/mt5-trading-journal',
@@ -49,7 +50,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'MT5 trading journal',
     parent: FOREX,
     publishedAt: '2026-11-15',
-    updatedAt: '2026-11-24',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/mt4-trading-journal',
@@ -59,7 +60,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'MT4 trading journal',
     parent: FOREX,
     publishedAt: '2026-11-15',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/prop-firm-trading-journal',
@@ -69,26 +70,26 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Prop firm trading journal',
     parent: FOREX,
     publishedAt: '2026-11-15',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-06',
   },
   {
     path: INDIA.path,
     title: 'Trading Journal for India: F&O, Zerodha Import | TradeQut',
     description:
-      `A trading journal for Indian traders: import Zerodha, Dhan, Upstox, Angel One and Groww files, see P&L after estimated charges, track rules. ${inrMonth} a month.`,
+      `A trading journal for Indian traders: import Zerodha, Dhan, Upstox, Angel One and Groww files, see P&L after charges, track rules. ${inrMonth} a month.`,
     label: INDIA.label,
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-14',
+    updatedAt: '2026-12-05',
   },
   {
     path: '/fo-trading-journal',
     title: 'F&O Trading Journal for Nifty and Bank Nifty | TradeQut',
     description:
-      'An F&O and options journal for India: strike and expiry from your broker file, estimated STT and charges per trade, results by calls, puts and expiry day.',
+      'An F&O and options journal for India: strike and expiry from your broker file, STT and charges per trade, results by calls, puts and expiry day.',
     label: 'F&O trading journal',
     parent: INDIA,
     publishedAt: '2026-11-14',
-    updatedAt: '2026-11-14',
+    updatedAt: '2026-12-07',
   },
   {
     path: '/sebi-fo-study',
@@ -98,7 +99,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'SEBI F&O study',
     parent: INDIA,
     publishedAt: '2026-11-15',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/zerodha-trading-journal',
@@ -108,7 +109,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Zerodha trading journal',
     parent: INDIA,
     publishedAt: '2026-11-14',
-    updatedAt: '2026-11-14',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/upstox-trading-journal',
@@ -118,7 +119,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Upstox trading journal',
     parent: INDIA,
     publishedAt: '2026-11-14',
-    updatedAt: '2026-11-24',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/groww-trading-journal',
@@ -128,7 +129,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Groww trading journal',
     parent: INDIA,
     publishedAt: '2026-11-14',
-    updatedAt: '2026-11-14',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/angel-one-trading-journal',
@@ -138,7 +139,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Angel One trading journal',
     parent: INDIA,
     publishedAt: '2026-11-14',
-    updatedAt: '2026-11-24',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/dhan-trading-journal',
@@ -148,7 +149,106 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Dhan trading journal',
     parent: INDIA,
     publishedAt: '2026-11-14',
-    updatedAt: '2026-11-24',
+    updatedAt: '2026-12-07',
+  },
+  {
+    path: SYNC.path,
+    title: 'TradeQut Sync: Auto-Import Trades From Your Platform',
+    description:
+      'Free add-ons for MT5, MT4, cTrader, Quantower and NinjaTrader 8, or a token for Dhan, IBKR and OANDA, bring trades to your journal. No broker password.',
+    label: SYNC.label,
+    publishedAt: '2026-12-06',
+    updatedAt: '2026-12-07',
+  },
+  {
+    path: '/sync/mt5',
+    title: 'MT5 Trade Sync: Auto-Import Closed Trades | TradeQut',
+    description:
+      'Install the read-only TradeQut Expert Advisor in MetaTrader 5, allow WebRequest, paste an API key, and closed positions reach your journal about once a minute.',
+    label: 'MT5 sync',
+    parent: SYNC,
+    publishedAt: '2026-12-06',
+    updatedAt: '2026-12-06',
+  },
+  {
+    path: '/sync/mt4',
+    title: 'MT4 Trade Sync: Auto-Import Closed Trades | TradeQut',
+    description:
+      'Install the read-only TradeQut Expert Advisor in MetaTrader 4, allow WebRequest, set All History, paste an API key, and closed trades reach your journal.',
+    label: 'MT4 sync',
+    parent: SYNC,
+    publishedAt: '2026-12-06',
+    updatedAt: '2026-12-06',
+  },
+  {
+    path: '/sync/ctrader',
+    title: 'cTrader Trade Sync: Auto-Import Closed Trades | TradeQut',
+    description:
+      'Run the read-only TradeQut cBot locally in cTrader, paste an API key, and closed positions reach your journal about once a minute. Not for cloud cBots.',
+    label: 'cTrader sync',
+    parent: SYNC,
+    publishedAt: '2026-12-06',
+    updatedAt: '2026-12-06',
+  },
+  {
+    path: '/sync/quantower',
+    title: 'Quantower Trade Sync: Auto-Import Fills | TradeQut',
+    description:
+      'Install the read-only TradeQut package in Quantower, paste an API key, and the fills of your logged-in connection are paired into trades in your journal.',
+    label: 'Quantower sync',
+    parent: SYNC,
+    publishedAt: '2026-12-06',
+    updatedAt: '2026-12-06',
+  },
+  {
+    path: '/sync/ninjatrader',
+    title: 'NinjaTrader 8 Trade Sync: Auto-Import Fills | TradeQut',
+    description:
+      'Import the read-only TradeQut add-on into NinjaTrader 8, paste an API key, and live executions are paired into trades in your journal. Live fills only.',
+    label: 'NinjaTrader sync',
+    parent: SYNC,
+    publishedAt: '2026-12-06',
+    updatedAt: '2026-12-06',
+  },
+  {
+    path: '/sync/dhan',
+    title: 'Dhan Trade Sync: Auto-Import Your Trades | TradeQut',
+    description:
+      'Paste your Dhan client ID and access token in TradeQut and your Dhan trades are fetched every 15 minutes in market hours. No add-on, no password. Pro or trial.',
+    label: 'Dhan sync',
+    parent: SYNC,
+    publishedAt: '2026-12-07',
+    updatedAt: '2026-12-07',
+  },
+  {
+    path: '/sync/ibkr',
+    title: 'Interactive Brokers Trade Sync via Flex Query | TradeQut',
+    description:
+      'Make a Flex Query with Execution detail, paste the Flex Web Service token in TradeQut, and your IBKR trades are fetched once a day. No add-on. Pro or trial.',
+    label: 'IBKR sync',
+    parent: SYNC,
+    publishedAt: '2026-12-07',
+    updatedAt: '2026-12-07',
+  },
+  {
+    path: '/sync/oanda',
+    title: 'OANDA Trade Sync: Auto-Import Closed Trades | TradeQut',
+    description:
+      'Paste an OANDA API token in TradeQut, practice or live, and closed positions are fetched every 15 minutes, all week. No add-on, no password. Pro or trial.',
+    label: 'OANDA sync',
+    parent: SYNC,
+    publishedAt: '2026-12-07',
+    updatedAt: '2026-12-07',
+  },
+  {
+    path: '/sync/rithmic',
+    title: 'Rithmic Trade Sync (Coming Soon) | TradeQut',
+    description:
+      'Coming soon: log in to your Rithmic account once and TradeQut fetches your futures fills, for any platform or prop firm trading through Rithmic. Pro or trial.',
+    label: 'Rithmic sync',
+    parent: SYNC,
+    publishedAt: '2026-12-07',
+    updatedAt: '2026-12-07',
   },
   {
     path: '/import-trades-from-screenshot',
@@ -176,17 +276,17 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'TradeZella alternative',
     parent: ALTERNATIVES,
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/alternatives/tradersync',
-    title: 'TraderSync Alternative: Prices and Features | TradeQut',
+    title: 'TraderSync Pricing vs TradeQut: Plans, Features | TradeQut',
     description:
       'TraderSync vs TradeQut: prices read from the vendor page on 21 Nov 2026, forex and MetaTrader support, where TraderSync is stronger, and where TradeQut fits.',
     label: 'TraderSync alternative',
     parent: ALTERNATIVES,
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/alternatives/tradesviz',
@@ -196,7 +296,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'TradesViz alternative',
     parent: ALTERNATIVES,
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/alternatives/tradervue',
@@ -206,7 +306,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Tradervue alternative',
     parent: ALTERNATIVES,
     publishedAt: '2026-11-14',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/alternatives/edgewonk',
@@ -216,7 +316,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Edgewonk alternative',
     parent: ALTERNATIVES,
     publishedAt: '2026-11-14',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/alternatives/myfxbook',
@@ -226,7 +326,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Myfxbook alternative',
     parent: ALTERNATIVES,
     publishedAt: '2026-11-15',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/alternatives/fxblue',
@@ -236,7 +336,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'FX Blue alternative',
     parent: ALTERNATIVES,
     publishedAt: '2026-11-15',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-06',
   },
   {
     path: '/trading-journal-pricing',
@@ -246,7 +346,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     label: 'Trading journal pricing compared',
     parent: ALTERNATIVES,
     publishedAt: '2026-11-21',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-12-06',
   },
 ];
 

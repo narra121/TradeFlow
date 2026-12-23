@@ -7,7 +7,7 @@ export default function OptionsTradingJournalIndia() {
       <P>
         A share trade is a symbol, a price and a quantity. An options trade is also a strike, an expiry, a call or a put,
         often several legs, and a premium that decays. If your journal only stores a symbol and a profit, you cannot ask
-        the questions that matter, such as &ldquo;do I lose more on expiry day?&rdquo;.
+        a question such as &ldquo;do I lose more on expiry day?&rdquo;, because the expiry was never recorded.
       </P>
 
       <H2>Fields to record</H2>
@@ -26,6 +26,13 @@ export default function OptionsTradingJournalIndia() {
           ['Mistake tag', 'Blank, or one tag such as "no stop" or "added to loser"'],
         ]}
       />
+      <P>
+        Two of these rows need care. Store quantity in units, because a count in lots stops being comparable when the
+        exchange revises the lot size. Review a spread or a straddle as one position, with its legs together: you decided
+        on the structure and you carry its risk as a whole, and read leg by leg one leg shows a loss you had planned
+        for. TradeQut imports each leg as its own trade, so give the legs the same strategy name or tag. If you also want to group trades by distance from the money, note the underlying&apos;s price at entry, since
+        the strike alone does not give it.
+      </P>
 
       <H2>Questions the data can answer</H2>
       <UL>
