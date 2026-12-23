@@ -105,12 +105,14 @@ export function CalendarView() {
 
   // With no `month` in the URL the page opens on the newest trade's month when the current month is empty.
   const monthParam = params.get('month');
+  // A week link already names its month, so it is never moved to the newest trade's month.
+  const weekLink = view === 'week' ? params.get('week') : null;
   useEffect(() => {
-    if (monthParam || everything.isLoading || !newestMonth) return;
+    if (monthParam || weekLink || everything.isLoading || !newestMonth) return;
     const hasCurrent = everything.trades.some((t) => tradeDayKey(t).startsWith(monthKey(appToday())));
     if (!hasCurrent) setQuery({ month: monthKey(newestMonth) }, true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [monthParam, everything.isLoading, newestMonth?.getTime()]);
+  }, [monthParam, weekLink, everything.isLoading, newestMonth?.getTime()]);
 
   const scope = accountId && accountId !== 'ALL' ? accountId : 'ALL';
   const notesRange = useMemo(() => ({ from: range.startDate, to: range.endDate, scope }), [range, scope]);
