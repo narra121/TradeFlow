@@ -1,5 +1,5 @@
-import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { afterEach, describe, it, expect, vi } from 'vitest';
+import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { useState } from 'react';
@@ -19,6 +19,13 @@ globalThis.ResizeObserver ??= class {
 
 // jsdom has no elementFromPoint; the one-time-code input probes it on a timer after it mounts.
 document.elementFromPoint ??= () => null;
+
+// The one-time-code input also sets 0, 10 and 50 ms timers on every change and never clears them. Unmount and let them
+// run out while jsdom is still up, so none fires after the file's environment is torn down ("window is not defined").
+afterEach(async () => {
+  cleanup();
+  await new Promise((resolve) => setTimeout(resolve, 60));
+});
 
 describe('describeAuthError (DESIGN-AUTH §3.17)', () => {
   const body = (status: number, data: object) => ({ status, data });
