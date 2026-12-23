@@ -17,5 +17,7 @@ export function priceLine(currency: Currency, interval: Interval): { main: strin
   const p = proPrice(currency, interval);
   // `display` is the price as the pricing page and Stripe show it (₹4,999, $49.99), never ₹4,999.00.
   const main = `${p.display} a ${interval}`;
-  return interval === 'year' ? { main, sub: `${formatMoney(p.amount / 12, currency)} a month` } : { main };
+  // Rupees as whole numbers (₹417, as the plans endpoint and Stripe round it), dollars to the cent ($4.17).
+  const perMonth = formatMoney(p.amount / 12, currency, currency === 'INR' ? { decimals: 0 } : {});
+  return interval === 'year' ? { main, sub: `${perMonth} a month` } : { main };
 }
