@@ -81,7 +81,7 @@ export const PLAN_LIMITS: PlanLimitRow[] = [
   { feature: 'Goals and trading rules', trial: 'Included', pro: 'Included' },
   { feature: 'Data export and account deletion', trial: 'Included', pro: 'Included' },
   { feature: 'Trading accounts', trial: 'Unlimited', pro: 'Unlimited' },
-  { feature: 'Broker file imports', trial: 'Unlimited (fair use 200/month)', pro: 'Unlimited (fair use 200/month)' },
+  { feature: 'Broker file imports', trial: 'Up to 200 per month', pro: 'Up to 200 per month' },
   { feature: 'AI extraction from screenshots/files', trial: '200 per month', pro: '200 per month' },
   { feature: 'AI reports (a review with one rule to work on)', trial: '30 per month + weekly auto report', pro: '30 per month + weekly auto report' },
   { feature: 'AI Chat messages about your own trades', trial: '500 per month', pro: '500 per month' },
