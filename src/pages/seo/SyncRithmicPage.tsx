@@ -5,6 +5,7 @@ import { getSeoPage } from '@/content/seo-pages';
 import { RITHMIC_GUIDE as g } from '@/content/sync-platforms';
 import { seoPageSchema } from '@/config/seo';
 import { RITHMIC_PASSWORD_NOTE, RITHMIC_SESSION_WARNING } from '@/lib/sync/api';
+import { RithmicBranding } from '@/components/settings/connections/RithmicBranding';
 import { ConnectionsLink } from './SyncParts';
 
 /** Until release there is no Rithmic option in the app, so Settings → Connections is named, not linked. */
@@ -107,6 +108,7 @@ export default function SyncRithmicPage() {
         broker’s or prop firm’s own help is the reference. TradeQut is a journaling and analytics tool, not an investment adviser, and nothing here is a
         recommendation to buy or sell any contract.
       </Disclaimer>
+      <RithmicBranding className="my-6" />
       <SignupCta />
     </ContentPageShell>
   );
