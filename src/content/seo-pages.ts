@@ -263,14 +263,14 @@ export const SEO_PAGES: SeoPageMeta[] = [
     path: ALTERNATIVES.path,
     title: 'Trading Journal Alternatives Compared | TradeQut',
     description:
-      'Sourced comparisons of Myfxbook, FX Blue, TradeZella, TraderSync, TradesViz, Tradervue and Edgewonk with TradeQut: vendor prices and where each is stronger.',
+      'Seven trading journals compared with TradeQut, one page each: list prices, free plans and trials read from vendor pages, and where each is stronger.',
     label: ALTERNATIVES.label,
     publishedAt: '2026-11-11',
     updatedAt: '2026-11-15',
   },
   {
     path: '/alternatives/tradezella',
-    title: 'TradeZella Alternative: Prices and Features | TradeQut',
+    title: 'TradeZella Alternative and Pricing (2026) | TradeQut',
     description:
       'TradeZella vs TradeQut: prices read from the vendor page on 12 Nov 2026, where TradeZella is stronger, and where TradeQut may fit better.',
     label: 'TradeZella alternative',
@@ -300,7 +300,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
   },
   {
     path: '/alternatives/tradervue',
-    title: 'Tradervue Alternative: Prices and Features | TradeQut',
+    title: 'Tradervue Alternative and Pricing (2026) | TradeQut',
     description:
       'Tradervue vs TradeQut: prices read from the vendor page on 21 Nov 2026, where Tradervue is stronger, and where TradeQut may fit better.',
     label: 'Tradervue alternative',
@@ -310,7 +310,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
   },
   {
     path: '/alternatives/edgewonk',
-    title: 'Edgewonk Alternative: Prices and Features | TradeQut',
+    title: 'Edgewonk Alternative and Pricing (2026) | TradeQut',
     description:
       'Edgewonk vs TradeQut: prices read from the vendor page on 21 Nov 2026, where Edgewonk is stronger, and where TradeQut may fit better.',
     label: 'Edgewonk alternative',

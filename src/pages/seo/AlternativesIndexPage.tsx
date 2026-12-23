@@ -44,7 +44,8 @@ export default function AlternativesIndexPage() {
       </ul>
       <P>
         Every plan and list price in one table, with the date each vendor page was read:{' '}
-        <A to="/trading-journal-pricing">trading journal pricing compared</A>.
+        <A to="/trading-journal-pricing">trading journal pricing compared</A>. Looking for one that costs nothing? See{' '}
+        <A to="/blog/best-free-trading-journal">the free trading journals and their limits</A>.
       </P>
 
       <H2>Where TradeQut sits</H2>
