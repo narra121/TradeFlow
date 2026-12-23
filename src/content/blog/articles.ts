@@ -540,7 +540,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: 'best-free-trading-journal',
-    title: 'Best free trading journal: what free plans really include',
+    title: 'Free trading journal: what free plans really include in 2026',
     description:
       'Free trading journal plans compared on the limits that matter: monthly imports, accounts, asset classes and review tools. Read from vendor pages, November 2026.',
     tags: ['comparison', 'journaling', 'free'],
