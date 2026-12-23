@@ -100,8 +100,8 @@ export default function GettingStartedTradeQut() {
       </Callout>
 
       <P>
-        Ready to start? <A to="/signup">Create a free journal</A>, or compare the plans on the{' '}
-        <A to="/pricing">pricing page</A>.
+        To begin the first week, <A to="/signup">create your account</A> (the trial needs no card), or compare the plans on the{' '}
+        <A to="/pricing">pricing page</A> first.
       </P>
     </>
   );

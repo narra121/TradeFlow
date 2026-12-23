@@ -5,6 +5,7 @@ import { useEntitlements } from '@/hooks/useEntitlements';
 import { copy } from '@/copy';
 import { useOnline } from '@/hooks/useOnline';
 import { formatDayText } from '@/lib/format';
+import { useStaleSync } from './useStaleSync';
 import { cn } from '@/lib/utils';
 
 export type NoticeLevel = 'info' | 'warning' | 'error';
@@ -30,6 +31,8 @@ export interface NoticeInput {
   tradesWithoutAccount?: number;
   /** Account exists but no trade yet. */
   gettingStarted?: { done: number; total: number } | null;
+  /** Bound sync connections with no heartbeat for 24 h. */
+  staleSync?: { ref: string; name: string; lastHeartbeatAt: string }[];
   dismissed?: ReadonlySet<string>;
 }
 
@@ -39,6 +42,17 @@ export function pickNotice(i: NoticeInput): Notice | null {
   if (!i.online) candidates.push({ id: 'offline', level: 'warning', text: copy.offline.notice, dismissible: false });
   if (i.status === 'past_due') candidates.push({ id: 'payment-failed', level: 'error', text: copy.notices.paymentFailed, action: { label: copy.notices.updateCard, to: '/app/settings/billing' }, dismissible: false });
   if (i.readOnly) candidates.push({ id: 'read-only', level: 'warning', text: copy.notices.readOnly, action: { label: copy.notices.upgrade, to: '/app/settings/billing' }, dismissible: false });
+  if (i.staleSync && i.staleSync.length > 0) {
+    const many = i.staleSync.length > 1;
+    candidates.push({
+      // A new silent spell has a new last heartbeat, so an earlier dismissal does not hide it.
+      id: `sync-stale-${i.staleSync.map((s) => `${s.ref}@${s.lastHeartbeatAt}`).join(',')}`,
+      level: 'warning',
+      text: `No sync from ${many ? `${i.staleSync.length} accounts` : i.staleSync[0].name} for over 24 hours. Check that the ${many ? 'add-ons are' : 'add-on is'} still running.`,
+      action: { label: 'Open Connections', to: '/app/settings/connections' },
+      dismissible: true,
+    });
+  }
   if (i.plan === 'trial' && i.trialDaysLeft !== null && i.trialDaysLeft <= 3) {
     candidates.push({
       id: `trial-${i.trialDaysLeft <= 1 ? 1 : 3}`,
@@ -75,6 +89,7 @@ interface NoticeSlotProps {
 
 export function NoticeSlot({ tradesWithoutAccount, gettingStarted }: NoticeSlotProps) {
   const ent = useEntitlements();
+  const staleSync = useStaleSync(!ent.isLoading && !!ent.can?.('auto_sync'));
   const online = useOnline();
   const [dismissed, setDismissed] = useState<Set<string>>(readDismissed);
 
@@ -90,9 +105,10 @@ export function NoticeSlot({ tradesWithoutAccount, gettingStarted }: NoticeSlotP
         readOnly: ent.readOnly,
         tradesWithoutAccount,
         gettingStarted,
+        staleSync,
         dismissed,
       }),
-    [online, ent.status, ent.plan, ent.trialDaysLeft, ent.trialEndsAt, ent.readOnly, tradesWithoutAccount, gettingStarted, dismissed],
+    [online, ent.status, ent.plan, ent.trialDaysLeft, ent.trialEndsAt, ent.readOnly, tradesWithoutAccount, gettingStarted, staleSync, dismissed],
   );
   if (!notice) return null;
 

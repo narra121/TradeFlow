@@ -58,7 +58,7 @@ describe('BlogArticlePage', () => {
   it('renders article description', async () => {
     renderWithRoute('how-to-keep-trading-journal');
     expect(
-      await screen.findByText(/Learn why a trading journal is essential/)
+      await screen.findByText(/the fields to record on every trade, how to make logging a habit/)
     ).toBeInTheDocument();
   });
 

@@ -6,7 +6,7 @@ export const WIN_RATE: MetricTerm = {
   path: '/glossary/win-rate',
   name: 'Win rate',
   inText: 'win rate',
-  title: 'Win rate: definition, formula and break-even calculator',
+  title: 'Win rate calculator: formula and break-even win rate',
   description:
     'Win rate is winning trades ÷ trades × 100. How break-even trades change it, the break-even win rate for any payoff, a 20-trade example and a calculator.',
   definition:

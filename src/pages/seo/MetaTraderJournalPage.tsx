@@ -5,6 +5,7 @@ import { METATRADER_PAGES, getMetaTraderPage, type MetaTraderPage } from '@/cont
 import { PLAN_LIMITS, TRIAL_DAYS, VIDEO_LINKS, proPrice } from '@/content/product-facts';
 import { getSeoPage } from '@/content/seo-pages';
 import { seoPageSchema } from '@/config/seo';
+import { RBI_SOURCES, RbiAlertNote } from '@/content/components/RbiAlertNote';
 
 const usdMonth = proPrice('USD', 'month').display;
 const usdYear = proPrice('USD', 'year').display;
@@ -88,7 +89,7 @@ export function MetaTraderJournalPage({ id }: { id: MetaTraderPage['id'] }) {
       </Callout>
 
       <H2>What the report cannot tell you</H2>
-      <P>A MetaTrader report records what happened. A journal adds why, and that is where most of the useful analysis comes from:</P>
+      <P>A MetaTrader report records what happened but not why. You add these four things, and the results by setup, session and rule are built from them:</P>
       <UL>
         <li>
           <strong>Setup or strategy</strong>: the reason for the trade, so results can be split by setup.
@@ -122,11 +123,14 @@ export function MetaTraderJournalPage({ id }: { id: MetaTraderPage['id'] }) {
       <H2>{m.short} statistics sites or a journal</H2>
       <P>
         <A to="/alternatives/myfxbook">Myfxbook</A> and <A to="/alternatives/fxblue">FX Blue</A> are free and connect to {m.short} automatically with an
-        investor password or an Expert Advisor, and publish statistics and track records. TradeQut does neither: it reads the report you upload, keeps the
-        journal private, and is built for the notes, setups and rules around each trade. Prop-firm traders can mark the account as a challenge or funded
+        investor password or an Expert Advisor, and publish statistics and track records. TradeQut asks for neither a password nor a publishing step: it reads the report you upload or the closed trades a read-only{' '}
+        <A to={`/sync/${id}`}>{m.short} sync add-on</A> sends, keeps the journal private, and is built for the notes, setups and rules around each trade. Prop-firm traders can mark the account as a challenge or funded
         account and use the <A to="/resources/prop-firm-drawdown-calculator">drawdown calculator</A> for the firm&apos;s limits; see the{' '}
-        <A to="/prop-firm-trading-journal">prop firm trading journal</A> page.
+        <A to="/prop-firm-trading-journal">prop firm trading journal</A> page. For the statistics alone, the free{' '}
+        <A to="/resources/mt5-report-analyzer">MT4 and MT5 trade history analyzer</A> reads the same report in your browser, with no account and nothing
+        uploaded.
       </P>
+      <RbiAlertNote listed={['MetaTrader']} />
 
       <H2>What it costs</H2>
       <P>
@@ -141,7 +145,12 @@ export function MetaTraderJournalPage({ id }: { id: MetaTraderPage['id'] }) {
       </P>
 
       <Faq items={m.faq} />
-      <Sources items={m.sources} />
+      <Sources
+        items={[
+          ...m.sources,
+          ...RBI_SOURCES,
+        ]}
+      />
       <Disclaimer>
         TradeQut is not affiliated with MetaQuotes or any broker. Menu names change between {m.short} builds and brokers; the platform&apos;s own help is
         the reference. TradeQut is a journaling and analytics tool, not an investment adviser, and nothing here is a recommendation to buy or sell any

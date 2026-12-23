@@ -17,10 +17,12 @@ import {
   ForexMarketHoursPage,
   PropFirmDrawdownCalculatorPage,
   MarginCalculatorPage,
+  Mt5ReportAnalyzerPage,
   RiskOfRuinCalculatorPage,
   CompoundingCalculatorPage,
   ExpectancyCalculatorPage,
   FoTurnoverCalculatorPage,
+  ZerodhaTradebookAnalyzerPage,
   FoChargesRatesPage,
   EquityCurveSimulatorPage,
   NewYorkSessionPage,
@@ -58,10 +60,12 @@ export const PublicRoutes = (
         <Route path="/resources/forex-market-hours" element={<ForexMarketHoursPage />} />
         <Route path="/resources/prop-firm-drawdown-calculator" element={<PropFirmDrawdownCalculatorPage />} />
         <Route path="/resources/margin-calculator" element={<MarginCalculatorPage />} />
+        <Route path="/resources/mt5-report-analyzer" element={<Mt5ReportAnalyzerPage />} />
         <Route path="/resources/risk-of-ruin-calculator" element={<RiskOfRuinCalculatorPage />} />
         <Route path="/resources/compounding-calculator" element={<CompoundingCalculatorPage />} />
         <Route path="/resources/expectancy-calculator" element={<ExpectancyCalculatorPage />} />
         <Route path="/resources/fo-turnover-calculator" element={<FoTurnoverCalculatorPage />} />
+        <Route path="/resources/zerodha-tradebook-analyzer" element={<ZerodhaTradebookAnalyzerPage />} />
         <Route path="/resources/fo-charges-rates" element={<FoChargesRatesPage />} />
         <Route path="/resources/equity-curve-simulator" element={<EquityCurveSimulatorPage />} />
         <Route path="/resources/forex-market-hours/new-york-session" element={<NewYorkSessionPage />} />

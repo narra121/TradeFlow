@@ -115,7 +115,8 @@ export function RiskRewardCalculatorPage() {
 
       <h1 className="mb-2 text-[32px] font-semibold leading-tight text-foreground sm:text-[40px]">Risk-reward calculator</h1>
       <p className="mb-6 text-base text-foreground-soft">
-        The risk-reward ratio of a long or short trade from its entry, stop loss and take profit, and the win rate that ratio needs to break even.
+        For forex, F&amp;O and stock traders, this calculator gives the risk-reward ratio of a long or short trade from its entry, stop loss and take
+        profit, and the win rate that ratio needs to break even.
       </p>
 
       <div className="max-w-[72ch]">
@@ -288,7 +289,8 @@ export function RiskRewardCalculatorPage() {
         <P>
           The ratio you plan is not always the ratio you get: a trade closed early or a stop that slips changes it. In TradeQut the trade list can show each
           trade&apos;s planned R:R, from its stop and target, next to the R it realised at the exit, and the Risk tab in Analytics compares the planned R of
-          winning trades with the R they captured and lists losses that ran past the stop. It describes trades you have already made.
+          winning trades with the R they captured and lists losses that ran past the stop. It describes trades you have already made. More on keeping
+          that record in the <A to="/forex-trading-journal">forex trading journal</A> and <A to="/fo-trading-journal">F&amp;O trading journal</A> guides.
         </P>
 
         <Faq items={FAQ} />

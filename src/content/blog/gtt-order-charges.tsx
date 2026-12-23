@@ -58,8 +58,13 @@ export default function GttOrderCharges() {
   return (
     <>
       <P>
-        A GTT is a standing instruction your broker holds: when the last traded price reaches your trigger, the broker sends an order to the exchange for
-        you. The tables below record what ten brokers say on their own websites about the cost, validity and limits of that instruction, read on{' '}
+        A GTT (good till triggered) order is a standing instruction your broker holds: when the last traded price reaches your trigger, the broker sends
+        an order to the exchange for you. Most of the ten brokers below say that placing one costs nothing extra and that the order it sends pays their
+        standard charges. Groww is typical: a GTT order in Groww has no extra charge to place, and if it executes Groww charges what a regular order pays
+        (brokerage, statutory and regulatory charges, DP charges on sells, and GST).
+      </P>
+      <P>
+        The tables below record what ten brokers say on their own websites about the cost, validity and limits of a GTT, read on{' '}
         {checkedOn(GTT_CHECKED)}. Each row links the broker&apos;s pages it was copied from; where those pages do not answer a question, the cell says so.
       </P>
 
@@ -131,7 +136,7 @@ export default function GttOrderCharges() {
       </P>
 
       <H2>GTT, AMO and stop-loss orders</H2>
-      <P>They answer different questions, so neither is better in general. Zerodha&apos;s support pages describe all three:</P>
+      <P>They answer different questions, so none of them is better in general. Zerodha&apos;s support pages describe all three:</P>
       <UL>
         <li>
           <strong>AMO (after market order)</strong> is an order placed outside market hours. Zerodha sends it to the exchange when the market opens, at

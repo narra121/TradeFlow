@@ -17,8 +17,9 @@ export function CaseStudiesIndexPage() {
           Journaling scenarios (illustrative)
         </h1>
         <p className="text-base text-muted-foreground leading-relaxed max-w-2xl">
-          Worked examples of questions a trading journal can answer. Every scenario uses hypothetical data: no real
-          customers, no results to expect.
+          Worked examples of questions a trading journal can answer. Each one covers what to record, how to read the
+          example table, a rule a trader might write and how to check that rule later. Every scenario uses hypothetical
+          data: no real customers, no results to expect.
         </p>
       </header>
 

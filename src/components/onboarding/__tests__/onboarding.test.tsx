@@ -79,7 +79,7 @@ describe('FirstRunPage', () => {
     const steps = screen.getAllByRole('listitem').filter((li) => li.parentElement?.tagName === 'OL');
     expect(steps).toHaveLength(3);
     expect(screen.getByText(/Step 1 of 3, not done/)).toBeInTheDocument();
-    expect(screen.getByText('Drop a file now and it is kept until step 1 is done.')).toBeInTheDocument();
+    expect(screen.getByText('Drop a file now and step 1 fills in an account for it.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Add a trade manually' })).toBeDisabled();
     expect(screen.getByText('Free trial: 14 days left. No card on file.')).toBeInTheDocument();
   });
@@ -106,6 +106,14 @@ describe('FirstRunPage', () => {
     expect(createAccount).toHaveBeenCalledWith({ name: 'FTMO 100K', broker: 'Other', type: 'personal', status: 'active', balance: 100000, initialBalance: 100000, currency: 'INR' });
     expect(await screen.findByText('Account created')).toBeInTheDocument();
     await waitFor(() => expect(screen.getByRole('button', { name: /Choose files/ })).toHaveFocus());
+  });
+
+  it('skips step 1 in one tap: a default-named account with a 0 balance in the billing currency', async () => {
+    createAccount.mockResolvedValue({ id: 'a9', name: 'My trading account' });
+    wrap(<FirstRunPage />);
+    await userEvent.click(screen.getByRole('button', { name: /^Skip: use "My trading account"/ }));
+    expect(createAccount).toHaveBeenCalledWith({ name: 'My trading account', broker: 'Other', type: 'personal', status: 'active', balance: 0, initialBalance: 0, currency: 'INR' });
+    expect(await screen.findByText('Account created')).toBeInTheDocument();
   });
 
   it('keeps the currency the user picked when the billing currency resolves later', async () => {

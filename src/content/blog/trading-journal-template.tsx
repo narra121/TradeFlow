@@ -5,16 +5,16 @@ export default function TradingJournalTemplate() {
   return (
     <>
       <h2 className="text-2xl font-semibold text-foreground mt-8 mb-4">
-        Required Fields for Every Trade
+        Required fields for every trade
       </h2>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        A trading journal template serves one purpose: to ensure you capture the same structured
-        information for every single trade, regardless of whether you are excited after a big win
-        or frustrated after a loss. Consistency in logging creates consistency in analysis. Without
-        it, your journal becomes a scattered collection of notes with no analytical value.
+        A trading journal template makes you record the same fields for every trade, whether you
+        have just had a big win or a frustrating loss. That sameness is what lets you compare trades
+        later. A win rate by setup or an average P&L by hour only means something if every entry has
+        the setup and the time filled in.
       </p>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        Here are the non-negotiable fields that every trade entry must include:
+        Every trade entry needs these fields:
       </p>
       <ScrollRegion label="Required fields for every trade" className="mb-6">
         <table className="w-full text-sm text-muted-foreground border border-border/50 rounded-lg">
@@ -27,40 +27,40 @@ export default function TradingJournalTemplate() {
                 Example
               </th>
               <th className="text-left px-4 py-3 text-foreground font-semibold border-b border-border/50">
-                Why It Matters
+                Why it matters
               </th>
             </tr>
           </thead>
           <tbody>
             <tr className="border-b border-border/50">
               <td className="px-4 py-3 font-medium text-foreground">Symbol</td>
-              <td className="px-4 py-3">AAPL, EUR/USD, BTC</td>
-              <td className="px-4 py-3">Performance by instrument analysis</td>
+              <td className="px-4 py-3">EUR/USD, AAPL, BTC</td>
+              <td className="px-4 py-3">Lets you compare results by instrument</td>
             </tr>
             <tr className="border-b border-border/50">
               <td className="px-4 py-3 font-medium text-foreground">Direction</td>
               <td className="px-4 py-3">Long / Short</td>
-              <td className="px-4 py-3">Reveals directional bias</td>
+              <td className="px-4 py-3">Shows whether you do better long or short</td>
             </tr>
             <tr className="border-b border-border/50">
-              <td className="px-4 py-3 font-medium text-foreground">Entry Price</td>
+              <td className="px-4 py-3 font-medium text-foreground">Entry price</td>
               <td className="px-4 py-3">$187.45</td>
-              <td className="px-4 py-3">Measures execution quality</td>
+              <td className="px-4 py-3">Shows how close you got to the planned entry</td>
             </tr>
             <tr className="border-b border-border/50">
-              <td className="px-4 py-3 font-medium text-foreground">Exit Price</td>
+              <td className="px-4 py-3 font-medium text-foreground">Exit price</td>
               <td className="px-4 py-3">$191.20</td>
-              <td className="px-4 py-3">Calculates realized P&L</td>
+              <td className="px-4 py-3">With the entry and size, gives the realized P&L</td>
             </tr>
             <tr className="border-b border-border/50">
-              <td className="px-4 py-3 font-medium text-foreground">Position Size</td>
+              <td className="px-4 py-3 font-medium text-foreground">Position size</td>
               <td className="px-4 py-3">50 shares / 0.5 lots</td>
-              <td className="px-4 py-3">Risk management validation</td>
+              <td className="px-4 py-3">Checks the size against your risk limit</td>
             </tr>
             <tr className="border-b border-border/50">
-              <td className="px-4 py-3 font-medium text-foreground">Date &amp; Time</td>
+              <td className="px-4 py-3 font-medium text-foreground">Date &amp; time</td>
               <td className="px-4 py-3">2026-04-21 10:32 AM</td>
-              <td className="px-4 py-3">Time-of-day pattern analysis</td>
+              <td className="px-4 py-3">Lets you compare results by time of day</td>
             </tr>
             <tr className="border-b border-border/50">
               <td className="px-4 py-3 font-medium text-foreground">Outcome</td>
@@ -75,70 +75,78 @@ export default function TradingJournalTemplate() {
             <tr>
               <td className="px-4 py-3 font-medium text-foreground">P&L</td>
               <td className="px-4 py-3">+$187.50</td>
-              <td className="px-4 py-3">Bottom-line performance tracking</td>
+              <td className="px-4 py-3">The result of the trade in money</td>
             </tr>
           </tbody>
         </table>
       </ScrollRegion>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        These eight fields are the skeleton of your journal. They enable every quantitative
-        analysis you will ever want to run — win rate by symbol, average P&L by time of day,
-        position sizing consistency, and more. If you log nothing else, log these.
+        These eight fields are enough for the basic numbers: win rate by symbol, average P&L by time
+        of day, and whether your position size stays consistent. If you log nothing else, log these.
+        If you trade with a stop, make the stop-loss price and the fees required too. The stop gives
+        the planned risk, which you need to state a result as an{' '}
+        <Link to="/blog/r-multiple-explained" className="text-primary underline underline-offset-4 hover:text-primary/80">
+          R multiple
+        </Link>
+        , and the fees turn gross P&L into net.
       </p>
 
       <h2 className="text-2xl font-semibold text-foreground mt-8 mb-4">
-        Optional Context Fields
+        Optional context fields
       </h2>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        The required fields tell you <em>what</em> happened. Context fields tell you <em>why</em>.
-        They are optional in the sense that your journal still functions without them, but they
-        dramatically increase the depth of insights you can extract during{' '}
+        The required fields tell you <em>what</em> happened. Context fields help you work out{' '}
+        <em>why</em>. Your journal works without them, but they give your{' '}
         <Link to="/blog/how-to-review-trades" className="text-primary underline underline-offset-4 hover:text-primary/80">
           weekly reviews
-        </Link>
-        .
+        </Link>{' '}
+        more to compare.
       </p>
       <ul className="list-disc pl-6 space-y-2 text-muted-foreground mb-6">
         <li>
-          <strong className="text-foreground">Strategy or setup name</strong> — Label every trade
-          with the specific pattern you followed: "Bull Flag Breakout," "VWAP Reversal," "Earnings
-          Gap Fill." This lets you compare performance across strategies and identify which setups
-          are actually profitable.
+          <strong className="text-foreground">Strategy or setup name.</strong> Label every trade
+          with the pattern you traded: "Bull Flag Breakout," "VWAP Reversal," "Earnings Gap Fill."
+          You can then compare results across setups and see which ones make money.
         </li>
         <li>
-          <strong className="text-foreground">Trading session</strong> — Pre-market, regular hours,
-          or after-hours. Many traders discover their edge only exists during specific windows.
+          <strong className="text-foreground">Trading session.</strong> The Asian, London or New
+          York{' '}
+          <Link to="/resources/forex-market-hours" className="text-primary underline underline-offset-4 hover:text-primary/80">
+            forex session
+          </Link>
+          , or pre-market, regular hours and after-hours for stocks. An edge can hold in one window
+          and not in another, and this field is how you find out.
         </li>
         <li>
-          <strong className="text-foreground">Market conditions</strong> — Was the overall market
-          trending, ranging, or volatile? Your strategy might crush it in trends but fail in
-          choppy conditions.
+          <strong className="text-foreground">Market conditions.</strong> Was the overall market
+          trending, ranging, or volatile? A strategy can do well in trends and fail in choppy
+          conditions.
         </li>
         <li>
-          <strong className="text-foreground">News or catalyst</strong> — Earnings, Fed
-          announcements, sector rotation. If a catalyst drove the trade, record it so you can
-          evaluate how well you trade catalysts versus technical setups.
+          <strong className="text-foreground">News or catalyst.</strong> A central bank decision,
+          an economic release, earnings. If a catalyst drove the trade, record it so you can compare
+          your catalyst trades with your technical setups.
         </li>
         <li>
-          <strong className="text-foreground">Emotional state</strong> — Use a simple scale:
-          calm, slightly anxious, anxious, frustrated, euphoric. You will be surprised how strongly
-          emotional state correlates with trade outcomes.
+          <strong className="text-foreground">Emotional state.</strong> Use a short fixed scale:
+          calm, slightly anxious, anxious, frustrated, euphoric. After a few dozen trades you can
+          compare your results by state.
         </li>
         <li>
-          <strong className="text-foreground">Screenshots</strong> — A chart image at entry and
-          exit is worth more than any written description. Mark your entry, stop loss, and target
-          on the chart. Months later, you will be able to see exactly what you saw.
+          <strong className="text-foreground">Screenshots.</strong> A chart image at entry and
+          exit records what a written description leaves out. Mark your entry, stop loss, and target
+          on the chart. Months later you can see what you saw at the time.
         </li>
       </ul>
 
       <h2 className="text-2xl font-semibold text-foreground mt-8 mb-4">
-        The Mistake and Lesson Fields
+        The mistake and lesson fields
       </h2>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        If there is one optional field you should treat as mandatory, it is the mistake and lesson
-        pair. Every trade, win or loss, offers something to learn. The discipline of articulating
-        what went wrong — even on profitable trades — accelerates your development faster than
-        any other journaling practice.
+        If you make one optional field mandatory, make it the mistake and lesson pair. Fill it in
+        on winning trades too. A trade can make money and still break your plan, and the P&L will
+        not show that. Leave the mistake blank when there was none, so that a filled field always
+        means something.
       </p>
       <p className="text-muted-foreground leading-relaxed mb-4">
         Common mistakes to watch for:
@@ -158,45 +166,45 @@ export default function TradingJournalTemplate() {
         </li>
       </ul>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        The lesson should be actionable, not aspirational. Instead of writing "I need to be more
-        disciplined," write "I will set a hard stop in the platform before entering, not a mental
-        stop." Specific, concrete actions you can implement on the next trade.
+        Write the lesson as something you can do on the next trade. "I need to be more disciplined"
+        gives you nothing to check. "I will set a hard stop in the platform before entering, not a
+        mental stop" does, because at the next review you can see whether you did it.
       </p>
 
       <h2 className="text-2xl font-semibold text-foreground mt-8 mb-4">
-        Why Templates Prevent Lazy Logging
+        Why templates prevent lazy logging
       </h2>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        Without a template, journaling requires a creative decision for every entry: "What should
-        I write about this trade?" That friction is enough to make most traders skip entries when
-        they are tired, rushed, or emotionally drained — exactly the moments when logging matters
-        most.
+        Without a template, every entry starts with a decision: "What should I write about this
+        trade?" That small effort is enough to make you skip entries when you are tired, rushed, or
+        upset after a loss, and those are the trades you most need on record.
       </p>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        A template eliminates that decision. You open the form, fill in the fields, and close it.
-        There is no blank page staring back at you. The structure ensures you capture the same data
-        points every time, which means your analysis is comparing apples to apples. Inconsistent
-        logging creates inconsistent data, and inconsistent data produces misleading insights.
+        A template removes that decision. You open the form, fill in the fields, and close it.
+        Because every entry has the same fields, the entries can be compared with each other. Patchy
+        entries give patchy data: if the session is filled in on half your trades, a result by
+        session describes only that half.
       </p>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        Templates also reduce time per entry. Most traders report that a structured form takes 60-90
-        seconds to complete, compared to 5-10 minutes of freeform writing. Multiply that by 10
-        trades per day, and the template saves you nearly an hour of work. That efficiency makes the
-        difference between a journal you maintain for years and one you abandon after two weeks.
+        A form is also quicker than free writing. Picking a setup from a list and typing a price
+        takes seconds, while a paragraph about each trade takes minutes. Time a few of your own
+        entries both ways to see the difference, then multiply it by the number of trades you take
+        in a day. A journal that takes a few minutes a day is one you are more likely to still be
+        keeping next year.
       </p>
 
       <h2 className="text-2xl font-semibold text-foreground mt-8 mb-4">
         Using the template in TradeQut
       </h2>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        TradeQut's trade pane has every field discussed in this article. When you add a trade, it asks
+        TradeQut's trade pane follows this template. When you add a trade, it asks
         for the account, symbol, direction, entry and exit prices, stop loss, size, open and close
         times and fees, then the journal fields: strategy, session, mistakes, broken rules, a key
         lesson, notes and screenshots.
       </p>
       <p className="text-muted-foreground leading-relaxed mb-4">
-        The mistake and lesson fields are built directly into the trade form, making them first-class
-        data points rather than afterthoughts buried in a notes section. You can attach chart
+        Mistakes and the lesson are fields of their own on the trade form, so they can be counted
+        and grouped later, which text inside a notes box cannot. You can attach chart
         screenshots, add tags, and mark which of your{' '}
         <Link to="/blog/why-trading-rules-matter" className="text-primary underline underline-offset-4 hover:text-primary/80">
           trading rules
@@ -205,17 +213,21 @@ export default function TradingJournalTemplate() {
       </p>
       <p className="text-muted-foreground leading-relaxed mb-4">
         Strategies, sessions and mistakes come from pick lists you edit in Settings, so the same
-        value is spelled the same way every time and can be grouped later. For a full walkthrough of
-        the trade entry process, see the{' '}
+        value is spelled the same way every time and can be grouped later. For a walkthrough of
+        adding a trade, see the{' '}
         <Link to="/guide" className="text-primary underline underline-offset-4 hover:text-primary/80">
           TradeQut User Guide
         </Link>
         .
       </p>
       <p className="text-muted-foreground leading-relaxed mb-6">
-        The best template is one you will actually use. Start with the required fields, add context
-        fields as you see the value, and keep the mistake-and-lesson pair in every entry. Within a
-        month, you will have a dataset rich enough to reveal patterns you never knew existed.
+        Start with the required fields and the mistake and lesson pair, and add a context field
+        when a review raises a question it would answer. If you would rather keep the journal in a
+        spreadsheet, the{' '}
+        <Link to="/blog/trading-journal-excel-template" className="text-primary underline underline-offset-4 hover:text-primary/80">
+          trading journal Excel template
+        </Link>{' '}
+        has the columns and formulas.
       </p>
     </>
   );

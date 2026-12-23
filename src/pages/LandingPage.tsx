@@ -6,7 +6,7 @@ import { PublicLayout } from '@/components/public/PublicLayout';
 import { PricingTable } from '@/components/public/PricingTable';
 import { Button } from '@/components/ui/button';
 import { LANDING_PAGE_SCHEMA, faqSchema } from '@/config/seo';
-import { IMPORT_SOURCES, PRODUCT_FAQ, TRIAL_DAYS, TRIAL_END_FAQ, type FaqItem } from '@/content/product-facts';
+import { FILE_IMPORT_SOURCES, PRODUCT_FAQ, TRIAL_DAYS, TRIAL_END_FAQ, type FaqItem } from '@/content/product-facts';
 import { HEADLINE_PARTS } from '@/components/showcase/copy';
 import { Eyebrow } from '@/components/showcase/Eyebrow';
 import { SampleDataChip } from '@/components/showcase/SampleDataChip';
@@ -48,7 +48,7 @@ const LANDING_FAQ: FaqItem[] = [
   ...PRODUCT_FAQ,
   {
     question: 'Do I need to connect my broker account?',
-    answer: 'No. You download the trade file from your broker or MetaTrader and upload it. TradeQut never asks for your broker login. Automatic sync is planned, not available.',
+    answer: 'No. You download the trade file from your broker or MetaTrader and upload it. For MetaTrader, cTrader, Quantower and NinjaTrader you can instead install a free read-only add-on that sends closed trades with an API key (Pro and the free trial). TradeQut never asks for your broker login.',
   },
   TRIAL_END_FAQ,
   {
@@ -90,8 +90,8 @@ function LandingBody() {
         </div>
         <div className="lp-hero__copy">
           <p className="lp-lead">
-            Import your broker or MetaTrader file, journal each trade, and see what your habits and broken rules cost, net of
-            fees. Each finding says how far it can be trusted.
+            For forex, F&amp;O, stock and crypto traders: import your MetaTrader or broker file, journal each trade, and see what
+            your habits and broken rules cost, net of fees. Each finding says how far it can be trusted.
           </p>
           <div className="lp-cta-row">
             <Button size="lg" asChild className="lp-cta">
@@ -133,11 +133,17 @@ function LandingBody() {
         <div className="lp-wrap lp-import__grid">
           <h2 id="import-heading">Import from your broker</h2>
           <ul className="lp-chips">
-            {IMPORT_SOURCES.map((s) => (
+            {FILE_IMPORT_SOURCES.map((s) => (
               <li key={s.id}>{s.id === 'generic_csv' ? 'Any CSV' : s.name}</li>
             ))}
           </ul>
-          <p className="lp-small">File import today. Automatic sync is planned.</p>
+          <p className="lp-small">
+            Import a file, or sync MetaTrader, cTrader, Quantower and NinjaTrader with a free{' '}
+            <Link to="/sync" className="lp-link" style={{ display: 'inline', fontSize: 13 }}>
+              read-only add-on
+            </Link>
+            .
+          </p>
         </div>
       </section>
 
@@ -224,7 +230,7 @@ function LandingBody() {
                 Pricing
               </h2>
             </div>
-            <p>Monthly or yearly, in USD or INR.</p>
+            <p>The trial needs no card and nothing is charged when it ends. Pro is monthly or yearly, in USD or INR.</p>
           </div>
           <PricingTable headingLevel={3} />
           <div className="lp-pricing__links">

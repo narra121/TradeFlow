@@ -12,6 +12,7 @@ vi.mock('@/components/profile', () => ({
 vi.mock('@/components/settings/PreferencesSection', () => ({ PreferencesSection: () => <p>preferences-section</p> }));
 vi.mock('@/components/settings/OptionsSection', () => ({ OptionsSection: () => <p>options-section</p> }));
 vi.mock('@/components/settings/NotificationsSection', () => ({ NotificationsSection: () => <p>notifications-section</p> }));
+vi.mock('@/components/settings/ConnectionsSection', () => ({ ConnectionsSection: () => <p>connections-section</p> }));
 vi.mock('@/components/billing/BillingView', () => ({ BillingView: () => <p>billing-section</p> }));
 const chrome = vi.hoisted(() => ({ statement: '' }));
 vi.mock('@/components/shell/chrome', () => ({ usePageChrome: (c: { statement: string }) => void (chrome.statement = c.statement) }));
@@ -44,6 +45,7 @@ describe('SettingsView', () => {
     ['preferences', 'preferences-section'],
     ['options', 'options-section'],
     ['notifications', 'notifications-section'],
+    ['connections', 'connections-section'],
     ['data', 'data-section'],
     ['billing', 'billing-section'],
   ])('/app/settings/%s renders its section with aria-current in the list', (path, text) => {

@@ -104,9 +104,9 @@ export function CalendarView() {
   const metric = parseMetric(params.get('metric'), view === 'year' ? yearMixed : model.mixed);
 
   // With no `month` in the URL the page opens on the newest trade's month when the current month is empty.
+  // A week link already names its month, so it is left alone.
   const monthParam = params.get('month');
-  // A week link already names its month, so it is never moved to the newest trade's month.
-  const weekLink = view === 'week' ? params.get('week') : null;
+  const weekLink = view === 'week' && !!params.get('week');
   useEffect(() => {
     if (monthParam || weekLink || everything.isLoading || !newestMonth) return;
     const hasCurrent = everything.trades.some((t) => tradeDayKey(t).startsWith(monthKey(appToday())));

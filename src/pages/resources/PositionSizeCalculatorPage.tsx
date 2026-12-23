@@ -27,6 +27,7 @@ import {
   type RiskBasis,
 } from '@/lib/positionSize';
 import { cn } from '@/lib/utils';
+import { RBI_SOURCES, RbiAlertNote } from '@/content/components/RbiAlertNote';
 
 const PATH = '/resources/position-size';
 const NAME = 'Position size calculator';
@@ -63,6 +64,7 @@ const SOURCES = [
     url: 'https://www.axi.com/int/trade/cfds/commodities/precious-metals/xau-usd',
     checked: CHECKED,
   },
+  ...RBI_SOURCES,
 ];
 
 type Mode = 'forex' | 'price';
@@ -325,7 +327,7 @@ export function PositionSizeCalculatorPage() {
       <Crumbs parent={{ path: '/resources', label: 'Resources' }} current={NAME} />
 
       <h1 className="mb-2 text-[32px] font-semibold leading-tight text-foreground sm:text-[40px]">Position size calculator for forex, stocks and F&amp;O</h1>
-      <p className="mb-6 text-base text-foreground-soft">Lots, shares or contracts from the money you are prepared to lose at your stop.</p>
+      <p className="mb-6 text-base text-foreground-soft">You get the lots, shares or contracts to trade in forex, gold, stocks or F&amp;O so that the loss at your stop is no more than the money you are prepared to lose.</p>
 
       <div className="max-w-[72ch]">
         <ShortAnswer>
@@ -665,12 +667,14 @@ export function PositionSizeCalculatorPage() {
 
         <H2>Check the size you actually traded</H2>
         <P>
-          The calculator plans one trade; the stop you really used and the loss you really took are in your trade history. In TradeQut&apos;s Analytics
+          The calculator plans one trade; the stop you used and the loss you took are in your trade history. In TradeQut&apos;s Analytics
           the Risk tab shows the money at the stop on each trade that has a stop loss, with its share of the balance, and the losing trades that ended
           beyond the stop. See the <A to="/forex-trading-journal">forex trading journal</A> and <A to="/fo-trading-journal">F&amp;O trading journal</A>{' '}
           pages for what is recorded. To plan the target, use the <A to="/resources/risk-reward">risk-reward calculator</A>; to see how the risk per trade
           changes the chance of a deep drawdown, the <A to="/resources/risk-of-ruin-calculator">risk of ruin calculator</A>.
         </P>
+
+        <RbiAlertNote />
 
         <Faq items={FAQ} />
         <Sources items={SOURCES} />
@@ -678,7 +682,7 @@ export function PositionSizeCalculatorPage() {
           Educational calculator. It does arithmetic on the numbers you enter and does not know your broker&apos;s contract, charges or margin. TradeQut is a
           journaling and analytics tool, not an investment adviser or research analyst (in India, not a SEBI-registered investment adviser), and nothing
           here is a recommendation to buy or sell any currency, security or contract. Lot sizes and specifications change; check them with your broker or
-          the exchange before trading.
+          the exchange before trading. RoboMarkets and Axi are cited only for their published contract specifications; TradeQut recommends no broker.
         </Disclaimer>
         <SignupCta />
       </div>

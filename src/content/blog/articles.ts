@@ -28,11 +28,11 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'how-to-keep-trading-journal',
     title: 'How to keep a trading journal: the complete guide',
     description:
-      'Learn why a trading journal is essential for trading success and how to build one that actually improves your performance.',
+      'How to keep a trading journal: the fields to record on every trade, how to make logging a habit, and a fixed weekly time to read the entries back.',
     tags: ['beginner', 'journaling', 'discipline'],
     publishedAt: '2026-04-20',
     readingTime: 8,
-    updatedAt: '2026-11-12',
+    updatedAt: '2026-12-05',
     summary:
       'A trading journal records every trade with its numbers and the reasoning behind it, so you can measure what works. Record entry, exit, size, stop, fees, strategy, mistakes and a one-line lesson, and review the record every week.',
     faq: [
@@ -44,7 +44,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         question: 'How often should I review my trading journal?',
         answer:
-          'Once a week is enough for most traders: look at the week\'s numbers, the worst trades and the rules you broke, and pick one thing to change. A monthly review checks whether the change helped.',
+          'Once a week, at a fixed time such as Sunday evening. Look at the week\'s numbers, the worst trades and the rules you broke, and pick one thing to change.',
       },
     ],
     content: () => import('./how-to-keep-trading-journal'),
@@ -53,23 +53,28 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'trading-journal-template',
     title: 'Trading journal template: what every entry should include',
     description:
-      'The essential fields and optional context every trade entry needs. Stop guessing what to log — use this template.',
+      'A trading journal template: the fields every trade entry needs, optional context such as setup, session and mood, and the mistake and lesson pair.',
     tags: ['beginner', 'journaling', 'template'],
     publishedAt: '2026-04-21',
     readingTime: 6,
-    updatedAt: '2026-11-12',
+    updatedAt: '2026-12-06',
     summary:
-      'A good trading journal template has required fields for the numbers (symbol, direction, prices, size, stop, fees, times) and a few context fields (strategy, session, market condition), plus a mistake field and a lesson field on every entry.',
+      'A good trading journal template has required fields for the numbers (symbol, direction, prices, size, stop, fees, times), a few context fields (strategy, session, market condition), and a mistake and lesson pair that you fill in on every entry, winning trades included.',
     faq: [
       {
         question: 'What are the essential fields in a trading journal template?',
         answer:
-          'Symbol, direction, entry and exit price, position size, stop loss, fees, open and close time, strategy, and a field for mistakes and the lesson learned.',
+          'Every entry needs the symbol, direction, entry and exit price, position size, date and time, and the result. Add the stop loss and fees if you trade with a stop, then the strategy and a mistake and lesson pair.',
       },
       {
         question: 'Why use a template instead of free-form notes?',
         answer:
           'The same fields on every trade let you group and compare trades later, for example the win rate of one strategy or the cost of one mistake. Free-form notes cannot be counted.',
+      },
+      {
+        question: 'Should I fill in the mistake field on winning trades?',
+        answer:
+          'Yes. A trade can make money and still break your plan, and the P&L will not show that. Leave the mistake blank only when there was none, so that a filled field always means something.',
       },
     ],
     content: () => import('./trading-journal-template'),
@@ -78,9 +83,10 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'mistakes-new-traders-make',
     title: '5 mistakes new traders make (and how a journal fixes them)',
     description:
-      'Revenge trading, overtrading, no plan, ignoring risk, and never reviewing. Here is how journaling solves each one.',
+      '5 mistakes new traders make (revenge trading, overtrading, no plan, ignoring risk, never reviewing) and what to log in a journal to spot each one.',
     tags: ['beginner', 'psychology', 'mistakes'],
     publishedAt: '2026-04-22',
+    updatedAt: '2026-12-05',
     readingTime: 7,
     summary:
       'Five mistakes cost new traders most: revenge trading, overtrading, trading without a plan, ignoring risk per trade and never reviewing. A journal makes each one visible because it shows when the mistake happened and what it cost.',
@@ -88,12 +94,12 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         question: 'What is revenge trading?',
         answer:
-          'Taking an impulsive trade to win back a loss, usually larger and with less preparation than normal. Journals often show these trades clustered right after a losing trade.',
+          'Revenge trading is taking an impulsive trade to win back a loss, usually larger and with less preparation than normal. In a journal that records entry times and emotional state, these trades stand out: opened minutes after a loss, often larger than usual and marked frustrated or angry.',
       },
       {
         question: 'How does a journal help stop overtrading?',
         answer:
-          'Counting trades per day next to the daily result shows whether extra trades add or remove money. A maximum-trades limit is easy to check against that count.',
+          'Number each day\'s trades in the order you took them and compare the groups. If the first few trades of the day make money on average and the later ones lose, the point where results turn negative is your daily trade limit, and the journal shows whether you keep it.',
       },
     ],
     content: () => import('./mistakes-new-traders-make'),
@@ -102,23 +108,23 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'how-to-review-trades',
     title: 'How to review your trades: a weekly routine',
     description:
-      'A systematic weekly review process that helps you spot patterns, fix mistakes, and track progress over time.',
+      'How to review your trades each week in 20 to 30 minutes: a six-step checklist for your numbers, biggest win and loss, broken rules and repeat mistakes.',
     tags: ['beginner', 'review', 'routine'],
     publishedAt: '2026-04-23',
     readingTime: 6,
-    updatedAt: '2026-11-12',
+    updatedAt: '2026-12-05',
     summary:
       'A weekly review takes 20 to 30 minutes: check the week\'s net P&L, win rate and broken rules, study the best and the worst trade, look for one repeating pattern, and choose one change for next week.',
     faq: [
       {
         question: 'Why review trades weekly rather than daily?',
         answer:
-          'A week has enough trades to show a pattern while it is still fresh. Daily reviews react to noise; monthly reviews alone come too late to fix a habit.',
+          'A week holds enough trades to show a pattern, and you still remember taking them. One day is too small a sample: two or three trades swing the day\'s win rate, so acting on it means changing your method because of a handful of trades.',
       },
       {
         question: 'What should I look for in a trade review?',
         answer:
-          'Repeated mistakes, rules broken under pressure, the hours and strategies where you lose, and whether losses stayed within your planned risk.',
+          'Look for mistakes that repeat, rules you broke under pressure, the hours and setups where you lose, and losses bigger than the amount you planned to risk. Then choose one thing to work on next week.',
       },
     ],
     content: () => import('./how-to-review-trades'),
@@ -143,7 +149,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         question: 'How many trades do I need before the analytics mean anything?',
         answer:
-          'Around 20 trades give a first picture; segment figures with only a handful of trades should be read with care. Each figure shows its trade count.',
+          'About 20 trades give a first picture in Analytics. Every breakdown shows its number of trades: a segment with six trades says very little, so note what you see but do not change how you trade on a small sample.',
       },
     ],
     content: () => import('./getting-started-tradequt'),
@@ -152,9 +158,10 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'win-rate-vs-profit-factor',
     title: 'Win rate vs profit factor: which matters more?',
     description:
-      'A deep dive into two critical trading metrics with math, examples, and scenarios showing why profit factor often matters more.',
+      'Win rate vs profit factor: how an 80% win rate can lose money, how 35% can make it, and why profit factor is the one to track if you track only one.',
     tags: ['analytics', 'metrics', 'intermediate'],
     publishedAt: '2026-04-25',
+    updatedAt: '2026-12-06',
     readingTime: 8,
     summary:
       'Win rate is the share of trades that make money; profit factor is gross profit divided by gross loss. A high win rate can still lose money if losses are larger than wins, so profit factor (above 1.0 after fees) says more about profitability.',
@@ -162,7 +169,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         question: 'What is a good profit factor?',
         answer:
-          'Above 1.0 means gross profits exceed gross losses. Many traders treat 1.5 or more, after fees and over a large sample, as a sign of a robust edge.',
+          'Any profit factor above 1.0 after commissions, slippage and fees means the strategy makes money, and at 1.5 the winners bring in one and a half times what the losers cost. Check the number of trades behind it: with only a few losing trades, one large win or loss moves the ratio a long way.',
       },
       {
         question: 'Can a strategy with a 40% win rate be profitable?',
@@ -187,7 +194,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         question: 'What is the risk-reward ratio in trading?',
         answer:
-          'The comparison between what a trade loses if the stop loss is hit and what it makes if the take profit is hit, written risk : reward with the risk as 1. A stop 10 points from the entry and a target 20 points away is 1 : 2.',
+          'The risk-reward ratio compares what a trade loses if the stop loss is hit with what it makes if the take profit is hit. It is written risk : reward with the risk as 1, so a stop 10 points from the entry and a target 20 points away is 1 : 2.',
       },
       {
         question: 'What is the formula for risk-reward ratio?',
@@ -202,7 +209,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         question: 'Is a higher risk-reward ratio always better?',
         answer:
-          'No. A target further away raises the ratio but is reached less often. If price moved randomly with no drift, the chance of reaching the target first would equal the break-even win rate at every ratio, so the ratio alone adds nothing; what matters is a win rate above the break-even for the ratio traded.',
+          'No. A target further away raises the ratio but is reached less often. If price moved randomly with no drift, the chance of reaching the target first would equal the break-even win rate at every ratio, so the ratio alone creates no edge. A strategy makes money when its win rate is above the break-even rate for the ratio it trades.',
       },
     ],
     howTo: {
@@ -221,22 +228,28 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'track-reduce-drawdown',
     title: 'How to track and reduce your maximum drawdown',
     description:
-      'Understand drawdown types, the math of recovery, and practical strategies to protect your trading account.',
+      'Track and reduce your maximum drawdown: the three types, the gain each loss needs to recover, prop firm limits and five measures that keep drawdown small.',
     tags: ['analytics', 'risk-management', 'drawdown'],
     publishedAt: '2026-04-27',
+    updatedAt: '2026-12-06',
     readingTime: 7,
     summary:
       'Drawdown is the fall from an equity peak to a later low. Recovery is not symmetrical: a 20% drawdown needs a 25% gain and a 50% drawdown needs 100%. Fixed risk per trade, loss limits and reviewing what caused each drawdown keep it small.',
     faq: [
       {
-        question: 'How is maximum drawdown calculated?',
+        question: 'How do you calculate maximum drawdown?',
         answer:
           'Track the running peak of your equity; drawdown at any point is (peak − current equity) ÷ peak. The largest value over the period is the maximum drawdown.',
       },
       {
         question: 'Why does a larger drawdown take so much longer to recover?',
         answer:
-          'The gain needed is drawdown ÷ (1 − drawdown). After losing 30% you need about 43% to get back to the peak.',
+          'Because the gain is earned on a smaller balance. The gain needed is drawdown ÷ (1 − drawdown), so after losing 30% you need about 43% to get back to the peak.',
+      },
+      {
+        question: 'How can I reduce drawdown in trading?',
+        answer:
+          'Risk a fixed small share of the account on each trade, set a daily loss limit and stop for the day when you reach it, cut position size after losses, and take a break after a losing streak. Avoid positions that move together, and use the journal to see which trades and broken rules caused each drawdown.',
       },
     ],
     content: () => import('./track-reduce-drawdown'),
@@ -245,9 +258,10 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'trading-metrics-that-matter',
     title: 'Trading metrics that actually matter: beyond win rate',
     description:
-      'Expectancy, Sharpe ratio, profit factor, average R-multiple — the metrics serious traders track and why.',
+      'Trading metrics beyond win rate: expectancy, profit factor, R-multiple, Sharpe ratio, streaks and time-based results, with formulas and worked examples.',
     tags: ['analytics', 'metrics', 'advanced'],
     publishedAt: '2026-04-28',
+    updatedAt: '2026-12-06',
     readingTime: 9,
     summary:
       'Win rate alone says little. Expectancy, profit factor, average R, maximum drawdown, the longest losing streak and results by time of day together show whether a strategy makes money and how hard it is to trade.',
@@ -255,12 +269,22 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         question: 'What is trading expectancy?',
         answer:
-          'The average amount you can expect to win or lose per trade: (win rate × average win) − (loss rate × average loss). Measured in R, it is comparable across instruments.',
+          'Trading expectancy is the average amount you make or lose per trade: (win rate × average win) − (loss rate × average loss). Measured in R, it is comparable across instruments and account sizes.',
       },
       {
         question: 'Which trading metrics matter most for a beginner?',
         answer:
-          'Start with expectancy and profit factor, both after fees. Add maximum drawdown and the longest losing streak to know how much pain the strategy brings.',
+          'Start with expectancy and profit factor, both after fees, because they show whether the strategy makes money. Then add maximum drawdown and the longest losing streak, which show how deep the bad stretches get.',
+      },
+      {
+        question: 'What is a good Sharpe ratio for a trader?',
+        answer:
+          'The usual benchmarks, above 1.0 solid and above 2.0 very good, apply to the annualized ratio that funds publish, worked out from daily or monthly returns. A Sharpe ratio from per-trade returns comes out much smaller, so compare it with your own earlier months instead.',
+      },
+      {
+        question: 'How many losses in a row should I expect?',
+        answer:
+          'At a 60% win rate, a run of 8 to 10 losses can appear somewhere in a few thousand trades, because each trade is independent of the one before. Plan for your own longest losing run: multiply it by your risk per trade, so 7 losses at 2% each is a drawdown of about 14%.',
       },
     ],
     content: () => import('./trading-metrics-that-matter'),
@@ -269,23 +293,28 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'build-trading-plan',
     title: 'How to build a trading plan that works',
     description:
-      'Entry/exit criteria, risk rules, position sizing, daily limits, and a pre-market routine that keeps you disciplined.',
+      'How to build a trading plan: the seven parts, from entry and exit criteria and risk per trade to daily limits and reviews, and how to check you follow it.',
     tags: ['strategy', 'planning', 'discipline'],
     publishedAt: '2026-04-29',
     readingTime: 8,
-    updatedAt: '2026-11-12',
+    updatedAt: '2026-12-05',
     summary:
-      'A trading plan writes down what you trade, when, how you enter and exit, how much you risk per trade, your daily loss limit and how you review. Tracking where reality differs from the plan is what makes it useful.',
+      'A trading plan writes down what you trade, when, how you enter and exit, how much you risk per trade, your daily loss limit and how you review. Tag each trade as following the plan or breaking it, and the record shows where you leave the plan and what that costs.',
     faq: [
       {
         question: 'What should a trading plan include?',
         answer:
-          'Markets and instruments, trading hours, entry and exit criteria, risk per trade, daily and weekly loss limits, a pre-market routine and a review schedule.',
+          'A trading plan should name the instruments and hours you trade, your entry and exit criteria, risk per trade, how you size positions, daily and weekly limits, a pre-market routine and a review schedule.',
       },
       {
         question: 'How often should a trading plan change?',
         answer:
-          'Only after a review with enough trades to show a pattern, usually monthly. Change one rule at a time so you can see its effect.',
+          'Only at a scheduled review, never during a live session or straight after a losing streak. Change one rule at a time and keep a dated note of each change, so you can tell which changes helped.',
+      },
+      {
+        question: 'What is the difference between a trading plan and a trading strategy?',
+        answer:
+          'A strategy tells you when to buy and sell. A trading plan includes the strategy and also sets how much you risk per trade, when you stop for the day and how you review, written down before the market opens.',
       },
     ],
     content: () => import('./build-trading-plan'),
@@ -294,22 +323,28 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'trading-psychology-managing-emotions',
     title: 'Trading psychology: managing emotions with data',
     description:
-      'How objective trading data counters the fear/greed cycle and helps you make rational decisions under pressure.',
+      'Trading psychology with a journal: spot tilt, score your emotional state from 1 to 5 on each trade, and compare results by score to decide when to stop.',
     tags: ['psychology', 'emotions', 'journaling'],
     publishedAt: '2026-04-30',
+    updatedAt: '2026-12-06',
     readingTime: 7,
     summary:
-      'Fear and greed show up in your trades as patterns: revenge trades after losses, oversized trades after wins, early exits. Recording what happened on each trade and comparing results by situation turns feelings into data you can act on.',
+      'Fear and greed show up in your trades as patterns: revenge trades after losses, oversized trades after wins, early exits. Score your emotional state on each trade and compare results by score; if trades taken anxious or frustrated do worse than calm ones, you have a measured reason to stop trading when you feel that way.',
     faq: [
       {
         question: 'What is tilt in trading?',
         answer:
-          'A state of emotional escalation, usually after a loss or a streak, in which a trader abandons the plan: larger size, more trades, moved stops.',
+          'Tilt is a state in which emotion takes over and you stop trading by your rules, usually after a painful loss or a string of losses. It shows up as larger positions, more trades and stop losses ignored or removed.',
       },
       {
         question: 'How can a journal help with trading psychology?',
         answer:
-          'It shows when emotional mistakes happen and what they cost, for example how trades taken right after a loss perform. Rules such as a cool-down after two losses can then be checked.',
+          'A journal shows when emotional mistakes happen and what they cost, for example how trades taken right after a loss perform. Rules such as a cool-down after two losses can then be checked.',
+      },
+      {
+        question: 'How do I stop revenge trading?',
+        answer:
+          'Decide the rule in advance, such as stopping for the session after two losses in a row, so you do not have to decide while you are upset. Learn your early signs, like anger at the market or the urge to re-enter straight after a loss, and record an emotional state score on each trade so the journal shows what those trades cost.',
       },
     ],
     content: () => import('./trading-psychology-managing-emotions'),
@@ -318,23 +353,23 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'why-trading-rules-matter',
     title: 'Why trading rules matter more than trading signals',
     description:
-      'Signals tell you what to trade. Rules tell you how to trade. Here is why the latter determines your success.',
+      'Why trading rules matter more than signals: how rules keep each trade the same, five example rules to adapt, and how to track compliance in a journal.',
     tags: ['strategy', 'rules', 'discipline'],
     publishedAt: '2026-05-01',
     readingTime: 6,
-    updatedAt: '2026-11-12',
+    updatedAt: '2026-12-06',
     summary:
-      'Signals change with the market; rules decide how you behave in every market. Writing five or so checkable rules, marking which ones each trade broke, and comparing results with and without breaks shows which rules earn their place.',
+      'A trading signal tells you what the market is doing; a trading rule sets what you are allowed to do in response, such as how many trades you take in a day or how much you risk on one. Write five or so rules you can check, mark which ones each trade broke, and compare results with and without breaks to see which rules earn their place.',
     faq: [
       {
         question: 'What are examples of good trading rules?',
         answer:
-          'Risk a fixed share of the account per trade, set the stop loss before entry, stop after a daily loss limit, no new trade after two losses in a row, and no trading around major news unless planned.',
+          'Examples are a maximum of 3 trades per day, no trading after 2 losses in a row, a minimum 1:2 risk-to-reward ratio, no position risking more than 2% of the account, and no trading during major news releases. Treat the numbers as starting points and set your own from your journal.',
       },
       {
         question: 'How do I know whether my rules work?',
         answer:
-          'Split your trades into those that broke a rule and those that did not, and compare win rate, net P&L and drawdown. Your own data answers it.',
+          'Split your trades into those that followed every rule and those that broke at least one, and compare win rate, average P&L and drawdown. If the rule-following group does better, the rules are earning their place; if breaking one rule costs nothing over several months, loosen or drop that rule.',
       },
     ],
     content: () => import('./why-trading-rules-matter'),
@@ -347,7 +382,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ['forex', 'journaling', 'market-specific'],
     publishedAt: '2026-05-02',
     readingTime: 7,
-    updatedAt: '2026-11-12',
+    updatedAt: '2026-12-06',
     summary:
       'A forex journal needs fields a stock journal does not: P&L in pips and in money, the session (London, New York, Tokyo, Sydney), commission and swap, the spread at entry and major news events.',
     faq: [
@@ -359,7 +394,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         question: 'Which forex session is best to trade?',
         answer:
-          'It depends on the pair and your strategy; a journal answers it for you by grouping your own results by session and hour.',
+          'It depends on the pair and your strategy. The London and New York overlap, about 13:00 to 17:00 UTC, is usually the most active window, with the highest volume and tightest spreads on major pairs. Group your own results by session and hour to see which one suits you.',
       },
     ],
     content: () => import('./forex-trading-journal'),
@@ -371,6 +406,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Time-of-day analysis, overtrading detection, scalping metrics, and daily P&L limits for day traders.',
     tags: ['day-trading', 'journaling', 'market-specific'],
     publishedAt: '2026-05-03',
+    updatedAt: '2026-12-05',
     readingTime: 7,
     summary:
       'Day traders should track time of day, trades per day, slippage, and results against a daily loss limit. These show overtrading and the hours that cost money, which a trade-by-trade view hides.',
@@ -383,7 +419,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         question: 'What daily loss limit should a day trader use?',
         answer:
-          'A common approach is a fixed share of the account, small enough that hitting it several days in a row does not end the account. Record when you hit it and whether you stopped.',
+          'A common guideline is 2 to 3 times your average winning trade, or 1 to 2% of the account: small enough that hitting it several days in a row does not end the account. Stop for the day when you reach it, and record each day you hit it and whether you stopped.',
       },
     ],
     content: () => import('./day-trading-journal'),
@@ -392,22 +428,28 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'prop-trading-challenges',
     title: 'Prop trading challenges: how to pass with better journaling',
     description:
-      'FTMO, MFF, and TFT challenge rules, drawdown tracking, consistency requirements, and how journaling prevents failures.',
+      'Prop trading challenges: how daily and maximum drawdown limits work, how oversizing breaks them, and a daily journal checklist to stay inside them.',
     tags: ['prop-trading', 'challenges', 'discipline'],
     publishedAt: '2026-05-04',
+    updatedAt: '2026-12-06',
     readingTime: 8,
     summary:
-      'Prop-firm challenges fail most often on two rules: the daily loss limit and the maximum drawdown. A daily checklist, fixed risk per trade and a journal of how close each day came to the limits keep you inside them.',
+      'Two rules decide most prop-firm challenges: the daily loss limit and the maximum drawdown. Run a short daily checklist, risk a fixed small amount per trade, and log each trade as you close it, so you know how much of each limit is left before the next trade.',
     faq: [
       {
         question: 'What are the main rules of a prop-firm challenge?',
         answer:
-          'Usually a profit target, a daily loss limit, a maximum overall drawdown and sometimes a minimum number of trading days or a consistency rule. Each firm publishes its own; read them before you start.',
+          'Most challenges set a profit target, a daily loss limit and a maximum overall drawdown, and some add a minimum number of trading days or a consistency rule. Each firm publishes its own rules and changes them, so read its current rules page before you start.',
       },
       {
         question: 'How does a journal help pass a prop challenge?',
         answer:
-          'It shows how much of the daily and overall limits each day used and which mistakes caused the worst days, so you can cut risk before a limit is hit.',
+          'A journal shows how much of the daily and overall limits each day used and which mistakes caused the worst days, so you can cut risk before a limit is hit.',
+      },
+      {
+        question: 'How much should I risk per trade in a prop firm challenge?',
+        answer:
+          'Size each trade from the room left today, not from the account size. At 3% per trade two losses can reach a typical daily limit; at 0.5% it takes eight losses in a row to reach a 4% limit. If you have already lost 2% of a 5% daily limit, size the next trade against the 3% that is left.',
       },
     ],
     content: () => import('./prop-trading-challenges'),
@@ -416,23 +458,23 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: 'trading-analytics-find-edge',
     title: 'How to use trading analytics to find your edge',
     description:
-      'Equity curve analysis, hourly patterns, symbol performance, and session analysis to identify what works.',
+      'How to use trading analytics to find your edge: read your equity curve, then break results down by hour, weekday, symbol, session and strategy.',
     tags: ['analytics', 'advanced', 'edge'],
     publishedAt: '2026-05-05',
     readingTime: 9,
-    updatedAt: '2026-11-12',
+    updatedAt: '2026-12-06',
     summary:
       'An edge is a repeatable pattern with positive expectancy. Break your own results down by symbol, strategy, session, weekday and hour, check the number of trades behind each figure, and concentrate on the segments that hold up.',
     faq: [
       {
         question: 'What is a trading edge?',
         answer:
-          'A set of conditions in which your trades have positive expectancy after fees, over a sample large enough to trust.',
+          'A trading edge is a set of conditions in which your trades have positive expectancy after fees, over a sample large enough to trust.',
       },
       {
         question: 'How many trades do I need before trusting a pattern?',
         answer:
-          'There is no fixed number, but a segment with fewer than about 20 to 30 trades can easily be noise. Read the count beside every figure.',
+          'Plan on at least 100 trades taken the same way before you trust an edge, and read the trade count beside every breakdown. A symbol with five trades has shown you nothing yet, and a pattern built on a few dozen trades can disappear.',
       },
     ],
     content: () => import('./trading-analytics-find-edge'),
@@ -445,14 +487,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ['tradequt', 'import', 'practical'],
     publishedAt: '2026-05-06',
     readingTime: 5,
-    updatedAt: '2026-11-24',
+    updatedAt: '2026-12-06',
     summary:
-      'TradeQut imports trade files from Zerodha, Dhan, Upstox, Angel One, Groww, MetaTrader 4 and MetaTrader 5, or any CSV or Excel file with column matching, and reads screenshots with AI when there is no file. Every trade is reviewed before saving, duplicates are skipped, and Indian broker trades get estimated charges.',
+      'TradeQut imports trade files from Zerodha, Dhan, Upstox, Angel One, Groww, MetaTrader 4 and MetaTrader 5, or any CSV or Excel file with column matching, and reads screenshots with AI when there is no file. You review every trade before it is saved and trades already imported are skipped. Charges are estimated for Zerodha, Upstox, Angel One and Groww files and taken from the report for Dhan.',
     faq: [
       {
         question: 'Which brokers can TradeQut import from?',
         answer:
-          'Zerodha (tradebook and P&L statement), Dhan, Upstox, Angel One, Groww, MetaTrader 4 and MetaTrader 5, plus any broker through a CSV or Excel file where you match the columns.',
+          'TradeQut imports Zerodha (tradebook or Console P&L statement), Dhan, Upstox, Angel One, Groww, MetaTrader 4 and MetaTrader 5 files, and any other broker through a CSV or Excel file where you match the columns.',
       },
       {
         question: 'Does importing the same file twice create duplicate trades?',
@@ -462,7 +504,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         question: 'Does TradeQut connect to my broker automatically?',
         answer:
-          'No. You upload the file your broker gives you. Automatic broker sync is planned for Pro and is not available yet.',
+          'Not for most brokers: you upload the file your broker gives you. MetaTrader, cTrader, Quantower and NinjaTrader can sync on their own with a free read-only add-on and an API key, on Pro and the free trial (see /sync).',
       },
     ],
     content: () => import('./importing-trades-from-broker'),
@@ -474,7 +516,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Every charge on an F&O trade in India: the new STT rates from 1 April 2026 against the old, rates from Zerodha as of November 2026, and a worked net P&L example.',
     tags: ['india', 'charges', 'options', 'futures'],
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-12-05',
     readingTime: 8,
     summary:
       'An F&O trade pays brokerage, STT, exchange charges, a SEBI fee, GST and stamp duty. From 1 April 2026 STT is 0.05% on a futures sale (was 0.02%), 0.15% on an option sale (was 0.10%) and 0.15% on an exercised option (was 0.125%); delivery and intraday STT did not change. On a hypothetical option trade with a ₹1,000 gross gain, charges at Zerodha rates came to ₹72.83, leaving ₹927.17.',
@@ -496,7 +538,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         question: 'Do all brokers charge the same on F&O?',
         answer:
-          'Brokerage differs between brokers. STT, stamp duty, SEBI charges and exchange charges are set by the government, SEBI and the exchanges, so they are the same up to rounding, but check your broker for its exact figures.',
+          'No. Brokerage differs between brokers. STT, stamp duty, SEBI charges and exchange charges are set by the government, SEBI and the exchanges, so they are the same up to rounding, but check your broker for its exact figures.',
       },
     ],
     content: () => import('./fo-trading-charges-india'),
@@ -540,25 +582,45 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: 'best-free-trading-journal',
-    title: 'Free trading journal: what free plans really include in 2026',
+    title: 'Free trading journal: 7 that stay free, and the catch',
     description:
-      'Free trading journal plans compared on the limits that matter: monthly imports, accounts, asset classes and review tools. Read from vendor pages, November 2026.',
+      "Looking for a free trading journal? Seven stay free in December 2026. The catch with each (trade limits, stocks only, no imports), from 12 vendors' own pricing pages.",
     tags: ['comparison', 'journaling', 'free'],
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-14',
-    readingTime: 5,
+    updatedAt: '2026-12-06',
+    readingTime: 12,
     summary:
-      'A spreadsheet is free but manual. TradesViz Basic is free with 3,000 executions a month and one account. TradeQut has no free plan: a 14-day free trial with every Pro feature, then read-only without Pro. Test two tools with your own broker file before choosing.',
+      'As of December 2026, seven trading journals stay free, each with a catch. TradesViz Basic: 3,000 executions a month, one account, stocks only. Tradervue Basic: 30 trades a month. Trademetria Free: 30 orders a month. Kinfo: full history is paid. Myfxbook and FX Blue: account statistics, not notes. TradeNote: self-hosted. A spreadsheet is unlimited but manual. TraderSync, TradeZella, Edgewonk and TradeQut have no free plan; TradeQut has a 14-day free trial, then $4.99 a month.',
     faq: [
       {
         question: 'Is there a completely free trading journal?',
         answer:
-          'A spreadsheet is free without limits but needs manual work. TradesViz has a free plan with limits; TradeQut has a 14-day free trial and then needs Pro to add or edit trades. Limits change, so confirm on each vendor page.',
+          'Yes, with limits. A spreadsheet is free without limits but manual. TradesViz Basic (3,000 executions a month, stocks only), Tradervue Basic (30 trades a month), Trademetria Free (30 orders a month) and Kinfo have free plans. Myfxbook and FX Blue are free for trading-account statistics, and TradeNote is free if you host it yourself. Read on vendor pages on 5 December 2026.',
       },
       {
-        question: 'What should a free trading journal include?',
+        question: 'What is the best free trading journal app?',
         answer:
-          'At least manual trade entry, notes and tags, a calendar or equity view and win rate, profit factor and drawdown. Check monthly import and account limits.',
+          'It depends on what you trade. For stocks, TradesViz Basic has the largest stated monthly cap of the free plans: 3,000 executions a month on one account. For futures or forex with notes, Tradervue Basic and Trademetria Free allow 30 trades or orders a month. For MetaTrader account statistics, Myfxbook and FX Blue are free. Kinfo and TradesViz list iOS and Android apps.',
+      },
+      {
+        question: 'Is TradesViz free?',
+        answer:
+          'TradesViz has a free Basic plan that its pricing page calls free forever with no credit card required: 3,000 executions a month, one trading account and stocks only. Options, futures, forex and crypto need Pro or Platinum, which have a 7-day free trial (read 5 December 2026).',
+      },
+      {
+        question: 'Is Tradervue free?',
+        answer:
+          'Tradervue has a free Basic plan: up to 30 trades a month in stocks, options, futures and forex, with basic journaling and reporting. Broker Sync, multiple accounts and export to Excel start at Silver, $29.95 a month. The free plan is listed on the phone layout of its pricing page (read 5 December 2026).',
+      },
+      {
+        question: 'Is there a free trading journal for Indian traders?',
+        answer:
+          "For NSE F&O, the free option without a cap is a spreadsheet, such as TradeQut's free NSE F&O Excel template with estimated charges. TradesViz lists India as a supported market, but its free plan is stocks only. Trademetria Free takes Zerodha and Dhan files within 30 orders a month. TradeQut imports Zerodha, Dhan, Upstox, Angel One and Groww files in a 14-day free trial, then costs ₹499 a month.",
+      },
+      {
+        question: 'Is there a free trading journal for MT4 and MT5?',
+        answer:
+          'Myfxbook and FX Blue are free and read a MetaTrader account automatically, but they report account statistics, not per-trade notes. For a journal with notes, Tradervue and Trademetria both list MT4 and MT5 among their platforms and have free plans of 30 trades and 30 orders a month, and self-hosted TradeNote imports MetaTrader 5 files. TradeQut imports MT4 and MT5 reports during its 14-day free trial.',
       },
     ],
     content: () => import('./best-free-trading-journal'),
@@ -578,7 +640,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         question: 'Is there a free Excel template for NSE F&O trades?',
         answer:
-          'Yes. The workbook on this page has a Journal sheet that estimates brokerage, STT, exchange charge, SEBI fee, stamp duty and GST for each futures or options round trip, a Rates sheet with effective dates and sources, and a Summary sheet by setup and weekday. A CSV with the same columns is also available.',
+          'Yes. TradeQut\'s free NSE F&O workbook has a Journal sheet that estimates brokerage, STT, exchange charge, SEBI fee, stamp duty and GST for each futures or options round trip, a Rates sheet with effective dates and sources, and a Summary sheet by setup and weekday. A CSV with the same columns is also available.',
       },
       {
         question: 'How accurate are the charges in the F&O template?',
@@ -588,7 +650,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         question: 'What columns should a trading journal spreadsheet have?',
         answer:
-          'Date, symbol, setup, direction, entry, exit, quantity, fees, risk in money, net P&L, R multiple and a mistake tag.',
+          'One row per closed trade, with columns for date, symbol, setup, direction, entry, exit, quantity in units, fees, risk in money, net P&L, R multiple and a mistake tag.',
       },
       {
         question: 'How do I calculate profit factor in Excel?',
@@ -614,41 +676,51 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'The fields an options journal needs for Nifty and Bank Nifty trades: expiry, strike, structure, units, premium, charges, and the questions the data can answer.',
     tags: ['india', 'options', 'journaling'],
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-14',
+    updatedAt: '2026-12-06',
     readingTime: 5,
     summary:
       'An options journal should record underlying, expiry, strike, call or put, buy or sell, quantity in units, entry and exit premium, planned stop, structure, charges, setup and a mistake tag. With these you can compare expiry-day trades and option buyers versus sellers.',
     faq: [
       {
         question: 'Why record quantity in units instead of lots?',
-        answer: 'Exchanges revise lot sizes from time to time, so units keep old and new trades comparable.',
+        answer: 'Because exchanges revise lot sizes from time to time. A quantity in units stays comparable between old and new trades; compute lots when you need them.',
       },
       {
-        question: 'Is a spread one trade or two?',
-        answer: 'Record a spread as one trade with its legs, since the decision and the risk belong to the structure as a whole.',
+        question: 'Should I record an options spread as one trade or two?',
+        answer: 'One trade. Record a spread or a straddle as a single trade with its legs: you chose the structure and carry its risk as a whole, and logged separately one leg shows a loss you had planned for.',
+      },
+      {
+        question: 'What should an options trading journal include?',
+        answer:
+          'For each trade, record the underlying, expiry, strike, call or put, buy or sell, quantity in units, entry and exit premium, planned stop and target, structure, charges, setup and a mistake tag. Note the underlying\'s price at entry if you want to group trades by distance from the money.',
       },
     ],
     content: () => import('./options-trading-journal-india'),
   },
   {
     slug: 'mt5-trading-journal',
-    title: 'How to export MT5 trade history for a journal',
+    title: 'MT5 trading journal: how to export your trade history',
     description:
       'Export the MetaTrader 5 history report, check server time, commission and swap, and journal forex and prop-firm trades with the right fields.',
     tags: ['forex', 'mt5', 'prop-trading', 'import'],
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-24',
-    readingTime: 5,
+    updatedAt: '2026-12-06',
+    readingTime: 7,
     summary:
       "In MetaTrader 5 open the Toolbox History tab, choose a period, right-click and pick Report. Report times are in broker server time, and commission and swap are separate columns. Journal pair, stop, risk in money, session and your firm's loss limits.",
     faq: [
       {
         question: 'How do I export my MT5 trade history?',
-        answer: 'Open the Toolbox History tab, choose the period, right-click and select Report; MetaTrader 5 help describes the report as HTML.',
+        answer: 'Open the Toolbox History tab (View, then Toolbox, or Ctrl+T), choose the period, right-click inside the list and select Report. MetaTrader 5 help describes the report as HTML; some builds also offer XLSX.',
       },
       {
         question: 'Are MT5 report times in my local time zone?',
         answer: "No. They are in your broker's server time; convert them before analysing sessions or hours.",
+      },
+      {
+        question: 'Does the MT5 history report include commission and swap?',
+        answer:
+          'Yes, as separate columns. Net P&L is profit plus commission plus swap. A position closed in parts appears as several rows, so group them if you want one result per trade.',
       },
     ],
     content: () => import('./mt5-trading-journal'),
@@ -660,18 +732,23 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'What an R multiple is, how to compute it with a worked EURUSD example, and how to use R to compare trades, find rule breaks and size positions.',
     tags: ['metrics', 'risk', 'beginner'],
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-14',
-    readingTime: 4,
+    updatedAt: '2026-12-06',
+    readingTime: 5,
     summary:
       "1R is the amount you lose if your stop is hit. A trade's R multiple is its result divided by that planned risk, so a trade that makes 1.7 times its risk is +1.7R in any market or currency. Losses bigger than 1R show broken stop rules.",
     faq: [
       {
         question: 'What is 1R in trading?',
-        answer: 'The planned loss per trade if the stop is hit; results are then expressed as multiples of that amount.',
+        answer: 'One R is the amount you lose if your stop is hit: the distance from entry to stop times your position size, fixed when you enter. Every result is then stated as a multiple of that amount.',
       },
       {
         question: 'Can an R multiple be less than -1?',
-        answer: 'Yes, if you exit beyond your stop or slippage and fees add to the loss; a result below -1R is worth reviewing.',
+        answer: 'Yes. A loss bigger than 1R means you exited beyond your stop, price gapped through it, or slippage and fees added to the loss. Review the worst R values first, because they show where rules were broken.',
+      },
+      {
+        question: 'How do you calculate an R multiple?',
+        answer:
+          'Divide the trade\'s result by its planned risk. For a long trade that is (exit price − entry price) ÷ (entry price − stop price); for a short, (entry price − exit price) ÷ (stop price − entry price). Position size cancels out, so prices alone are enough.',
       },
     ],
     content: () => import('./r-multiple-explained'),
@@ -683,18 +760,18 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Expectancy = win rate × average win − loss rate × average loss. Worked examples in R, why 35% win rates can beat 50%, and the sample size you need.',
     tags: ['metrics', 'analytics'],
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-14',
-    readingTime: 4,
+    updatedAt: '2026-12-06',
+    readingTime: 5,
     summary:
       'Expectancy is the average result per trade: win rate times average win minus loss rate times average loss, ideally in R. A 40% win rate with 2R wins and 1R losses gives +0.2R per trade. Use at least 100 trades per setup before trusting it.',
     faq: [
       {
-        question: 'How is expectancy calculated?',
+        question: 'How do you calculate expectancy in trading?',
         answer: 'Multiply win rate by average win and subtract loss rate multiplied by average loss, or average the R of every trade.',
       },
       {
         question: 'How many trades do I need to trust expectancy?',
-        answer: 'At least about 100 trades per setup; fewer trades can swing the number widely.',
+        answer: 'At least 100 trades per setup, with expectancy computed for each setup separately. A figure from a few dozen trades can swing widely.',
       },
     ],
     content: () => import('./trading-expectancy-formula'),
@@ -706,8 +783,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Fixed-risk position sizing: decide the money to risk, then size from the stop distance. Worked examples for Indian shares and forex lots.',
     tags: ['risk', 'position-sizing', 'beginner'],
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-14',
-    readingTime: 4,
+    updatedAt: '2026-12-06',
+    readingTime: 5,
     summary:
       'Position size equals the money you will risk divided by the distance to your stop times the value per unit of price. With ₹5,00,000 and 1% risk, a ₹10 stop gives 500 shares; with $10,000 and 1% risk, a 20-pip stop gives 0.5 lots.',
     faq: [
@@ -729,7 +806,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Drawdown = (peak − current) ÷ peak. Worked example, the gain needed to recover from 10% to 50% drawdowns, and balance versus equity for prop-firm limits.',
     tags: ['risk', 'drawdown', 'metrics'],
     publishedAt: '2026-11-11',
-    updatedAt: '2026-11-14',
+    updatedAt: '2026-12-06',
     readingTime: 5,
     summary:
       'Drawdown is the fall from peak equity, as a percentage of the peak: from 1,10,000 to 99,000 is 10%. Recovering needs 1 ÷ (1 − drawdown) − 1, so 10% needs 11.1% and 50% needs 100%. Prop firms define their own limits, so use their rules.',
@@ -742,17 +819,22 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         question: 'What gain do I need to recover from a 20% drawdown?',
         answer: 'A 25% gain, because 1 ÷ (1 − 0.20) − 1 = 0.25.',
       },
+      {
+        question: 'What is the difference between balance and equity drawdown?',
+        answer:
+          'Equity includes open positions and balance does not, so a drawdown measured on equity can be deeper than one measured on balance. Prop firms set their own rules for which one they use, the reference point and the time zone that resets the day, so read your firm\'s current rules.',
+      },
     ],
     content: () => import('./trading-drawdown-calculation'),
   },
   {
     slug: 'mtm-vs-realised-pnl-futures-options',
-    title: 'MTM vs realised P&L in futures and options',
+    title: 'Mark to market (MTM) vs realised P&L in F&O, worked example',
     description:
       'One futures position shown three ways: P&L from entry, daily mark-to-market and realised P&L at exit. A worked example and a calculator whose totals reconcile.',
     tags: ['india', 'futures', 'options', 'metrics'],
     publishedAt: '2026-11-15',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-05',
     readingTime: 6,
     summary:
       'Futures are marked to market every day: each day’s credit or debit is the change from the previous settlement price, so daily figures look nothing like the P&L from your entry price. Their running total matches it, and the last total equals the realised P&L. Option premium settles on the trade instead.',
@@ -795,12 +877,12 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: 'gtt-order-charges',
-    title: 'GTT order charges by broker: fees, validity and limits',
+    title: 'GTT order charges: Zerodha, Groww, Upstox and 7 more brokers',
     description:
       'What Zerodha, Groww, Upstox, Angel One, Kotak Neo, ICICI Direct, Fyers, mStock, Dhan and 5paisa charge to place a GTT, what applies when it triggers, and its validity, from each broker’s pages.',
     tags: ['india', 'charges'],
     publishedAt: '2026-11-21',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-12-05',
     readingTime: 10,
     summary:
       'A GTT (good till triggered) order is held by your broker until the price reaches your trigger, then sent to the exchange as an order; it lasts up to a year at all ten brokers checked. Seven of the ten say placing one costs nothing extra (Angel One “usually”, ICICI Direct “typically”) and that their standard charges apply when it executes; Kotak Neo adds a ₹10 minimum for dealer-placed GTTs executed from T+1, and Dhan and 5paisa do not state charges.',
@@ -845,7 +927,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Price and open interest together: long build-up, short build-up, long unwinding and short covering in one table, the option-chain versions, worked examples and what each one cannot tell you.',
     tags: ['india', 'futures', 'options'],
     publishedAt: '2026-11-22',
-    updatedAt: '2026-11-22',
+    updatedAt: '2026-12-05',
     readingTime: 11,
     summary:
       'Long build-up, short build-up, long unwinding and short covering describe how a contract’s price and open interest moved together over the same period: price up with open interest up is a long build-up, price down with it up a short build-up, price down with it down long unwinding, and price up with it down short covering. They say which positions opened or closed, not what the price does next, and in an option chain the same four labels apply to each strike’s own premium.',

@@ -5,7 +5,12 @@ export default function MtmVsRealisedPnlFuturesOptions() {
   return (
     <>
       <P>
-        One futures position can show three different profit and loss figures: the P&amp;L on your broker&apos;s positions
+        Mark to market (MTM) means valuing an open position at the latest settlement price instead of the price you
+        traded at. On NSE futures it happens every day: at each day-end an open position is marked to market at that
+        day&apos;s settlement price, and the change from the previous settlement is settled as the day&apos;s profit or loss.
+      </P>
+      <P>
+        That daily mark to market accounting is why one futures position can show three different profit and loss figures: the P&amp;L on your broker&apos;s positions
         page, the credit or debit for the day on the funds page, and the realised P&amp;L once you close. They measure the
         same trade from different starting points. Added up they agree; day by day they do not.
       </P>
@@ -121,7 +126,7 @@ export default function MtmVsRealisedPnlFuturesOptions() {
       <P>
         TradeQut turns the fills in an imported tradebook into round trips: buys and sells of the same contract are matched
         first in, first out, from flat to flat, and each closed round trip carries its entry price, exit price and gross
-        P&amp;L; for Indian brokers it also carries estimated charges (see{' '}
+        P&amp;L; for Indian brokers it also carries the charges, read from the Dhan report and estimated for the others (see{' '}
         <A to="/blog/fo-trading-charges-india">F&amp;O charges in India</A>). That is realised P&amp;L per round trip. A
         tradebook has no settlement prices, so the import records no daily MTM, and positions still open at the end of the
         file are skipped. For a futures position held over several days, the round trip&apos;s gross P&amp;L is the sum of

@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ContentPageShell } from '@/components/content/ContentPageShell';
-import { A, Callout, Disclaimer, Faq, H2, P, RelatedLinks, ShortAnswer, SignupCta, Sources, Table } from '@/content/components/ArticleParts';
+import { A, Callout, Disclaimer, Faq, H2, OL, P, RelatedLinks, ShortAnswer, SignupCta, Sources, Table } from '@/content/components/ArticleParts';
 import { browserZone } from '@/components/settings/timeZones';
 import { breadcrumbList, faqSchema } from '@/config/seo';
 import { SITE_URL, type FaqItem } from '@/content/product-facts';
@@ -10,6 +10,7 @@ import {
   SESSION_PAGES,
   SESSION_PATHS,
   SESSION_ZONES,
+  aheadOf,
   clockTime,
   dayLabel,
   makeCtx,
@@ -21,6 +22,7 @@ import {
   type WindowId,
 } from '@/content/forex-sessions';
 import { SESSIONS, addDays, dayIn, isMarketOpen, offsetAt, overlaps, sessionIntervals, sessionOn, utcOffsetText, type Interval } from '@/lib/forex/sessions';
+import { RBI_SOURCES, RbiAlertNote } from '@/content/components/RbiAlertNote';
 
 const DAY = 86_400_000;
 
@@ -169,6 +171,8 @@ export function SessionPage({ id }: { id: SessionPageId }) {
   const c = useMemo(() => makeCtx(year), [year]);
   const faq = useMemo(() => p.faq(c), [p, c]);
   const sections = useMemo(() => p.sections(c), [p, c]);
+  const [today] = useState(() => dayIn(Date.now(), 'UTC'));
+  const example = useMemo(() => p.example(aheadOf(today)), [p, today]);
   const related = [
     { to: CLOCK_PATH, label: 'Forex market hours and sessions clock (all four sessions, any date)' },
     ...(Object.keys(SESSION_PAGES) as SessionPageId[]).filter((k) => k !== id).map((k) => ({ to: SESSION_PATHS[k], label: SESSION_PAGES[k].h1 })),
@@ -194,6 +198,23 @@ export function SessionPage({ id }: { id: SessionPageId }) {
       </div>
       <ZoneTable window={p.table.window} heading={p.table.heading} c={c} />
 
+      <div className="max-w-[72ch]">
+        <H2>{example.heading}</H2>
+        <P>{example.intro}</P>
+        <OL>
+          {example.steps.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </OL>
+        <Table
+          caption={example.caption}
+          head={['Time zone', ...example.columns]}
+          rows={example.rows.map((r) => [<span className="font-medium text-foreground">{r.name}</span>, ...r.cells.map((cell) => <span className="num">{cell}</span>)])}
+        />
+        <P>{example.autumn}</P>
+        <P>{example.journal}</P>
+      </div>
+
       {sections.map((s) => (
         <Fragment key={s.heading}>
           <div className="max-w-[72ch]">
@@ -214,8 +235,10 @@ export function SessionPage({ id }: { id: SessionPageId }) {
         <H2>Journal by session</H2>
         <P>{rich(p.journal)}</P>
         <RelatedLinks links={related} />
+        <RbiAlertNote />
+
         <Faq items={faq} />
-        <Sources items={p.sources} />
+        <Sources items={[...p.sources, ...RBI_SOURCES]} />
         <Disclaimer>
           Educational page. Session hours are conventions and broker hours differ. TradeQut is a journaling and analytics tool, not an investment
           adviser, and nothing here is a recommendation to trade at any time or in any market.

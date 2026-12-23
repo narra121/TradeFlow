@@ -16,6 +16,23 @@ describe('pickNotice', () => {
     expect(pickNotice({ ...base, tradesWithoutAccount: 2 })?.id).toBe('no-account');
   });
 
+  it('a stale sync connection shows after read-only and before the trial reminder, and can be dismissed per episode', () => {
+    const stale = [{ ref: 'c_1', name: 'IC Live', lastHeartbeatAt: '2026-12-04T10:00:00Z' }];
+    const n = pickNotice({ ...base, plan: 'trial', trialDaysLeft: 2, staleSync: stale });
+    expect(n).toMatchObject({ level: 'warning', dismissible: true, action: { label: 'Open Connections', to: '/app/settings/connections' } });
+    expect(n?.text).toBe('No sync from IC Live for over 24 hours. Check that the add-on is still running.');
+    expect(pickNotice({ ...base, plan: 'free', readOnly: true, staleSync: stale })?.id).toBe('read-only');
+    expect(pickNotice({ ...base, staleSync: stale, dismissed: new Set([n?.id ?? '']) })).toBeNull();
+    const again = pickNotice({ ...base, staleSync: [{ ...stale[0], lastHeartbeatAt: '2026-12-05T10:00:00Z' }], dismissed: new Set([n?.id ?? '']) });
+    expect(again?.id).toMatch(/^sync-stale/);
+  });
+
+  it('names how many accounts when several are stale, and shows nothing when none are', () => {
+    const two = [{ ref: 'a', name: 'IC Live', lastHeartbeatAt: '2026-12-04T10:00:00Z' }, { ref: 'b', name: 'FTMO', lastHeartbeatAt: '2026-12-04T11:00:00Z' }];
+    expect(pickNotice({ ...base, staleSync: two })?.text).toBe('No sync from 2 accounts for over 24 hours. Check that the add-ons are still running.');
+    expect(pickNotice({ ...base, staleSync: [] })).toBeNull();
+  });
+
   it('reminds at 3 days and again at 1 day under different ids so a dismissal does not hide the last one', () => {
     const dismissed = new Set(['trial-3']);
     expect(pickNotice({ ...base, plan: 'trial', trialDaysLeft: 3, dismissed })).toBeNull();

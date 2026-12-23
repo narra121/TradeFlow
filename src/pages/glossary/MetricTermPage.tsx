@@ -13,12 +13,20 @@ const CALCULATORS: Record<MetricTermId, ComponentType> = {
   'maximum-drawdown': MaxDrawdownCalculator,
 };
 
+/** Appended to the sentence under the definition when a term's calculator also answers a second search. */
+const CALCULATOR_ALSO: Partial<Record<MetricTermId, string>> = {
+  'win-rate':
+    'With a payoff entered it also works as a break-even win rate calculator: it shows the win rate you need and how many points you are above or below it.',
+};
+
 /** One layout for the five metric term pages: definition, formula, worked example, calculator, reading, mistakes, links, FAQ. */
 export function MetricTermPage({ id }: { id: MetricTermId }) {
   const t = getMetricTerm(id);
   const title = pageTitle(t.title, ' | TradeQut');
   const Calculator = CALCULATORS[id];
   const siblings = METRIC_TERMS.filter((x) => x.id !== id);
+  // inText can carry an article ("an R-multiple").
+  const calculatorName = `${t.inText.replace(/^an? /, '')} calculator`;
 
   return (
     <ContentPageShell title={title} description={t.description} path={t.path} jsonLd={metricTermSchema(t, title)} maxWidth="max-w-5xl">
@@ -26,8 +34,16 @@ export function MetricTermPage({ id }: { id: MetricTermId }) {
       <h1 className="mb-4 text-[32px] font-semibold leading-tight text-foreground sm:text-[40px]">{t.name}</h1>
 
       <div className="max-w-[72ch]">
-        <p data-testid="term-definition" className="mb-8 text-base leading-relaxed text-foreground">
+        <p data-testid="term-definition" className="mb-4 text-base leading-relaxed text-foreground">
           {t.definition}
+        </p>
+        <p className="mb-8 leading-relaxed text-muted-foreground">
+          The{' '}
+          <a href="#calculator" className="text-primary underline underline-offset-4 hover:text-primary/80">
+            {calculatorName}
+          </a>{' '}
+          below runs the formula on your own numbers.
+          {CALCULATOR_ALSO[id] && ` ${CALCULATOR_ALSO[id]}`}
         </p>
 
         <H2 id="formula">{t.name} formula</H2>

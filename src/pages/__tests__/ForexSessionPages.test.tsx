@@ -30,11 +30,11 @@ afterEach(() => vi.useRealTimers());
 
 const todayText = () => screen.getByTestId('session-today').textContent ?? '';
 
-/** Headings, paragraphs and list items of the article, without tables and the visitor's own line. */
+/** Headings, paragraphs and list items of the article, without tables, the visitor's own line and the site-wide RBI note. */
 function prose(container: HTMLElement): string {
   const article = container.querySelector('article')!;
   return [...article.querySelectorAll('h1, h2, h3, p, li')]
-    .filter((el) => !el.closest('table') && !el.closest('[data-testid="session-today"]') && !el.closest('nav'))
+    .filter((el) => !el.closest('table') && !el.closest('[data-testid="session-today"]') && !el.closest('nav') && !el.closest('[data-shared-note]'))
     .map((el) => el.textContent ?? '')
     .join(' ');
 }

@@ -42,7 +42,7 @@ const trade = (p: Partial<NormalizedTrade> = {}): NormalizedTrade => ({
 const parsed = (p: Partial<ParseImportResponse> = {}): ParseImportResponse => ({ detectedSource: 'zerodha', trades: [trade({ externalId: '1' }), trade({ externalId: '2', duplicate: true })], warnings: [], skipped: 0, ...p });
 const csv = (name = 'tradebook.csv') => new File(['symbol,side\nA,buy'], name, { type: 'text/csv' });
 const png = (name = 's.png', size = 100) => new File([new Uint8Array(size)], name, { type: 'image/png' });
-const saved = (p: Partial<SavedImport> = {}): SavedImport => ({ created: 1, skipped: 0, errors: 0, failed: 0, batchId: 'b1', createdIds: ['t1'], failedExternalIds: [], skippedExternalIds: [], ...p });
+const saved = (p: Partial<SavedImport> = {}): SavedImport => ({ created: 1, skipped: 0, errors: 0, failed: 0, batchId: 'b1', createdIds: ['t1'], failedExternalIds: [], skippedExternalIds: [], deletedEarlierExternalIds: [], ...p });
 
 beforeEach(() => {
   [parse, extract, save, bulkDelete, navigate, dispatch, fit].forEach((f) => f.mockReset());
@@ -158,11 +158,21 @@ describe('addFiles', () => {
       expect(parse.mock.calls[2][0]).toMatchObject({ mapping: { symbol: 'a' }, utcOffsetMinutes: 330 });
     });
 
-    it('a broker with its own clock keeps the parser default: nothing is sent for Auto-detect or a named broker', async () => {
+    it('every parse carries the app time zone, for Auto-detect and a named broker too, because some parsers read platform-local times', async () => {
       patchUiState({ timeZone: 'America/New_York' });
       parse.mockReturnValue(call(parsed()));
       await run((x) => x.addFiles([csv()]));
       act(() => importFlow.set({ source: 'zerodha' }));
+      await run((x) => x.reparse());
+      expect(parse.mock.calls).toHaveLength(2);
+      for (const [req] of parse.mock.calls) expect(req.timeZone).toBe('America/New_York');
+    });
+
+    it('a broker with its own clock gets no UTC offset: MetaTrader reads utcOffsetMinutes as its server offset', async () => {
+      patchUiState({ timeZone: 'America/New_York' });
+      parse.mockReturnValue(call(parsed()));
+      await run((x) => x.addFiles([csv()]));
+      act(() => importFlow.set({ source: 'mt5' }));
       await run((x) => x.reparse());
       for (const [req] of parse.mock.calls) expect(req.utcOffsetMinutes).toBeUndefined();
     });
@@ -346,6 +356,41 @@ describe('saveRows', () => {
     const dup = rows.find((r) => r.trade.externalId === '2')!;
     expect(dup.saved).toBeFalsy();
     expect(dup.trade.duplicate).toBe(true);
+  });
+
+  it('sends the sources of a merged row, so every one of them is skipped next time', async () => {
+    seed();
+    const a = setup();
+    act(() => a.toggle([importFlow.get().rows[3].key], false));
+    act(() => a.merge(importFlow.get().rows.slice(0, 2).map((r) => r.key)));
+    save.mockReturnValue(call(saved()));
+    await act(() => a.saveRows());
+    const sent = save.mock.calls[0][0].trades as NormalizedTrade[];
+    expect(sent).toHaveLength(1);
+    expect(sent[0].mergedFrom).toEqual(['1', '2']);
+  });
+
+  it('a ticked "Deleted earlier" row is sent flagged so the server restores it', async () => {
+    act(() => importFlow.set({ phase: 'review', accountId: 'a1', rows: makeRows([trade({ externalId: '1', deletedEarlier: true }), trade({ externalId: '2', deletedEarlier: true })], 'f.csv') }));
+    const a = setup();
+    act(() => a.toggle([importFlow.get().rows[0].key], true));
+    save.mockReturnValue(call(saved()));
+    await act(() => a.saveRows());
+    const sent = save.mock.calls[0][0].trades as NormalizedTrade[];
+    expect(sent.map((t) => [t.externalId, t.deletedEarlier])).toEqual([['1', true]]);
+  });
+
+  it('a row the server skipped as deleted earlier goes back to "Deleted earlier", unticked, not "Already imported"', async () => {
+    seed();
+    const a = setup();
+    act(() => a.toggle([importFlow.get().rows[3].key], false));
+    save.mockReturnValue(call(saved({ created: 1, skipped: 1, skippedExternalIds: ['2'], deletedEarlierExternalIds: ['2'] })));
+    await act(() => a.saveRows());
+    const row = importFlow.get().rows.find((r) => r.trade.externalId === '2')!;
+    expect(row.saved).toBeFalsy();
+    expect(row.included).toBe(false);
+    expect(row.trade.deletedEarlier).toBe(true);
+    expect(row.trade.duplicate).toBeFalsy();
   });
 
   it('groups rows moved to another account into their own save under the same batch', async () => {

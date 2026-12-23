@@ -5,8 +5,12 @@ export default function FoTradingChargesIndia() {
     <>
       <H2>The charges on one F&amp;O trade</H2>
       <P>
-        Every executed F&amp;O order pays several charges on top of the price. They are small per trade and large over a
-        year, which is why a journal should record <strong>net</strong> P&amp;L, not just price difference.
+        Across its buy and its sell, an F&amp;O trade pays several charges on top of the price: brokerage, STT,
+        exchange transaction charges, a SEBI turnover fee, GST and stamp duty. Two of them fall on one side only. In F&amp;O, STT is
+        charged on the sell side, not on the buy side. The seller pays STT on futures, calculated on the traded value, and
+        STT on options, calculated on the premium. A buyer pays STT only when an option is exercised, on its intrinsic
+        value. Stamp duty is charged on the buy side only. Each charge is small on one trade, and together they add up over
+        a year, so a journal should record <strong>net</strong> P&amp;L after charges as well as the price difference.
       </P>
       <UL>
         <li>
@@ -107,7 +111,7 @@ export default function FoTradingChargesIndia() {
         ]}
       />
       <P>
-        Here charges took about 7% of the gross profit. On a ₹5 gain instead of ₹10 they would take about 15%. That is why
+        Here charges took about 7% of the gross profit. On a ₹5 gain instead of ₹10 they would take about 14%. That is why
         scalpers and high-frequency option sellers should look at net numbers per setup in{' '}
         <A to="/trading-journal-india">their journal</A>. SEBI measures losses after transaction costs for all individual
         F&amp;O traders; its figures are in <A to="/sebi-fo-study">the SEBI F&amp;O study, with sources</A>.
@@ -120,7 +124,7 @@ export default function FoTradingChargesIndia() {
         <li>Your gross and net P&amp;L, so you can see how much charges cost over a month.</li>
       </UL>
       <P>
-        In TradeQut, trades imported from Indian brokers carry estimated charges. Pro includes a tax report for each financial year: the charges split into STT, exchange charges, SEBI fee and stamp duty, with brokerage, GST and other charges as the remainder, and P&amp;L by tax category (intraday equity, F&amp;O, commodity, short- and long-term delivery) to take to your CA. TradeQut does not
+        In TradeQut, trades imported from Indian brokers carry their charges: read from the Dhan report, and estimated for Zerodha, Upstox, Angel One and Groww files. Pro includes a tax report for each financial year: the charges split into STT, exchange charges, SEBI fee and stamp duty, with brokerage, GST and other charges as the remainder, and P&amp;L by tax category (intraday equity, F&amp;O, commodity, short- and long-term delivery) to take to your CA. TradeQut does not
         file taxes and this is not tax advice; speak to a chartered accountant for ITR treatment of F&amp;O income.
       </P>
 

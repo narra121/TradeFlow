@@ -46,11 +46,21 @@ describe('landing pages for search', () => {
     });
   }
 
-  it('never present automatic broker sync as available', async () => {
-    for (const path of LANDING) {
+  it('point the MetaTrader, forex and prop pages at the sync guides', async () => {
+    for (const path of ['/forex-trading-journal', '/mt4-trading-journal', '/mt5-trading-journal', '/prop-firm-trading-journal']) {
+      const { container, unmount } = await renderPage(path);
+      expect(container.querySelectorAll('article a[href^="/sync"]').length, path).toBeGreaterThan(0);
+      expect(container.textContent ?? '', path).not.toMatch(/sync is planned|planned, not available/i);
+      unmount();
+    }
+  });
+
+  it('never promise sync for Indian brokers, which import by file', async () => {
+    for (const path of ['/trading-journal-india', '/fo-trading-journal', ...BROKER_PAGES.map((b) => b.path)]) {
       const { container, unmount } = await renderPage(path);
       const text = container.textContent ?? '';
-      for (const m of text.matchAll(/automatic (broker )?sync[^.]*\./gi)) expect(m[0], path).toMatch(/planned|not available|does not have/i);
+      expect(text, path).not.toMatch(/planned, not available/i);
+      expect(text, path).not.toMatch(/sync[^.]*(works|is available)[^.]*(Zerodha|Dhan|Upstox|Angel One|Groww)/i);
       unmount();
     }
   });

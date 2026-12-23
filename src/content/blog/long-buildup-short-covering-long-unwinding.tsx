@@ -4,7 +4,13 @@ export default function OpenInterestBuildups() {
   return (
     <>
       <P>
-        Compare two readings of the same contract, such as today&apos;s close with yesterday&apos;s. Did the price go up or
+        A long build-up means the price and open interest both rose over the period you compared, and it is commonly read
+        as bullish, not bearish. Short covering (price up, open interest down) is also read as bullish, though weaker. A
+        short build-up and long unwinding, where the price fell, are read as bearish. Each is a reading of what positions
+        did over that period, and the sections below give the ways it can be wrong.
+      </P>
+      <P>
+        To label a move, compare two readings of the same contract, such as today&apos;s close with yesterday&apos;s. Did the price go up or
         down, and did open interest go up or down? Each of the four answers has a name.
       </P>
 

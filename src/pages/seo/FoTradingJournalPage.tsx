@@ -17,7 +17,7 @@ const FAQ = [
   {
     question: 'Does TradeQut calculate STT and other charges on options?',
     answer:
-      "It estimates them. For files imported from Zerodha, Dhan, Upstox, Angel One and Groww, TradeQut estimates brokerage from the broker's standard plan, and STT, the NSE transaction charge and IPFT contribution, SEBI fee, stamp duty and GST from a dated table of rates, so each trade gets the rates of its own date, including the STT changes of 1 April 2023, 1 October 2024 and 1 April 2026. For NSE trades from 1 October 2024 those statutory charges use the rates in force on the trade date. For older trades the transaction charge is an approximation, because NSE then charged it by each broker's monthly volume, and small differences in the SEBI fee and GST are possible. STT on an option exercised at expiry is not included. Your contract note is the authoritative figure.",
+      "It records them on each trade. Dhan's Global Transaction Report lists the charges, so for Dhan files TradeQut takes them from the report. For files imported from Zerodha, Upstox, Angel One and Groww, TradeQut estimates brokerage from the broker's standard plan, and STT, the NSE transaction charge and IPFT contribution, SEBI fee, stamp duty and GST from a dated table of rates, so each trade gets the rates of its own date, including the STT changes of 1 April 2023, 1 October 2024 and 1 April 2026. For NSE trades from 1 October 2024 those statutory charges use the rates in force on the trade date. For older trades the transaction charge is an approximation, because NSE then charged it by each broker's monthly volume, and small differences in the SEBI fee and GST are possible. STT on an option exercised at expiry is not included. Your contract note is the authoritative figure.",
   },
   {
     question: 'Can I see my expiry-day trades separately?',
@@ -46,7 +46,7 @@ export default function FoTradingJournalPage() {
       </h1>
       <ShortAnswer>
         TradeQut is a futures and options journal for Indian traders. Import the trade file from your broker, get each
-        trade with its strike, expiry and estimated charges, then see net P&amp;L by calls and puts, expiry day, weekday
+        trade with its strike, expiry and charges (read from a Dhan report, estimated for other brokers), then see net P&amp;L by calls and puts, expiry day, weekday
         and hour, and what each broken rule cost. {inrMonth} a month after a {TRIAL_DAYS}-day free trial.
       </ShortAnswer>
 
@@ -63,7 +63,7 @@ export default function FoTradingJournalPage() {
         rows={[
           ['Underlying, expiry, strike, call or put', 'Compare calls with puts and expiry day with other days', 'Read from the symbol in your broker file'],
           ['Quantity, entry and exit premium, times', 'The trade itself, and how long you held it', 'Read from the broker file'],
-          ['Charges', 'Net P&L, not gross', 'Estimated per trade at the rates of the trade date'],
+          ['Charges', 'Net P&L, not gross', 'Read from a Dhan report; for other brokers, estimated per trade at the rates of the trade date'],
           ['Stop loss and target', 'Without a planned risk there is no R multiple', 'You add them'],
           ['Strategy or setup', 'Which setups earn and which lose', 'You pick from your own short list'],
           ['Mistake and broken rule', 'What each habit costs in rupees', 'You tag the trade'],
@@ -73,15 +73,16 @@ export default function FoTradingJournalPage() {
       <H2>Charges change the answer</H2>
       <P>
         On 1 April 2026 STT on the sell side rose from 0.02% to 0.05% for futures and from 0.10% to 0.15% of premium for
-        options. For a trader taking many small option trades, charges can turn a gross profit into a net loss. Broker
+        options. For a trader taking many small option trades, charges can turn a gross profit into a net loss. Most broker
         tradebooks list fills, not charges, so TradeQut estimates brokerage, STT, exchange transaction charges, SEBI fee,
         stamp duty and GST for each imported trade from a dated rate table (see the FAQ below for how exact that is for older
-        trades). The arithmetic, with a worked
-        example, is in <A to="/blog/fo-trading-charges-india">F&amp;O charges in India</A>. SEBI&apos;s figures on how many
+        trades). A Dhan report lists the charges on each row, and TradeQut reads them instead. The arithmetic, with a worked
+        example, is in <A to="/blog/fo-trading-charges-india">F&amp;O charges in India</A>, and STT by the date it applied, with the other statutory charges, is in{' '}
+        <A to="/resources/fo-charges-rates">STT and F&amp;O charge rates</A>. SEBI&apos;s figures on how many
         individual F&amp;O traders lose money after costs are in <A to="/sebi-fo-study">the SEBI F&amp;O study, with sources</A>.
       </P>
       <Callout title="Estimates, not your contract note">
-        The figures come from published rates. Your contract note is the authoritative record of what you were charged.
+        Except for Dhan files, whose charges are read from the report, the figures come from published rates. Your contract note is the authoritative record of what you were charged.
       </Callout>
 
       <H2>Questions the journal answers</H2>
@@ -113,7 +114,12 @@ export default function FoTradingJournalPage() {
       <P>
         Any other broker works through a CSV or Excel file where you match the columns. When there is no export at all,{' '}
         <A to="/import-trades-from-screenshot">import the trades from a screenshot</A>. TradeQut does not connect to your
-        broker account; automatic sync is planned, not available.
+        broker account with a password. Dhan can be <A to="/sync/dhan">synced with a token</A>; the <A to="/sync">sync add-ons</A> cover MetaTrader, cTrader, Quantower and NinjaTrader, so Zerodha, Upstox, Angel One and Groww import by file.
+      </P>
+      <P>
+        To look at a Zerodha F&amp;O tradebook before you sign up, the free{' '}
+        <A to="/resources/zerodha-tradebook-analyzer">Zerodha tradebook analyzer</A> works out realised P&amp;L, win rate and
+        drawdown from the CSV in your browser.
       </P>
 
       <H2>Rules, and a tax report for your CA</H2>

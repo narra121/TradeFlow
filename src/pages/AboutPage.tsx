@@ -1,26 +1,34 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ContentPageShell } from '@/components/content/ContentPageShell';
 import { ContactBlock } from '@/components/content/LegalLayout';
 import { breadcrumbSchema } from '@/config/seo';
-import { DATA_FACTS, IMPORT_SOURCES, PRODUCT_DEFINITION } from '@/content/product-facts';
+import { SignupCta } from '@/content/components/ArticleParts';
+import { DATA_FACTS, FILE_IMPORT_SOURCES, PRODUCT_DEFINITION } from '@/content/product-facts';
 
-const brokers = IMPORT_SOURCES.filter((s) => s.id !== 'generic_csv')
+const brokers = FILE_IMPORT_SOURCES.filter((s) => s.id !== 'generic_csv')
   .map((s) => s.name)
   .join(', ');
 
 const DOES = [
   `Imports trade files from ${brokers}, or any CSV or Excel file, and shows every trade for review before it is saved. Trades already imported are skipped.`,
   'Reads MetaTrader 4 and 5 reports with each trade’s lots, stop, target, commission and swap, and keeps every account in its own currency.',
-  'Estimates brokerage, STT, exchange charges, SEBI fee, stamp duty and GST for trades imported from Indian brokers: the trade date’s rates for NSE trades from 1 October 2024, approximate exchange charges before that, and no STT on options exercised at expiry.',
+  'Reads the charges listed in Dhan’s report, and estimates brokerage, STT, exchange charges, SEBI fee, stamp duty and GST for trades imported from Zerodha, Upstox, Angel One and Groww: the trade date’s rates for NSE trades from 1 October 2024, approximate exchange charges before that, and no STT on options exercised at expiry.',
   'Shows win rate against break-even and expectancy in R, each with a range and a sample label (early, provisional, established), and results by strategy, session, weekday and hour.',
   'Checks every trade against a fixed list of behaviours, such as a new trade within 15 minutes of a loss or a loss that ran past the stop, and totals what each mistake and each broken rule cost.',
   'Replays a period without the trades a rule would have blocked, so you can test a rule on your own trades before you adopt it.',
   'Writes a review around one rule and whether you kept it, and answers chat questions by calculation. Both are about your own recorded trades and have monthly limits.',
 ];
 
-const DOES_NOT = [
+const DOES_NOT: ReactNode[] = [
   'Give trading tips, signals or recommendations. TradeQut is not an investment adviser or research analyst in any country, and in India not a SEBI-registered investment adviser.',
-  'Place or change orders, or connect to your broker account. You upload the files your broker gives you; automatic sync is planned, not available.',
+  <>
+    Place or change orders, or ask for your broker login. Trades come from files you upload, or from the free read-only{' '}
+    <Link to="/sync" className="text-primary underline underline-offset-4 hover:text-primary/80">
+      TradeQut Sync
+    </Link>{' '}
+    add-ons for MetaTrader, cTrader, Quantower and NinjaTrader, which send closed trades with an API key.
+  </>,
   'Show ads inside the app, or sell your data.',
   'Promise results. We have found no peer-reviewed study showing that a journal or an AI coach improves trading results, so we do not claim it.',
 ];
@@ -66,8 +74,8 @@ export function AboutPage() {
           What it does not do
         </h2>
         <ul className="list-disc space-y-2 pl-6 text-foreground-soft">
-          {DOES_NOT.map((d) => (
-            <li key={d}>{d}</li>
+          {DOES_NOT.map((d, i) => (
+            <li key={i}>{d}</li>
           ))}
         </ul>
       </section>
@@ -105,6 +113,8 @@ export function AboutPage() {
           <ContactBlock />
         </div>
       </section>
+
+      <SignupCta />
     </ContentPageShell>
   );
 }
