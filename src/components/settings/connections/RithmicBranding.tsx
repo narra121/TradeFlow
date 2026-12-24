@@ -17,7 +17,7 @@ export function rithmicNotices(year = new Date().getFullYear()): string[] {
     `The R | Protocol API™ software is Copyright © ${year} by Rithmic, LLC. All rights reserved.`,
     'Trading Platform by Rithmic™ is a trademark of Rithmic, LLC. All rights reserved.',
     `The OMNE™ software is Copyright © ${year} by Omnesys, LLC and Omnesys Technologies, Inc. All rights reserved.`,
-    'The Powered by OMNE artwork is a trademark of Omnesys, LLC and Omnesys Technologies, Inc. All rights reserved.',
+    'Powered by OMNE™ is a trademark of Omnesys, LLC and Omnesys Technologies, Inc. All rights reserved.',
   ];
 }
 
