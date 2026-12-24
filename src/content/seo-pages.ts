@@ -302,7 +302,7 @@ export const SEO_PAGES: SeoPageMeta[] = [
     path: '/alternatives/tradervue',
     title: 'Tradervue Alternative and Pricing (2026) | TradeQut',
     description:
-      'Tradervue vs TradeQut: prices read from the vendor page on 21 Nov 2026, where Tradervue is stronger, and where TradeQut may fit better.',
+      `Tradervue pricing: Silver $29.95 and Gold $49.95 a month, from its own page. How TradeQut at ${usdMonth} compares, and where Tradervue is stronger.`,
     label: 'Tradervue alternative',
     parent: ALTERNATIVES,
     publishedAt: '2026-11-14',
