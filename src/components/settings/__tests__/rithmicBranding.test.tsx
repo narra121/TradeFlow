@@ -11,6 +11,7 @@ describe('RithmicBranding', () => {
     for (const n of rithmicNotices()) expect(screen.getByText(n)).toBeInTheDocument();
     expect(rithmicNotices(2027)[0]).toBe('The R | Protocol API™ software is Copyright © 2027 by Rithmic, LLC. All rights reserved.');
     expect(rithmicNotices(2027)[2]).toContain('Copyright © 2027 by Omnesys, LLC and Omnesys Technologies, Inc.');
+    expect(rithmicNotices(2027)[3]).toBe('Powered by OMNE™ is a trademark of Omnesys, LLC and Omnesys Technologies, Inc. All rights reserved.');
   });
 
   it('names a logo in text while its file is missing', () => {
