@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { checkedOn } from '@/content/alternatives';
 import { getJournalPricing, listPrice, monthlyText, yearlyText } from '../journal-pricing';
 import { IMPORT_SOURCES, TRIAL_DAYS, proPrice } from '../product-facts';
-import { A, Callout, Disclaimer, H2, OL, P, Sources, Table, UL, type Source } from '../components/ArticleParts';
+import { A, Callout, Disclaimer, H2, OL, P, Screenshot, Sources, Table, UL, type Source } from '../components/ArticleParts';
 import { RBI_SOURCES, RbiAlertNote } from '../components/RbiAlertNote';
 
 /** Re-read every page in SOURCES before moving this date: the tables and the text state their contents as of this day. */
@@ -254,6 +254,39 @@ export default function BestFreeTradingJournal() {
         trades&rdquo;. Two more list it only with paid plans: TradesViz leaves export management unticked for Basic, and Kinfo lists data export
         among its PRO features. Before you put a year of trades into a free journal, find out how you would get them out.
       </Callout>
+
+      <H2>What leaving out charges does to the numbers: one test</H2>
+      <P>
+        To see how much the before-costs view hides, we ran the sample tradebook built into our free{' '}
+        <A to="/resources/zerodha-tradebook-analyzer">Zerodha tradebook analyzer</A> on 24 December 2026. The sample is 30 made-up executions
+        dated 5 to 16 October 2026, not a real account. The analyzer estimates charges on NSE futures and options only, with brokerage at
+        Zerodha&apos;s published rate: ₹20 per executed order for options, and 0.03% or ₹20, whichever is lower, for futures.
+      </P>
+      <Screenshot
+        src="/blog/free-trading-journal/zerodha-sample-charges-by-segment.webp"
+        alt="Zerodha tradebook analyzer, sample data by segment: F&O futures gross +₹1,040.00, estimated charges ₹1,944.46, net −₹904.46"
+        width={1000}
+        height={226}
+        caption="The analyzer's By segment table for its sample tradebook, 24 Dec 2026. Equity charges are not estimated there."
+      />
+      <UL>
+        <li>
+          <strong>All 14 closed round trips:</strong> +₹4,871.75 before charges and +₹2,565.40 after the ₹2,306.35 estimated on the eight F&amp;O
+          round trips. The F&amp;O charges alone took 47% of the gross.
+        </li>
+        <li>
+          <strong>Futures flipped sign.</strong> Two NIFTY futures round trips made +₹1,040.00 on prices and lost ₹904.46 once ₹1,944.46 of charges
+          came off.
+        </li>
+        <li>
+          <strong>STT was most of it:</strong> ₹1,686.22 of the ₹2,306.35. Brokerage was ₹320.00.
+        </li>
+      </UL>
+      <P>
+        A free plan that shows P&amp;L before costs would have called those futures trades winners. If you trade F&amp;O, check that a journal
+        records charges per trade before you judge a setup by it, or keep a column for them yourself. The analyzer needs no account and keeps
+        nothing, so it is a quick way to see your own month net of charges before choosing anything.
+      </P>
 
       <H2>Free trading journal for stocks</H2>
       <P>

@@ -134,6 +134,16 @@ export function Table({ head, rows, caption }: { head: ReactNode[]; rows: ReactN
   );
 }
 
+/** A screenshot taken from the product, with its size so the page does not shift while it loads. */
+export function Screenshot({ src, alt, width, height, caption }: { src: string; alt: string; width: number; height: number; caption: ReactNode }) {
+  return (
+    <figure className="mb-6">
+      <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" className="h-auto w-full rounded-lg border border-border/60" />
+      <figcaption className="mt-2 text-sm text-muted-foreground">{caption}</figcaption>
+    </figure>
+  );
+}
+
 export function Callout({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="rounded-lg border border-border/60 bg-card/60 p-4 mb-6">
